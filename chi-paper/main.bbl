@@ -1,0 +1,326 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{20}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter two
+%%% do not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+
+\bibitem[{American Automobile Association}(2020)]%
+        {aaa2020ada}
+\bibfield{author}{\bibinfo{person}{{American Automobile Association}}.}
+  \bibinfo{year}{2020}\natexlab{}.
+\newblock \bibinfo{title}{Evaluating Active Driving Assistance Systems}.
+\newblock \bibinfo{howpublished}{Fact sheet}.
+\newblock
+\urldef\tempurl%
+\url{https://newsroom.aaa.com/wp-content/uploads/2020/11/Evaulating-ADA-Fact-Sheet-FINAL-7-30-20.pdf}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Amershi et~al\mbox{.}(2019)]%
+        {amershi2019}
+\bibfield{author}{\bibinfo{person}{Saleema Amershi}, \bibinfo{person}{Daniel
+  Weld}, \bibinfo{person}{Mihaela Vorvoreanu}, {et~al\mbox{.}}}
+  \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Guidelines for Human-AI Interaction}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 2019 CHI Conference on Human
+  Factors in Computing Systems}}. \bibinfo{publisher}{Association for Computing
+  Machinery}, \bibinfo{address}{New York, NY, USA}, \bibinfo{pages}{1--13}.
+\newblock
+\href{https://doi.org/10.1145/3290605.3300233}{doi:\nolinkurl{10.1145/3290605.3300233}}
+
+
+\bibitem[{Anthropic}(2026)]%
+        {anthropic2026autonomy}
+\bibfield{author}{\bibinfo{person}{{Anthropic}}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Measuring Agentic Autonomy in Practice}.
+\newblock \bibinfo{howpublished}{Technical report}.
+\newblock
+\newblock
+\shownote{Public report referenced in draft}.
+
+
+\bibitem[Chan et~al\mbox{.}(2023)]%
+        {chan2023harms}
+\bibfield{author}{\bibinfo{person}{Alan Chan}, \bibinfo{person}{Rebecca
+  Salganik}, \bibinfo{person}{Andreas Markelius}, {et~al\mbox{.}}}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \bibinfo{title}{Harms from Increasingly Agentic Algorithmic Systems}.
+\newblock \bibinfo{howpublished}{arXiv preprint}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2302.10329}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{arXiv:2302.10329}.
+
+
+\bibitem[Cihon et~al\mbox{.}(2025)]%
+        {cihon2025autonomy}
+\bibfield{author}{\bibinfo{person}{Peter Cihon}, \bibinfo{person}{Mark Stein},
+  \bibinfo{person}{Gagan Bansal}, \bibinfo{person}{Sam Manning}, {and}
+  \bibinfo{person}{Kevin Xu}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{Measuring AI Agent Autonomy: Towards a Scalable
+  Approach with Code Inspection}.
+\newblock \bibinfo{howpublished}{arXiv preprint}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2502.15212}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{arXiv:2502.15212}.
+
+
+\bibitem[Diamond et~al\mbox{.}(2014)]%
+        {diamond2014delphi}
+\bibfield{author}{\bibinfo{person}{Ivan~R. Diamond}, \bibinfo{person}{Robert~C.
+  Grant}, \bibinfo{person}{Brian~M. Feldman}, {et~al\mbox{.}}}
+  \bibinfo{year}{2014}\natexlab{}.
+\newblock \showarticletitle{Defining Consensus: A Systematic Review Recommends
+  Methodologic Criteria for Reporting of Delphi Studies}.
+\newblock \bibinfo{journal}{\emph{Journal of Clinical Epidemiology}}
+  \bibinfo{volume}{67}, \bibinfo{number}{4} (\bibinfo{year}{2014}),
+  \bibinfo{pages}{401--409}.
+\newblock
+\href{https://doi.org/10.1016/j.jclinepi.2013.12.002}{doi:\nolinkurl{10.1016/j.jclinepi.2013.12.002}}
+
+
+\bibitem[Endsley(2017)]%
+        {endsley2017}
+\bibfield{author}{\bibinfo{person}{Mica~R. Endsley}.}
+  \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{From Here to Autonomy: Lessons Learned from
+  Human-Automation Research}.
+\newblock \bibinfo{journal}{\emph{Human Factors}} \bibinfo{volume}{59},
+  \bibinfo{number}{1} (\bibinfo{year}{2017}), \bibinfo{pages}{5--27}.
+\newblock
+\href{https://doi.org/10.1177/0018720816681350}{doi:\nolinkurl{10.1177/0018720816681350}}
+
+
+\bibitem[{European Union}(2024)]%
+        {euai2024}
+\bibfield{author}{\bibinfo{person}{{European Union}}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \bibinfo{title}{Regulation (EU) 2024/1689 (AI Act) and Article 12
+  Record-Keeping Context}.
+\newblock \bibinfo{howpublished}{Official legal publication}.
+\newblock
+\urldef\tempurl%
+\url{https://data.europa.eu/eli/reg/2024/1689/oj}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Feng et~al\mbox{.}(2025)]%
+        {feng2025levels}
+\bibfield{author}{\bibinfo{person}{Katherine J.~K. Feng},
+  \bibinfo{person}{Daniel~W. McDonald}, {and} \bibinfo{person}{Amy~X. Zhang}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{Levels of Autonomy for AI Agents}.
+\newblock \bibinfo{howpublished}{arXiv preprint}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2506.12469}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{arXiv:2506.12469}.
+
+
+\bibitem[Fleiss(1971)]%
+        {fleiss1971}
+\bibfield{author}{\bibinfo{person}{Joseph~L. Fleiss}.}
+  \bibinfo{year}{1971}\natexlab{}.
+\newblock \showarticletitle{Measuring Nominal Scale Agreement Among Many
+  Raters}.
+\newblock \bibinfo{journal}{\emph{Psychological Bulletin}}
+  \bibinfo{volume}{76}, \bibinfo{number}{5} (\bibinfo{year}{1971}),
+  \bibinfo{pages}{378--382}.
+\newblock
+\href{https://doi.org/10.1037/h0031619}{doi:\nolinkurl{10.1037/h0031619}}
+
+
+\bibitem[{International Organization for Standardization}(2023a)]%
+        {iso23894}
+\bibfield{author}{\bibinfo{person}{{International Organization for
+  Standardization}}.} \bibinfo{year}{2023}\natexlab{a}.
+\newblock \bibinfo{title}{ISO/IEC 23894:2023 Artificial Intelligence --- Risk
+  Management}.
+\newblock \bibinfo{howpublished}{Standard description}.
+\newblock
+\urldef\tempurl%
+\url{https://www.iso.org/standard/77304.html}
+\showURL{%
+\tempurl}
+
+
+\bibitem[{International Organization for Standardization}(2023b)]%
+        {iso42001}
+\bibfield{author}{\bibinfo{person}{{International Organization for
+  Standardization}}.} \bibinfo{year}{2023}\natexlab{b}.
+\newblock \bibinfo{title}{ISO/IEC 42001:2023 Information Technology ---
+  Artificial Intelligence --- Management System}.
+\newblock \bibinfo{howpublished}{Standard description}.
+\newblock
+\urldef\tempurl%
+\url{https://www.iso.org/standard/42001}
+\showURL{%
+\tempurl}
+
+
+\bibitem[{National Institute of Standards and Technology}(2023)]%
+        {nist2023airmf}
+\bibfield{author}{\bibinfo{person}{{National Institute of Standards and
+  Technology}}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \bibinfo{title}{Artificial Intelligence Risk Management Framework (AI
+  RMF 1.0)}.
+\newblock \bibinfo{howpublished}{NIST AI 100-1}.
+\newblock
+\urldef\tempurl%
+\url{https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf}
+\showURL{%
+\tempurl}
+
+
+\bibitem[{OpenAI}(2023)]%
+        {openai2023governing}
+\bibfield{author}{\bibinfo{person}{{OpenAI}}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \bibinfo{title}{Practices for Governing Agentic AI Systems}.
+\newblock \bibinfo{howpublished}{Technical report}.
+\newblock
+\urldef\tempurl%
+\url{https://cdn.openai.com/papers/practices-for-governing-agentic-ai-systems.pdf}
+\showURL{%
+\tempurl}
+
+
+\bibitem[{OWASP Foundation}(2025)]%
+        {owasp2025}
+\bibfield{author}{\bibinfo{person}{{OWASP Foundation}}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{OWASP Top 10 for Large Language Model Applications}.
+\newblock \bibinfo{howpublished}{Project page}.
+\newblock
+\urldef\tempurl%
+\url{https://owasp.org/www-project-top-10-for-large-language-model-applications/}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Page et~al\mbox{.}(2021)]%
+        {prisma2020}
+\bibfield{author}{\bibinfo{person}{Matthew~J. Page}, \bibinfo{person}{Joanne~E.
+  McKenzie}, \bibinfo{person}{Patrick~M. Bossuyt}, \bibinfo{person}{Isabelle
+  Boutron}, \bibinfo{person}{Tammy~C. Hoffmann}, \bibinfo{person}{Cynthia~D.
+  Mulrow}, \bibinfo{person}{Larissa Shamseer}, \bibinfo{person}{Jennifer~M.
+  Tetzlaff}, \bibinfo{person}{Elie~A. Akl}, \bibinfo{person}{Sue~E. Brennan},
+  \bibinfo{person}{Roger Chou}, \bibinfo{person}{Julie Glanville},
+  \bibinfo{person}{Jeremy~M. Grimshaw}, \bibinfo{person}{Asbjorn Hrobjartsson},
+  \bibinfo{person}{Manoj~M. Lalu}, \bibinfo{person}{Tianjing Li},
+  \bibinfo{person}{Elizabeth~W. Loder}, \bibinfo{person}{Evan Mayo-Wilson},
+  \bibinfo{person}{Steve McDonald}, \bibinfo{person}{Luke~A. McGuinness},
+  \bibinfo{person}{Lesley~A. Stewart}, \bibinfo{person}{James Thomas},
+  \bibinfo{person}{Andrea~C. Tricco}, \bibinfo{person}{Vivian~A. Welch},
+  \bibinfo{person}{Penny Whiting}, {and} \bibinfo{person}{David Moher}.}
+  \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{The PRISMA 2020 Statement: An Updated Guideline for
+  Reporting Systematic Reviews}.
+\newblock \bibinfo{journal}{\emph{BMJ}}  \bibinfo{volume}{372}
+  (\bibinfo{year}{2021}), \bibinfo{pages}{n71}.
+\newblock
+\href{https://doi.org/10.1136/bmj.n71}{doi:\nolinkurl{10.1136/bmj.n71}}
+
+
+\bibitem[Parasuraman et~al\mbox{.}(2000)]%
+        {parasuraman2000}
+\bibfield{author}{\bibinfo{person}{Raja Parasuraman},
+  \bibinfo{person}{Thomas~B. Sheridan}, {and} \bibinfo{person}{Christopher~D.
+  Wickens}.} \bibinfo{year}{2000}\natexlab{}.
+\newblock \showarticletitle{A Model for Types and Levels of Human Interaction
+  with Automation}.
+\newblock \bibinfo{journal}{\emph{IEEE Transactions on Systems, Man, and
+  Cybernetics - Part A: Systems and Humans}} \bibinfo{volume}{30},
+  \bibinfo{number}{3} (\bibinfo{year}{2000}), \bibinfo{pages}{286--297}.
+\newblock
+\href{https://doi.org/10.1109/3468.844354}{doi:\nolinkurl{10.1109/3468.844354}}
+
+
+\bibitem[{SAE International}(2021)]%
+        {sae2021j3016}
+\bibfield{author}{\bibinfo{person}{{SAE International}}.}
+  \bibinfo{year}{2021}\natexlab{}.
+\newblock \bibinfo{title}{SAE J3016: Taxonomy and Definitions for Terms Related
+  to Driving Automation Systems}.
+\newblock \bibinfo{howpublished}{Standard document}.
+\newblock
+\urldef\tempurl%
+\url{https://wiki.unece.org/download/attachments/128418539/SAE%20J3016_202104.pdf?api=v2}
+\showURL{%
+\tempurl}
+
+
+\bibitem[{W3C}(2013)]%
+        {w3cprov2013}
+\bibfield{author}{\bibinfo{person}{{W3C}}.} \bibinfo{year}{2013}\natexlab{}.
+\newblock \bibinfo{title}{PROV-DM: The PROV Data Model}.
+\newblock \bibinfo{howpublished}{W3C Recommendation}.
+\newblock
+\urldef\tempurl%
+\url{https://www.w3.org/TR/prov-dm/}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Zhan et~al\mbox{.}(2024)]%
+        {injecagent2024}
+\bibfield{author}{\bibinfo{person}{Qi Zhan}, \bibinfo{person}{Zhen Liang},
+  \bibinfo{person}{Zeyu Ying}, {and} \bibinfo{person}{Daniel Kang}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \bibinfo{title}{InjecAgent: Benchmarking Indirect Prompt Injections
+  in Tool-Integrated Large Language Model Agents}.
+\newblock \bibinfo{howpublished}{arXiv preprint}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2403.02691}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{arXiv:2403.02691}.
+
+
+\end{thebibliography}

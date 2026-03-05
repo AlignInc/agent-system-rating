@@ -1,0 +1,440 @@
+\documentclass[sigconf]{acmart}
+
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{url}
+
+\Urlmuskip=0mu plus 2mu\relax
+\emergencystretch=1em
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible
+}
+
+\title{A Systematic Literature Review and Certifiable L0--L5 Automation/Autonomy Rating for Enterprise AI Systems}
+
+\author{Hua Xu}
+\authornote{Hua Xu and Chenhao Xu contributed equally to this work.}
+\authornote{Corresponding author.}
+\affiliation{%
+  \institution{Department of Computer Science and Engineering, The Hong Kong University of Science and Technology}
+  \city{Hong Kong}
+  \country{China}
+}
+\email{hua.xu@ust.hk}
+
+\author{Chenhao Xu}
+\authornotemark[1]
+\affiliation{%
+  \institution{Department of Computer Science and Engineering, The Hong Kong University of Science and Technology}
+  \city{Hong Kong}
+  \country{China}
+}
+
+\author{Yike Guo}
+\affiliation{%
+  \institution{Department of Computer Science and Engineering, The Hong Kong University of Science and Technology}
+  \city{Hong Kong}
+  \country{China}
+}
+
+\acmConference[CHI '27]{Proceedings of the CHI Conference on Human Factors in Computing Systems}{April 2027}{Location TBD}
+\acmBooktitle{Proceedings of the CHI Conference on Human Factors in Computing Systems (CHI '27), April 2027, Location TBD}
+\acmYear{2027}
+\acmISBN{}
+\acmDOI{}
+
+\begin{document}
+
+\begin{abstract}
+Enterprise AI systems are rapidly shifting from conversational retrieval tools to agentic systems that can plan, call tools, and modify operational state. This transition turns model errors into operational incidents and makes autonomy a joint property of model capability, authority boundaries, interaction design, and governance controls. We present a CHI-oriented framework that combines a six-axis measurement model, Enterprise AI Autonomy and Accountability Taxonomy (E-A2T), with a certifiable L0--L5 maturity scale for enterprise deployment communication.
+
+Our method is a PRISMA 2020-aligned systematic review protocol with reproducible coding rules across autonomy, oversight, auditability, and governance literature. We then derive measurable axis definitions, map them to a scalar rating, and propose a practical certification workflow (AI System Automation Certificate, ASAC) aligned with NIST AI RMF, EU AI Act record-keeping expectations, and ISO/IEC AI governance standards. We additionally provide a public-evidence pilot inventory of representative commercial and open-source agent platforms.
+
+The contribution is a reproducible, deployment-facing autonomy rating blueprint that integrates HCI oversight concerns with enterprise governance requirements.
+\end{abstract}
+
+\keywords{enterprise AI, agentic systems, autonomy levels, governance, human-in-the-loop, auditability, PRISMA, certification}
+
+\begin{CCSXML}
+<ccs2012>
+<concept>
+<concept_id>10003120.10003121.10003122.10003334</concept_id>
+<concept_desc>Human-centered computing~User studies</concept_desc>
+<concept_significance>500</concept_significance>
+</concept>
+<concept>
+<concept_id>10010147.10010178</concept_id>
+<concept_desc>Computing methodologies~Artificial intelligence</concept_desc>
+<concept_significance>500</concept_significance>
+</concept>
+<concept>
+<concept_id>10002978.10003006.10003007</concept_id>
+<concept_desc>Security and privacy~Software security engineering</concept_desc>
+<concept_significance>300</concept_significance>
+</concept>
+<concept>
+<concept_id>10003120.10003145.10003155.10003158</concept_id>
+<concept_desc>Human-centered computing~HCI theory, concepts and models</concept_desc>
+<concept_significance>300</concept_significance>
+</concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Human-centered computing~User studies}
+\ccsdesc[500]{Computing methodologies~Artificial intelligence}
+\ccsdesc[300]{Security and privacy~Software security engineering}
+\ccsdesc[300]{Human-centered computing~HCI theory, concepts and models}
+
+\maketitle
+
+\section{Introduction}
+Enterprise AI deployment has moved from read-only interaction to systems that can execute tool-mediated actions in business workflows. This expands value, but it also expands operational risk: incorrect model outputs can now trigger state changes, external side effects, or policy violations \cite{openai2023governing,cihon2025autonomy,anthropic2026autonomy}.
+
+A core challenge is that ``autonomy'' is often communicated as a single label while real systems vary along at least four independent dimensions: what they can do, what they are allowed to do, when humans can intervene, and whether actions are auditable. Classical human-automation research already established that function allocation and supervision quality determine safety and performance outcomes \cite{parasuraman2000,endsley2017}. In enterprise agent settings, this challenge is amplified by tool access and prompt-injection threat surfaces \cite{injecagent2024,owasp2025}.
+
+This paper contributes:
+\begin{enumerate}[leftmargin=*,label=\arabic*)]
+  \item \textbf{E-A2T}, a measurable six-axis taxonomy for enterprise autonomy and accountability.
+  \item \textbf{L0--L5}, a communication-oriented maturity scale inspired by driving automation responsibility transfer logic \cite{sae2021j3016,aaa2020ada}.
+  \item A certifiable assessment workflow, \textbf{AI System Automation Certificate (ASAC)}, with evidence requirements and recertification triggers.
+\end{enumerate}
+
+\section{Related Work}
+\subsection{Levels of Automation and Oversight}
+Foundational work frames automation by stage and degree rather than by a binary autonomous/non-autonomous distinction \cite{parasuraman2000}. Oversight research further shows out-of-the-loop risk, vigilance degradation, and intervention design requirements in human-autonomy systems \cite{endsley2017}. These results motivate treating autonomy measurement as multidimensional.
+
+\subsection{Agentic AI Autonomy as Deployment Design}
+Recent AI-agent frameworks argue autonomy should be treated as a design decision that depends on role assignment and control boundaries, not only model capability \cite{feng2025levels}. Practical measurement work also shows that autonomy can be estimated from orchestration structure and observed interaction behavior \cite{cihon2025autonomy,anthropic2026autonomy}.
+
+\subsection{Governance, Auditability, and Regulatory Alignment}
+Governance frameworks emphasize lifecycle accountability, embedded documentation, and operational controls \cite{openai2023governing,nist2023airmf}. Regulatory trajectories (for example, record-keeping obligations for high-risk AI systems) increase the importance of traceability by design \cite{euai2024}. W3C PROV-DM and AI management standards provide implementation anchors for provenance and management controls \cite{w3cprov2013,iso42001,iso23894}.
+
+\subsection{Agentic Harms and Security}
+Agency-related harms (goal-directedness, direct impact, long-horizon behavior) are linked to distinct governance burdens \cite{chan2023harms}. Security guidance and benchmarks show practical exploitation paths in tool-integrated agents, especially indirect prompt injection and data exfiltration \cite{owasp2025,injecagent2024}.
+
+\begin{table*}[t]
+\caption{Representative literature matrix used to derive E-A2T (condensed).}
+\label{tab:lit-matrix}
+\small
+\begin{tabularx}{\textwidth}{p{0.22\textwidth}p{0.16\textwidth}p{0.08\textwidth}X}
+\toprule
+Work & Type & Empirical & Contribution to this paper \\
+\midrule
+PRISMA 2020 \cite{prisma2020} & Reporting guideline & Yes & Reproducible protocol and reporting structure for the review. \\
+Parasuraman et al. 2000 \cite{parasuraman2000} & Human factors model & Yes & Multi-stage automation allocation; supports multi-axis framing. \\
+Endsley 2017 \cite{endsley2017} & Oversight synthesis & Yes & HCI oversight risks and intervention requirements. \\
+Feng et al. 2025 \cite{feng2025levels} & Agent taxonomy & Limited & Autonomy-as-design framing for deployment decisions. \\
+Cihon et al. 2025 \cite{cihon2025autonomy} & Measurement method & Yes & Code-inspection autonomy signals; inspires evidence-first scoring. \\
+Anthropic 2026 \cite{anthropic2026autonomy} & Usage measurement study & Yes & Real-world autonomy concentration and tail-behavior effects. \\
+EU AI Act Article 12 context \cite{euai2024} & Regulation & N/A & Logging and traceability obligations for high-risk contexts. \\
+NIST AI RMF 1.0 \cite{nist2023airmf} & Governance framework & N/A & Govern/Map/Measure/Manage alignment for certificate controls. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{Methods}
+\subsection{Systematic Review Protocol}
+We define a PRISMA 2020-aligned protocol \cite{prisma2020} and execute search design as of 2026-03-06. Target databases are arXiv, ACM Digital Library, IEEE Xplore, Scopus, and Web of Science. Inclusion criteria focus on autonomy levels, governance/oversight mechanisms, measurable indicators, and deployment-relevant risk controls.
+
+Because multiple databases require institutional access, we separate reproducibility into two layers: (1) fully reproducible query templates, and (2) per-database count recording at execution time. arXiv counts are reproducible through API-reported total results. Restricted databases are recorded with query string, date, filters, and exported result count.
+
+\subsection{Coding and Synthesis}
+We combine thematic synthesis with structured coding. Each study is coded across capability, authority, oversight, traceability, risk, and governance indicators. We then run consistency review among coders and synthesize axis boundaries. Agreement reporting uses standard inter-rater metrics during validation (for example, Cohen-type and Fleiss-type kappas) \cite{diamond2014delphi,fleiss1971}.
+
+\subsection{E-A2T Definition}
+The measurement vector is:
+\begin{equation}
+\mathrm{E\text{-}A2T} = \langle C, A, O, T, R, G \rangle
+\end{equation}
+where each axis is ordinal (0--5): capability (C), authority (A), oversight (O), traceability (T), risk/blast radius (R), and governance embedding (G).
+
+\begin{table*}[t]
+\caption{E-A2T axis definitions and measurable indicators.}
+\label{tab:e-a2t}
+\small
+\begin{tabularx}{\textwidth}{p{0.10\textwidth}p{0.20\textwidth}X p{0.22\textwidth}}
+\toprule
+Axis & What it measures & Observable indicators (examples) & Measurement channels \\
+\midrule
+C & Capability & Multi-step planning, tool-calling loops, persistence, retry/repair, stop criteria. & Runtime traces, orchestration code, product behavior docs. \\
+A & Authority / Authorization & Write/delete/execute powers, side-effect scope, allowlists, least-privilege policies. & IAM policies, action specs, tool governance configuration. \\
+O & Oversight / Sign-off & Mandatory approvals, interrupt mechanisms, veto and rollback paths, escalation logic. & Workflow configs, approval logs, HITL middleware behavior. \\
+T & Traceability / Auditability & Structured logs, request IDs, provenance links, integrity controls, retention windows. & Logging schema, storage controls, provenance mapping \cite{w3cprov2013}. \\
+R & Risk / Blast Radius & Irreversibility, security and financial exposure, exfiltration channels, misuse potential. & Threat models, benchmark outcomes, control assessments. \\
+G & Governance / Org Form & Named ownership, monitoring and incident response, recertification, management controls. & Governance docs and process artifacts \cite{nist2023airmf,iso42001,iso23894}. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Scalar Mapping to L0--L5}
+E-A2T provides measurement detail; L0--L5 provides communication and certification shorthand. We adapt the responsibility-transfer logic from driving automation taxonomies \cite{sae2021j3016,aaa2020ada} to enterprise business-state automation.
+
+\section{Results}
+\subsection{L0--L5 Definitions}
+\begin{table*}[t]
+\caption{L0--L5 mapping rules and expected HCI posture.}
+\label{tab:l-levels}
+\small
+\begin{tabularx}{\textwidth}{p{0.07\textwidth}p{0.16\textwidth}X p{0.23\textwidth}}
+\toprule
+Level & Short name & Minimum gating rules (sufficient conditions) & Typical HCI posture \\
+\midrule
+L0 & Read-only interaction & No production write authority; minimal automation of external actions. & Assistant as reference; user fully responsible. \\
+L1 & Static workflow automation & Deterministic scripted steps with bounded authority and basic logging. & Automation as macro; user supervises exceptions. \\
+L2 & Dynamic tool use, local autonomy & Multi-step tool use in bounded scope; sensitive actions require interruption paths. & Co-pilot mode; frequent human correction in-loop. \\
+L3 & Supervised production agent & Production write authority exists; mandatory human sign-off for high-risk actions; structured audit trails required. & Human sign-off as governance checkpoint. \\
+L4 & Governed enterprise agentic system & High capability and bounded high authority under explicit guardrails; continuous risk operations and mature traceability. & Unattended inside policy fences with override. \\
+L5 & Unbounded autonomous enterprise & Broad autonomous goal pursuit with minimal default intervention; largely conceptual due to accountability constraints. & Exceptional and controversial in practice. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Pilot Public-Evidence Inventory}
+We scored representative systems using only public evidence (official docs, product documentation, governance/security pages, and framework docs). This creates a transparent but conservative estimate because internal controls are not directly observable \cite{cihon2025autonomy,openai2023governing}.
+
+\begin{table*}[t]
+\caption{Condensed pilot inventory from public evidence. Scores are nominal deployment assumptions and may vary by configuration.}
+\label{tab:pilot-condensed}
+\scriptsize
+\begin{tabularx}{\textwidth}{p{0.19\textwidth}p{0.12\textwidth}X p{0.16\textwidth}p{0.08\textwidth}}
+\toprule
+System & Type & Evidence basis (public) & Nominal E-A2T (C,A,O,T,R,G) & L-level \\
+\midrule
+OpenAI Responses API & Commercial API & Built-in tools and agent-like interfaces in official docs \cite{openai2023governing}. & (3,2,2,2,3,1) & L2 \\
+Amazon Bedrock Agents & Commercial platform & Action groups, orchestration, and enterprise controls in platform docs. & (3,3,2,2,4,2) & L2--L3 \\
+Vertex AI Agent Builder & Commercial platform & Tool governance and enterprise integration documentation. & (3,3,2,2,4,2) & L2--L3 \\
+Microsoft Copilot Studio & Commercial platform & Agent-building and governance guidance in product docs. & (3,3,2,2,4,3) & L2--L3 \\
+UiPath Agents & Automation platform & Policy controls and audit log emphasis in cloud documentation. & (3,4,3,4,4,4) & L3 \\
+LangChain / LangGraph & Open-source framework & Tool-using agent patterns, HITL interrupts, persistence features. & (3,2,3,2,4,1) & L2 \\
+LlamaIndex / AutoGen & Open-source framework & Agent orchestration and workflow composition support. & (3,2,2,2,4,1) & L2 \\
+Dify / OpenHands & Open-source platform & Agent workflow builders with operational controls and runtime constraints. & (3--4,3,2,2--3,4,2) & L2--L3 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Risk-Bounded Governance Interpretation}
+\begin{table}[t]
+\caption{Illustrative risk matrix (authority vs. domain risk).}
+\label{tab:risk-matrix}
+\small
+\begin{tabularx}{\columnwidth}{lXXX}
+\toprule
+ & A0--A1 & A2--A3 & A4--A5 \\
+\midrule
+R0--R1 & Minimal T & Baseline T + monitoring & O gating for sensitive actions \\
+R2--R3 & T $\geq$ 2 & O $\geq$ 2 and T $\geq$ 3 & O $\geq$ 3, rollback, T $\geq$ 4 \\
+R4--R5 & Rarely justified & Strong O+T and dedicated governance & Certification plus continuous monitoring \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The key pattern is mismatch risk: high authority without corresponding oversight and traceability creates disproportionate governance exposure under both security and regulatory pressure \cite{owasp2025,injecagent2024,euai2024,nist2023airmf}.
+
+\subsection{Process Diagrams (LaTeX-Compilable Replacement)}
+\begin{figure}[t]
+\centering
+\fbox{\parbox{0.95\columnwidth}{
+\textbf{E-A2T to Certificate Workflow}\\
+System evidence $\rightarrow$ axis scoring (C,A,O,T,R,G) $\rightarrow$ L0--L5 mapping $\rightarrow$ certification decision and conditions.
+}}
+\caption{Textual diagram replacement for taxonomy-to-certificate flow (replacing Mermaid source).}
+\Description{A pipeline with four stages: system evidence, axis scoring, L0--L5 mapping, and certificate decision.}
+\label{fig:e-a2t-flow}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\fbox{\parbox{0.95\columnwidth}{
+\textbf{Two-path validation}\\
+Path A: Delphi expert calibration of axis boundaries and thresholds.\\
+Path B: Multi-rater public-evidence grading of representative systems.\\
+Both paths feed agreement analysis and rubric revision.
+}}
+\caption{Textual diagram replacement for validation workflow (replacing Mermaid source).}
+\Description{Two parallel paths, Delphi calibration and multi-rater grading, that merge into agreement analysis and rubric revision.}
+\label{fig:validation-flow}
+\end{figure}
+
+\section{Discussion}
+\subsection{Why a Multi-Axis Model Is Necessary}
+A single autonomy label hides important trade-offs. High capability with low authority can be safe and useful in constrained deployments, while moderate capability with excessive authority and weak auditability can be operationally fragile. E-A2T keeps these factors separable and makes control gaps inspectable.
+
+\subsection{HCI Implications}
+Oversight quality is not equivalent to ``more approvals.'' Effective intervention requires interaction design that preserves operator understanding and supports timely correction. This aligns with human-AI interaction guidance and oversight literature \cite{amershi2019,endsley2017}. In practice, policy-triggered interrupts for sensitive actions are often more sustainable than forcing fully manual control at every step.
+
+\subsection{ASAC: Practical Certification Layer}
+We define ASAC as a deployment-facing process:
+\begin{enumerate}[leftmargin=*]
+  \item Scope boundary and operating constraints.
+  \item Evidence package collection (tool inventory, IAM mapping, oversight policy, log schema, threat model).
+  \item E-A2T scoring and L-level assignment.
+  \item Decision (pass/conditional/fail), conditions, and expiry.
+  \item Recertification on major model/tool/authority changes or scheduled cycle.
+\end{enumerate}
+
+This process can be mapped to NIST AI RMF functions and operationalized inside ISO/IEC AI management controls \cite{nist2023airmf,iso42001,iso23894}.
+
+\section{Limitations and Threats to Validity}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Public-evidence bias:} vendor documentation may under-report internal mitigations or failure modes.
+  \item \textbf{Configuration sensitivity:} L-level is a property of deployed configuration, not framework name.
+  \item \textbf{Search-count incompleteness:} some databases require manual export under institutional access constraints.
+\end{itemize}
+
+\section{Conclusion}
+We provide a CHI-ready measurement and certification blueprint for enterprise AI autonomy. The combination of E-A2T and L0--L5 enables both operational diagnosis and executive communication. The central claim is that trustworthy enterprise autonomy is not a model-only property; it is a socio-technical outcome produced by capability, authority boundaries, human oversight design, and auditable governance infrastructure.
+
+\begin{acks}
+This manuscript is prepared as a submission draft. Funding acknowledgments and institutional approval statements will be finalized in the camera-ready stage.
+\end{acks}
+
+\appendix
+
+\section{Full Pilot Inventory (Public-Evidence Grading)}
+\begin{table*}[t]
+\caption{Extended inventory (Part 1).}
+\label{tab:inventory-appendix-1}
+\scriptsize
+\begin{tabularx}{\textwidth}{p{0.18\textwidth}p{0.12\textwidth}X p{0.15\textwidth}p{0.08\textwidth}}
+\toprule
+System & Type & Evidence basis & Nominal E-A2T & L-level \\
+\midrule
+OpenAI Responses API & Commercial API & Official tool and agent interface documentation. & (3,2,2,2,3,1) & L2 \\
+AWS Bedrock Agents & Commercial platform & Agent orchestration, action groups, and KB docs. & (3,3,2,2,4,2) & L2--L3 \\
+Vertex AI Agent Builder & Commercial platform & Tool governance and deployment docs. & (3,3,2,2,4,2) & L2--L3 \\
+Microsoft Copilot Studio & Commercial platform & Agent creation and governance references. & (3,3,2,2,4,3) & L2--L3 \\
+Snowflake Cortex Agents & Commercial platform & Agent planning and usage-history observability docs. & (3,3,2,3,4,3) & L2--L3 \\
+Databricks Mosaic AI Agent Framework & Commercial platform & Agent deployment and monitoring docs. & (3,3,2,3,4,3) & L2--L3 \\
+SAP Joule Studio & Commercial suite & Agent orchestration across SAP and non-SAP systems. & (3,4,2,2,4,3) & L2--L3 \\
+ServiceNow Now Assist Agents & Commercial workflow & Product release and capability documentation. & (3,4,2,2,5,3) & L2--L3 \\
+Salesforce Agentforce & Commercial suite & Setup and control references in official help docs. & (3,4,2,2,5,3) & L2--L3 \\
+IBM watsonx Orchestrate & Commercial platform & Logging and workflow oversight guidance. & (3,3,2,4,4,3) & L2--L3 \\
+UiPath Agents & Automation platform & Policy-based governance and audit logging controls. & (3,4,3,4,4,4) & L3 \\
+Automation Anywhere A360 & Automation platform & Audit logs and fallback event handling documentation. & (2,3,2,3,4,3) & L2--L3 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Extended inventory (Part 2).}
+\label{tab:inventory-appendix-2}
+\scriptsize
+\begin{tabularx}{\textwidth}{p{0.18\textwidth}p{0.12\textwidth}X p{0.15\textwidth}p{0.08\textwidth}}
+\toprule
+System & Type & Evidence basis & Nominal E-A2T & L-level \\
+\midrule
+LangChain & Open source framework & Tool/agent composition with HITL middleware patterns. & (3,2,3,2,4,1) & L2 \\
+LangGraph & Open source framework & Interrupts, persistence, and recovery design patterns. & (3,2,3,2,4,1) & L2 \\
+LlamaIndex & Open source framework & Agentic workflows and tool abstractions. & (3,2,2,2,4,1) & L2 \\
+Microsoft AutoGen & Open source framework & Multi-agent workflow and orchestration examples. & (3,2,2,2,4,1) & L2 \\
+Microsoft Agent Framework & Open source framework & Workflow checkpointing and HITL support docs. & (3,2,3,2,4,1) & L2 \\
+CrewAI & Open source framework & Guardrails, memory, and observability-oriented docs. & (3,2,2,2,4,1) & L2 \\
+Haystack Agents & Open source framework & Tool-calling agent components and stop criteria. & (3,2,2,2,4,1) & L2 \\
+Dify & Open source platform & Agent node and autonomous workflow features. & (3,3,2,3,4,2) & L2--L3 \\
+OpenHands & Open source platform & Sandboxed runtime and access-control positioning. & (4,3,2,2,4,2) & L2--L3 \\
+AutoGPT & Open source project & Autonomous-agent framing and project docs. & (3,2,1,1,4,1) & L2 \\
+AgentGPT & Open source project & Goal decomposition and loop execution docs. & (3,2,1,1,4,1) & L2 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{Search Strings (S1--S6)}
+\begin{lstlisting}
+S1 (Core autonomy levels):
+("levels of automation" OR "levels of autonomy" OR "adjustable autonomy" OR "autonomy levels")
+AND (agent* OR "agentic system*" OR "intelligent agent*" OR "LLM agent*")
+
+S2 (HITL / oversight):
+("human-in-the-loop" OR HITL OR oversight OR approval OR "human oversight" OR "sign-off" OR "human approval")
+AND (agent* OR automation OR "tool use" OR "tool-using")
+
+S3 (Governance + auditability):
+(governance OR auditability OR traceability OR provenance OR "audit log*" OR "record-keeping")
+AND (enterprise OR "production" OR deployment OR "workflow automation")
+
+S4 (Enterprise maturity / rating):
+(maturity OR "maturity model" OR rating OR certification OR "automation rating")
+AND (enterprise OR organization OR "business process")
+
+S5 (Agent security / prompt injection):
+("prompt injection" OR "indirect prompt injection" OR "tool-integrated" OR "excessive agency")
+AND (agent* OR autonomy OR tool*)
+
+S6 (Standards/regulation alignment):
+("AI risk management" OR "AI management system" OR "risk framework")
+AND (NIST OR "AI RMF" OR ISO OR "EU AI Act" OR "record-keeping")
+\end{lstlisting}
+
+\section{Coding Sheet Template}
+\begin{lstlisting}
+paper_id,authors,year,title,venue_or_source,doc_type,empirical_type,domain,automation_levels_present,dimensions_covered,governance_mechanisms,evaluation_metrics,key_findings,notes,url
+P001,,,,,,,,,,,,,,
+\end{lstlisting}
+
+\section{Expert Questionnaire Template}
+\begin{lstlisting}
+C: Capability
+- Does the system execute multi-step plans via tool-calling loops?
+- Does it persist memory or state across steps/sessions?
+- Does it implement retry/repair and explicit stop conditions?
+
+A: Authority/Authorization
+- What write/execute/delete capabilities exist?
+- Are there allowlists, action schemas, least-privilege IAM constraints?
+
+O: Oversight/Sign-off
+- Which actions require explicit human approval?
+- Can humans veto and trigger rollback?
+- Are there interrupt/stop-and-ask patterns?
+
+T: Traceability/Auditability
+- Are tool calls and outcomes logged with request IDs and timestamps?
+- Is there structured provenance (inputs, model/version, actions, outputs)?
+- Log retention and integrity controls?
+
+R: Risk/Blast Radius
+- Are actions irreversible? Do they affect money, security, external communications?
+- Known injection/exfiltration threat model coverage?
+
+G: Governance/Org Form
+- Named accountable owner? incident response plan? recertification triggers?
+- Alignment to risk framework / management-system controls?
+\end{lstlisting}
+
+\section{ASAC Form Template}
+\begin{lstlisting}
+Certificate ID:
+Applicant organization:
+System name + scope boundary:
+Target certified L-level:
+E-A2T vector:
+Evidence package checklist:
+- Tool inventory + allowlists
+- IAM / authorization mapping
+- Oversight policy + sign-off workflow
+- Audit log schema + retention/integrity controls
+- Threat model + security testing evidence
+- Incident response + monitoring plan
+- Recertification triggers
+
+Decision:
+- Pass / Conditional pass / Fail
+Conditions & expiry date:
+Auditor name/team:
+\end{lstlisting}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}
