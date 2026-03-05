@@ -2,7 +2,7 @@
 %%% Do NOT edit. File created by BibTeX with style
 %%% ACM-Reference-Format-Journals [18-Jan-2012].
 
-\begin{thebibliography}{92}
+\begin{thebibliography}{90}
 
 %%% ====================================================================
 %%% NOTE TO THE USER: you can override these defaults by providing
@@ -449,20 +449,6 @@
   2026-03-06}.
 
 
-\bibitem[Diamond et~al\mbox{.}(2014)]%
-        {diamond2014delphi}
-\bibfield{author}{\bibinfo{person}{Ivan~R. Diamond}, \bibinfo{person}{Robert~C.
-  Grant}, \bibinfo{person}{Brian~M. Feldman}, {et~al\mbox{.}}}
-  \bibinfo{year}{2014}\natexlab{}.
-\newblock \showarticletitle{Defining Consensus: A Systematic Review Recommends
-  Methodologic Criteria for Reporting of Delphi Studies}.
-\newblock \bibinfo{journal}{\emph{Journal of Clinical Epidemiology}}
-  \bibinfo{volume}{67}, \bibinfo{number}{4} (\bibinfo{year}{2014}),
-  \bibinfo{pages}{401--409}.
-\newblock
-\href{https://doi.org/10.1016/j.jclinepi.2013.12.002}{doi:\nolinkurl{10.1016/j.jclinepi.2013.12.002}}
-
-
 \bibitem[{embabel}(2026)]%
         {repoEmbabelEmbabelAgent2026}
 \bibfield{author}{\bibinfo{person}{{embabel}}.}
@@ -518,19 +504,6 @@
 \tempurl}
 \newblock
 \shownote{arXiv:2506.12469}.
-
-
-\bibitem[Fleiss(1971)]%
-        {fleiss1971}
-\bibfield{author}{\bibinfo{person}{Joseph~L. Fleiss}.}
-  \bibinfo{year}{1971}\natexlab{}.
-\newblock \showarticletitle{Measuring Nominal Scale Agreement Among Many
-  Raters}.
-\newblock \bibinfo{journal}{\emph{Psychological Bulletin}}
-  \bibinfo{volume}{76}, \bibinfo{number}{5} (\bibinfo{year}{1971}),
-  \bibinfo{pages}{378--382}.
-\newblock
-\href{https://doi.org/10.1037/h0031619}{doi:\nolinkurl{10.1037/h0031619}}
 
 
 \bibitem[{FlowiseAI}(2026)]%

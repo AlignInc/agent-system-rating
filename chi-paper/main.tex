@@ -21,7 +21,7 @@
   columns=fullflexible
 }
 
-\title{Lawful Agent Societies: A2T and L0--L5 Levels of Automation for Agent Systems}
+\title{Measuring Agentic Autonomy: A2T and the Pathway to Institutionally Governed Agent Systems}
 
 \author{Hua Xu}
 \authornote{Hua Xu and Chenhao Xu contributed equally to this work.}
@@ -48,9 +48,9 @@
 \begin{document}
 
 \begin{abstract}
-AI systems are increasingly agentic: they plan, call tools, and change external state across personal, public, and organizational settings. This shift turns model errors into real-world incidents and makes autonomy a joint property of capability, authority boundaries, oversight design, traceability, and accountable ownership. We contribute (1) A2T, a six-axis Autonomy and Accountability Taxonomy for agent-system deployments; and (2) an L0--L5 scalar taxonomy that instantiates the Levels of Automation Model (LOM) tradition for agent systems.
+AI systems are increasingly agentic: they plan, call tools, and change external state across personal, public, and organizational settings. This shift turns model errors into real-world incidents and makes autonomy a deployment property jointly shaped by capability, authority boundaries, oversight design, traceability, and accountable ownership. We present A2T, a six-axis Autonomy and Accountability Taxonomy for agent-system deployments, and analyze a public-evidence corpus of 1,704 open-source projects and 53 closed-source products.
 
-Our L0--L5 is designed for communication and certification while remaining domain-agnostic. We argue that the L5 endpoint is a \emph{Lawful Agent Society}: autonomy governed by normative and institutional constraints beyond technical guardrails. A public-evidence survey of 1,704 open-source projects and 53 closed-source products shows that contemporary systems cluster around bounded L1--L2 or A0--A3 configurations, with only sparse evidence for higher-autonomy deployments.
+Unsupervised analysis of the 1,704 open-source A2T vectors reveals five recurrent autonomy profiles, ranging from read-mostly reference artifacts to high-authority agent stacks that still lack strong institutional governance. These empirical profiles motivate the observed portion of a complete L0--L5 framework and expose a consistent governance gap: authority and risk rise faster than oversight and governance. Closed-source products show a complementary product ladder from A0 chat assistants to A4 enterprise platforms. We retain \textbf{L5} as the full-automation theoretical endpoint of the framework, but no observed system in our corpus satisfies the institutional governance conditions required to count as an empirical L5 case.
 \end{abstract}
 
 \keywords{agent systems, AI systems, levels of automation, autonomy levels, human-in-the-loop, governance, auditability}
@@ -90,15 +90,15 @@ Our L0--L5 is designed for communication and certification while remaining domai
 \section{Introduction}
 AI systems are shifting from read-only interaction to agent systems that can execute tool-mediated actions and change external state. This expands utility but also expands operational risk: incorrect outputs can now trigger real-world side effects. Autonomy, therefore, is not merely a model capability; it is co-produced by capability, authority boundaries, oversight design, and accountability mechanisms \cite{parasuraman2000,endsley2017,openai2023governing,cihon2025autonomy}.
 
-We treat L0--L5 as a concrete instantiation of the Levels of Automation Model (LOM) tradition for agent systems: a deployment-facing classification of how much of a system's Business-State Task (BST) is automated, under what operating domain constraints (Agent Operational Design Domain; A-ODD), and under what responsibility-transfer and fallback mechanisms.
+We treat operational autonomy levels as a deployment-facing classification of how much of a system's Business-State Task (BST) is automated, under what operating domain constraints (Agent Operational Design Domain; A-ODD), and under what responsibility-transfer and fallback mechanisms. Rather than presenting these levels as purely top-down heuristics, we ask what autonomy structures actually emerge from a large cross-ecosystem corpus.
 
 This paper contributes:
 \begin{enumerate}[leftmargin=*,label=\arabic*)]
   \item \textbf{A2T}, a six-axis taxonomy to measure autonomy and accountability in agent-system deployments.
-  \item An \textbf{L0--L5} scalar classification for agent systems as an LOM instantiation, borrowing communicative intuition from established automation taxonomies.
-  \item A certifiable assessment workflow, \textbf{AI System Automation Certificate (ASAC)}, with evidence requirements and recertification triggers.
-  \item A cross-ecosystem public-evidence survey of 1,704 open-source projects and 53 named closed products, showing how current ecosystems distribute across bounded autonomy tiers.
-  \item A conceptual L5 endpoint, \textbf{Lawful Agent Society}, for autonomy governed by normative and institutional constraints.
+  \item A \textbf{machine-readable public-evidence corpus} of 1,704 open-source projects and 53 named closed products, with evidence links and autonomy ratings intended as a research baseline for the agent ecosystem.
+  \item A \textbf{data-driven analysis} showing five recurrent autonomy profiles in the open-source A2T space and a complementary commercial product ladder from A0 chat assistants to A4 enterprise platforms.
+  \item A complete \textbf{L0--L5 framework} in which L0--L4 describe currently observed deployments and \textbf{L5} remains a theoretical full-automation endpoint governed by institutional and normative constraints beyond technical guardrails.
+  \item \textbf{HCI design implications} for interruptibility, rollback, provenance visibility, and governance interfaces in high-authority agent systems.
 \end{enumerate}
 
 \section{Related Work}
@@ -143,10 +143,13 @@ Because multiple databases require institutional access, we separate reproducibi
 \subsection{Public-Evidence Survey Corpus}
 In parallel with the literature review, we constructed two public-evidence survey corpora dated 2026-03-06 to ground the taxonomy in contemporary systems. The open-source corpus contains 1,704 GitHub projects with at least 500 stars whose repository metadata and public materials positioned them as agent-related frameworks or applications. The closed-source corpus contains 53 named products from 22 companies spanning the United States, China, the European Union, and Canada. For the closed-source side, the unit of analysis is the product rather than the firm because one vendor may simultaneously expose an A0 chat assistant, an A2 API, an A3 workflow product, and an A4 enterprise platform.
 
-Open-source items were rated on the full A2T vector and then mapped to L0--L5. Closed products were rated on an A0--A5 product ladder derived from public product packaging, authority surface, and documented operating scope; this coarser ladder is necessary because external documentation often exposes product authority more clearly than internal orchestration details. Across both corpora, evidence was restricted to official product pages, documentation, governance/security pages, and repository materials available at snapshot time.
+Open-source items were rated on the full A2T vector. Closed products were rated on a coarser A0--A5 product ladder derived from public product packaging, authority surface, and documented operating scope; this coarser ladder is necessary because external documentation exposes product form more clearly than internal orchestration details. Across both corpora, evidence was restricted to official product pages, documentation, governance/security pages, and repository materials available at snapshot time.
 
 \subsection{Coding and Synthesis}
-We combine thematic synthesis with structured coding. Each study is coded across capability, authority, oversight, traceability, risk, and governance indicators. We then run consistency review among coders and synthesize axis boundaries. Agreement reporting uses standard inter-rater metrics during validation (for example, Cohen-type and Fleiss-type kappas) \cite{diamond2014delphi,fleiss1971}.
+We combine thematic synthesis with structured coding. Each open-source item is coded across capability, authority, oversight, traceability, risk, and governance indicators, while each closed product receives a coarse product-tier code and evidence summary. The released survey artifacts preserve one consensus score per item, evidence URLs, and an item-level confidence tag. They do not preserve parallel pre-consensus rating sheets. We therefore do not report inter-rater kappas and avoid overstating reliability claims. Instead, we make the corpus auditable through explicit evidence links and test whether substantive findings persist under confidence filtering and unsupervised structure analysis.
+
+\subsection{Exploratory Structure Analysis}
+To assess whether contemporary agent systems form recurring autonomy structures beyond top-down thresholding, we ran unsupervised analyses on the 1,704 open-source A2T vectors. We treat $k$-means as an exploratory partitioning tool over the shared 0--5 scale and evaluate solutions from $k=2$ to $k=7$ using silhouette score, Calinski--Harabasz, and Davies--Bouldin diagnostics. Because the axes are ordinal, we also ran average-linkage agglomerative clustering with Manhattan distance as a sensitivity check. We report the five-profile solution as the most interpretable fine-grained partition and estimate its stability through repeated 80\% subsampling with adjusted Rand index (ARI) against the base partition.
 
 \subsection{A2T Definition}
 The measurement vector is:
@@ -173,31 +176,31 @@ G & Governance / Org Form & Named ownership, monitoring and incident response, r
 \end{tabularx}
 \end{table*}
 
-\subsection{Scalar Mapping to L0--L5}
-A2T provides measurement detail; L0--L5 provides communication and certification shorthand. We define a system's \textbf{Business-State Task (BST)} as the perception, reasoning, tool-use, and write actions required to change real-world or digital state, and define \textbf{Agent Operational Design Domain (A-ODD)} as the bounded set of tools, permissions, data domains, policies, and operating constraints under which an agent may execute BSTs. L0--L5 summarizes how much BST automation is enabled within an A-ODD and how responsibility transfers to humans via sign-off, override, and rollback mechanisms. We borrow communicative intuition from driving automation taxonomies (e.g., adaptive cruise control as low-level assistance) \cite{sae2021j3016}.
+\subsection{Operational Mapping}
+A2T provides measurement detail; the autonomy levels provide communication shorthand. We define a system's \textbf{Business-State Task (BST)} as the perception, reasoning, tool-use, and write actions required to change real-world or digital state, and define \textbf{Agent Operational Design Domain (A-ODD)} as the bounded set of tools, permissions, data domains, policies, and operating constraints under which an agent may execute BSTs. We use the open-source profiles and the closed-product ladder to motivate the empirically observed portion of a complete L0--L5 framework. We reserve \textbf{L5} for institutionally governed full automation: a theoretical endpoint at which autonomy is constrained primarily by institutional roles, accountable governance, and normative process rather than by technical guardrails alone \cite{sae2021j3016}. We use \emph{Lawful Agent Society} as a shorthand for the socio-technical condition represented by L5, not as a claim that such systems are already deployed today.
 
 \section{Results}
-\subsection{L0--L5 Definitions}
+\subsection{Operational Levels and Theoretical Endpoint}
 \begin{table*}[t]
-\caption{L0--L5 mapping rules and expected HCI posture.}
+\caption{Complete L0--L5 framework, with L5 retained as a theoretical endpoint.}
 \label{tab:l-levels}
 \small
-\begin{tabularx}{\textwidth}{p{0.07\textwidth}p{0.16\textwidth}X p{0.23\textwidth}}
+\begin{tabularx}{\textwidth}{p{0.10\textwidth}p{0.20\textwidth}X p{0.22\textwidth}}
 \toprule
 Level & Short name & Minimum gating rules (sufficient conditions) & Typical HCI posture \\
 \midrule
-L0 & Read-only interaction & No production write authority; minimal automation of external actions. & Assistant as reference; user fully responsible. \\
-L1 & Static workflow automation & Deterministic scripted steps with bounded authority and basic logging. & Automation as macro; user supervises exceptions. \\
-L2 & Dynamic tool use, local autonomy & Multi-step tool use in bounded scope; sensitive actions require interruption paths. & Co-pilot mode; frequent human correction in-loop. \\
-L3 & Supervised production agent & Production write authority exists; mandatory human sign-off for high-risk actions; structured audit trails required. & Human sign-off as governance checkpoint. \\
-L4 & A-ODD-bounded autonomous agent system & High capability and bounded high authority under explicit guardrails; continuous risk operations and mature traceability. & Unattended inside policy fences with override. \\
-L5 & Lawful Agent Society & Open-ended autonomy beyond any single A-ODD; requires lawful normative and institutional constraints beyond technical guardrails. & Exceptional and controversial in practice. \\
+L0 & Reference / read-mostly interaction & No production write authority; automation remains advisory, documentary, or observational. & Assistant as reference; user remains fully responsible for state change. \\
+L1 & Bounded automation utility & Deterministic or low-authority automation with limited side effects and light logging. & Automation as macro; user supervises exceptions and tool binding. \\
+L2 & Tool-using orchestration & Multi-step tool use within bounded scope; side effects exist but remain locally contained. & Co-pilot mode; user repeatedly steers plans, permissions, and corrections. \\
+L3 & High-authority supervised agent & Broad side effects or production write authority; interruptibility, approval, and rollback become mandatory. & Human sign-off becomes a governance checkpoint rather than an optional UI convenience. \\
+L4 & Governed autonomous subsystem & High capability and high authority inside an explicit A-ODD with structured provenance, monitoring, and accountable ownership. & Unattended execution inside policy fences, with both operator-facing and admin-facing control surfaces. \\
+L5 & Institutionally governed full automation (theoretical endpoint) & Open-ended, cross-domain autonomy whose effective constraints are institutional roles, accountable governance, and normative process beyond technical guardrails. & Multi-stakeholder governance interface; part of the complete theoretical framework, but not observed as an empirical deployment category in this corpus. \\
 \bottomrule
 \end{tabularx}
 \end{table*}
 
-\subsection{Corpus-Scale Public-Evidence Survey}
-The survey corpus is substantially larger than the illustrative pilot inventory used in the initial taxonomy framing. Table~\ref{tab:survey-corpora} summarizes the two corpora. On the open-source side, 1,519 of 1,704 projects (89.1\%) fall in L1--L2, and only 58 (3.4\%) land in L3--L5. This indicates that public agent ecosystems already normalize multi-step tool use, but rarely expose the stronger oversight, traceability, and governance posture needed for higher-autonomy claims. The L3--L5 tail is split almost evenly between frameworks (31) and applications (27), suggesting that mature autonomy remains exceptional regardless of packaging.
+\subsection{Corpus Overview}
+The survey corpus is substantially larger than the illustrative inventories often used in autonomy taxonomies. Table~\ref{tab:survey-corpora} summarizes the two corpora. The open-source corpus is dominated by applications (65.3\%) and is heavily concentrated in low-to-mid autonomy territory: 1,646 of 1,704 items (96.6\%) fall in the legacy L0--L2 region of the original rubric. The closed-source corpus is more cleanly stratified by product form, with chat assistants at A0, APIs and coding tools at A2, workflow products at A3, and enterprise platforms at A4.
 
 \begin{table*}[t]
 \caption{Summary of the two public-evidence survey corpora.}
@@ -207,13 +210,36 @@ The survey corpus is substantially larger than the illustrative pilot inventory 
 \toprule
 Corpus & Unit of analysis & Coverage & Level distribution & Primary reading \\
 \midrule
-Open-source projects & GitHub project & 1,704 projects; 1,112 applications and 592 frameworks; stars $\geq$ 500 & L0: 127 (7.5\%), L1: 660 (38.7\%), L2: 859 (50.4\%), L3--L5: 58 (3.4\%) & Public repositories overwhelmingly expose bounded, operator-steered or locally scoped autonomy rather than high-authority production governance. \\
-Closed-source products & Named product surface & 53 products from 22 companies across US/CN/EU/CA & A0: 15 (28.3\%), A1: 1 (1.9\%), A2: 16 (30.2\%), A3: 12 (22.6\%), A4: 8 (15.1\%), A5: 1 (1.9\%) & Commercial packaging forms a ladder from chat surfaces to workflow products, enterprise platforms, and a single publicly visible A5-style system. \\
+Open-source projects & GitHub project & 1,704 projects; 1,112 applications and 592 frameworks; stars $\geq$ 500 & Legacy raw labels: L0 7.5\%, L1 38.7\%, L2 50.4\%, L3--L5 3.4\% & Public repositories overwhelmingly expose bounded or partially governed autonomy; authority and risk scale faster than oversight and governance. \\
+Closed-source products & Named product surface & 53 products from 22 companies across US/CN/EU/CA & A0 28.3\%, A1 1.9\%, A2 30.2\%, A3 22.6\%, A4 15.1\%, legacy A5 boundary probe 1.9\% & Commercial offerings are packaged as a product ladder from conversational surfaces to managed enterprise platforms. \\
 \bottomrule
 \end{tabularx}
 \end{table*}
 
-The closed-product corpus shows a clearer commercial ladder. All 15 chat products are A0; the only A1 case is search; model APIs and coding tools cluster at A2; workflow automation products and agent builders cluster at A3; enterprise platforms cluster at A4; and only one product, Operator, reaches A5 in our public-evidence reading. This alignment is not merely between firms but within firms. OpenAI alone spans ChatGPT (A0), Codex and the OpenAI API (A2), Deep Research (A3), and Operator (A5) \cite{prodOpenAIChatGPT2026,prodOpenAICodex2026,prodOpenAIOpenAIAPI2026,prodOpenAIDeepResearch2026,prodOpenAIOperator2026}. Similar within-vendor tiering appears for Google, Microsoft, Cohere, Mistral, and Perplexity. Regionally, the US-heavy sample accounts for 14 of the 21 A3--A5 products, while the Chinese subset is dominated by paired chat and API offerings. We interpret this as a market-packaging pattern rather than a claim that one region has intrinsically ``more autonomous'' models.
+\subsection{Data-Driven Structure of the A2T Space}
+The unsupervised analysis shows that the A2T space has both a coarse split and a finer internal structure. Across $k=2$ to $k=7$, silhouette score peaks at $k=2$ ($0.373$), indicating a strong first-order separation between low-authority/low-governance systems and higher-authority systems. Among finer-grained solutions, a five-profile partition remains interpretable and highly stable under repeated 80\% subsampling (mean ARI $=0.978$, SD $=0.011$, min $=0.958$). We therefore use five empirical profiles as a descriptive bridge between raw A2T vectors and the complete L0--L5 framework.
+
+\begin{table*}[t]
+\caption{Five empirical profiles in the open-source A2T space from exploratory $k$-means clustering. Means are profile centroids on the 0--5 A2T axes.}
+\label{tab:oss-profiles}
+\scriptsize
+\begin{tabularx}{\textwidth}{p{0.08\textwidth}p{0.10\textwidth}p{0.20\textwidth}p{0.16\textwidth}X}
+\toprule
+Profile & Share & Mean A2T (C,A,O,T,R,G) & Dominant legacy raw labels & Interpretation \\
+\midrule
+P0 & 23.2\% & (2.25, 0.68, 0.28, 1.10, 0.88, 0.32) & Mostly legacy L0--L1 & Reference artifacts, documentation-heavy projects, and coordination shells with little direct actuation. \\
+P1 & 20.9\% & (2.27, 2.47, 0.35, 1.04, 2.80, 0.35) & Mixed legacy L1--L2 & Bounded automation utilities that can act, but remain shallow in oversight, provenance, and governance. \\
+P2 & 20.1\% & (3.95, 2.35, 0.58, 2.17, 2.95, 0.85) & Mixed legacy L1--L2 & Orchestration scaffolds and workflow builders with substantial capability but only moderate authority and weak formal governance. \\
+P3 & 25.1\% & (3.64, 4.59, 0.78, 1.96, 4.85, 0.69) & Predominantly legacy L2 & High-authority, high-risk agents whose control surfaces lag behind their actuation power. \\
+P4 & 10.7\% & (4.57, 4.58, 2.05, 3.71, 4.88, 3.04) & Contains all legacy L3--L5 items & Governance-seeking high-autonomy systems with stronger provenance and ownership signals, but still below institution-level governance. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+These profiles do not mechanically reproduce a scalar level ladder. Instead, they reveal where the tension in the ecosystem lies. Capability and authority separate earlier than oversight and governance, and the modal high-risk profile is P3 rather than P4. In other words, contemporary agent ecosystems more commonly produce powerful systems without commensurate governance than mature governed autonomy. Even the most autonomous profile, P4, averages only $O=2.05$ and $G=3.04$; no empirical profile reaches institution-level governance.
+
+\subsection{Commercial Product Ladder}
+Closed products show a clearer ladder than open-source repositories because product packaging exposes surface authority more directly than internal orchestration. All 15 chat assistants are A0; the only A1 case is search; model APIs and coding tools cluster at A2; workflow automation products and agent builders cluster at A3; and enterprise platforms cluster at A4. This structure appears within vendors rather than only across vendors: OpenAI spans ChatGPT (A0), Codex and the OpenAI API (A2), Deep Research (A3), and a legacy-A5 boundary probe in Operator \cite{prodOpenAIChatGPT2026,prodOpenAICodex2026,prodOpenAIOpenAIAPI2026,prodOpenAIDeepResearch2026,prodOpenAIOperator2026}. Similar within-vendor ladders appear for Google, Microsoft, Cohere, Mistral, and Perplexity. Regionally, the US-heavy sample accounts for most A3--A4 offerings, while the Chinese subset is dominated by paired chat and API offerings. We interpret this as a market-packaging pattern rather than as a claim that one region is intrinsically ``more autonomous.''
 
 \begin{table*}[t]
 \caption{Closed-product ladder observed in the public-evidence survey.}
@@ -228,12 +254,13 @@ Search assistant & 1 & A1 & Perplexity Search~\cite{prodPerplexityPerplexitySear
 Model API / coding surface & 16 & A2 & OpenAI API~\cite{prodOpenAIOpenAIAPI2026}, Anthropic API~\cite{prodAnthropicAnthropicAPI2026}, Gemini API~\cite{prodGoogleGeminiAPI2026}, Codex~\cite{prodOpenAICodex2026}, Claude Code~\cite{prodAnthropicClaudeCode2026}, Hunyuan~\cite{prodTencentHunyuan2026} & Developers can bind tools and write actions, but authority usually remains application-bounded. \\
 Workflow automation / agent builder & 12 & A3 & Deep Research~\cite{prodOpenAIDeepResearch2026}, Amazon Q~\cite{prodAmazonAmazonQ2026}, Copilot Studio~\cite{prodMicrosoftCopilotStudio2026}, Vertex AI Agent Builder~\cite{prodGoogleVertexAIAgentBuilder2026}, Mistral Agents API~\cite{prodMistralMistralAgentsAPI2026}, AutoGLM~\cite{prodZhipuAIAutoGLM2026} & Productized multi-step execution with explicit user task delegation and stronger oversight expectations. \\
 Enterprise platform & 8 & A4 & Amazon Bedrock~\cite{prodAmazonAmazonBedrock2026}, Azure OpenAI Service~\cite{prodMicrosoftAzureOpenAIService2026}, Qianfan Model Studio~\cite{prodBaiduQianfanModelStudio2026}, Cohere Platform~\cite{prodCohereCoherePlatform2026}, Aleph Alpha Platform~\cite{prodAlephAlphaAlephAlphaPlatform2026}, NVIDIA NIM~\cite{prodNVIDIANVIDIANIM2026} & Managed organizational deployment surfaces combine runtime, policy, and administrative control layers. \\
-Autonomous system & 1 & A5 & Operator~\cite{prodOpenAIOperator2026} & The only product in the sample publicly framed as open-ended cross-service autonomy. \\
+Legacy-A5 boundary probe & 1 & Beyond observed ladder & Operator~\cite{prodOpenAIOperator2026} & Documents unusually broad actuation, but does not expose the institutional governance apparatus required for an empirical L5 system. \\
 \bottomrule
 \end{tabularx}
 \end{table*}
 
-The open-source corpus is noisier because repository metadata mix end-user applications, libraries, prompt collections, coordination layers, and infrastructure wrappers. Even with that boundary noise, the named exemplars in Appendix Tables~\ref{tab:oss-exemplars-1} and~\ref{tab:oss-exemplars-2} illustrate an orderly gradient: LangChain and Langflow remain mostly operator-steered L1 scaffolding \cite{repoLangchainAiLangchain2026,repoLangflowAiLangflow2026}; AutoGPT, Dify, browser-use, AutoGen, and CrewAI cluster in L2 \cite{repoSignificantGravitasAutoGPT2026,repoLanggeniusDify2026,repoBrowserUseBrowserUse2026,repoMicrosoftAutogen2026,repoCrewAIIncCrewAI2026}; and the L3--L5 tail is represented by projects such as openfang, PraisonAI, embabel-agent, DesktopCommanderMCP, and pentagi \cite{repoRightNowAIOpenfang2026,repoMervinPraisonPraisonAI2026,repoEmbabelEmbabelAgent2026,repoWonderwhyErDesktopCommanderMCP2026,repoVxcontrolPentagi2026}.
+\subsection{Why L5 Remains a Theoretical Endpoint}
+L5 is retained as part of the complete framework, not dropped from it. In our terminology, the socio-technical state represented by L5 is a \emph{Lawful Agent Society}: full automation whose practical constraints come from institutional roles, accountable governance, and normative process rather than from narrowly technical guardrails alone. What the corpus shows is that L5 is presently uninstantiated. No open-source profile combines very high authority with equally strong oversight, traceability, and governance embedding, and no closed product publicly documents institution-level role constraints, accountability structures, and normative process to the degree required for an empirical L5 system. The open-source items with the most extreme raw scores are frequently meta-artifacts such as guides, skill collections, and showcase repositories rather than deployed socio-technical systems. The lone commercial boundary probe, Operator, signals the direction of travel for broad autonomy, but public evidence still describes a productized actuation surface rather than full institutionalized automation. This absence is analytically useful: it preserves a complete theoretical framework while marking the current empirical ceiling of the ecosystem.
 
 \subsection{Risk-Bounded Governance Interpretation}
 \begin{table}[t]
@@ -282,8 +309,14 @@ Both paths feed agreement analysis and rubric revision.
 \subsection{Why a Multi-Axis Model Is Necessary}
 A single autonomy label hides important trade-offs. High capability with low authority can be safe and useful in constrained deployments, while moderate capability with excessive authority and weak auditability can be operationally fragile. The corpus-level evidence makes this concrete. LangChain and Langflow are highly visible but remain L1 in our public-evidence reading because capability alone does not imply production authority or mature governance \cite{repoLangchainAiLangchain2026,repoLangflowAiLangflow2026}. Conversely, smaller or more specialized systems can rate higher when they expose stronger authority, policy gating, or audit surfaces. Likewise, within one vendor, ChatGPT, Codex, Deep Research, and Operator occupy different autonomy tiers despite sharing upstream model families \cite{prodOpenAIChatGPT2026,prodOpenAICodex2026,prodOpenAIDeepResearch2026,prodOpenAIOperator2026}. A single label attached to the company or model family would erase these operational differences.
 
-\subsection{HCI Implications}
-Oversight quality is not equivalent to ``more approvals.'' Effective intervention requires interaction design that preserves operator understanding and supports timely correction. This aligns with human-AI interaction guidance and oversight literature \cite{amershi2019,endsley2017}. The closed-product ladder suggests that end users mostly encounter autonomy as product packaging transitions: chat (A0), API/coding surfaces (A2), workflow delegation (A3), and managed enterprise platforms (A4). HCI questions therefore differ by tier. A0 surfaces optimize comprehension and recoverability, A2 surfaces require safe tool-binding and permission cues, A3 systems depend on approval and interruption design, and A4 deployments must make policy boundaries legible to administrators as well as operators. In practice, policy-triggered interrupts for sensitive actions are often more sustainable than forcing fully manual control at every step.
+\subsection{HCI Design Implications by Level}
+The corpus suggests that the main HCI problem is not whether an agent is ``smart,'' but whether its control surfaces scale with its authority. This is consistent with classic findings on out-of-the-loop risk, vigilance degradation, and intervention design in human-automation systems \cite{parasuraman2000,endsley2017,amershi2019}. We derive four design implications from the profile and product-level results:
+\begin{enumerate}[leftmargin=*,label=\arabic*)]
+  \item \textbf{L2 systems should externalize plan state, tool scope, and pending side effects.} The open-source corpus is dense in tool-using orchestration, where users remain in co-pilot mode and must repeatedly repair or redirect agent behavior. Interfaces at this level should therefore show current subgoal, active tool permissions, and the next irreversible action before execution. Without these cues, users are pushed into shallow monitoring and post hoc correction.
+  \item \textbf{L3 systems need interrupt, sign-off, and rollback as first-class interaction primitives.} The P3 profile is the modal high-risk region of the corpus: authority and blast radius rise sharply while oversight lags. At this point, ``human-in-the-loop'' cannot mean a generic approve button. It must mean consequence-aware checkpoints, fast pause and veto controls, and a visible rollback path tied to concrete state changes.
+  \item \textbf{L4 systems need dual interfaces for operators and governors.} Governed autonomous subsystems are not managed by one user role. They require an operator-facing execution view for task progress and exception handling, plus an admin-facing policy and provenance view for boundary setting, audit, and recertification. The commercial A4 platforms in the corpus point in this direction by combining runtime orchestration with organizational control surfaces.
+  \item \textbf{L5 turns governance itself into an HCI surface.} If future systems approach full automation, the relevant interface is no longer only a task UI. It is also a multi-stakeholder governance interface that exposes role allocation, accountability paths, appeal or override channels, and institutional obligations. This is precisely why we retain L5, or a \emph{Lawful Agent Society}, in the framework even though the present corpus does not instantiate it.
+\end{enumerate}
 
 \subsection{ASAC: Practical Certification Layer}
 We define ASAC as a deployment-facing process:
@@ -307,7 +340,7 @@ This process can be mapped to NIST AI RMF functions and operationalized inside I
 \end{itemize}
 
 \section{Conclusion}
-We provide a CHI-ready measurement and certification blueprint for autonomy in agent systems. The combination of A2T and L0--L5 enables both operational diagnosis and executive communication across personal, public, and organizational deployments. A cross-ecosystem survey of 1,704 open-source projects and 53 closed products shows that most current systems remain concentrated in bounded autonomy tiers, especially L1--L2 and A0--A3. This reinforces the central claim that trustworthy agentic autonomy is not a model-only property; it is a socio-technical outcome produced by capability, authority boundaries, human oversight design, and auditable governance infrastructure. At the conceptual endpoint, Lawful Agent Societies motivate constraints beyond technical guardrails toward institutional accountability.
+We provide a CHI-ready measurement and certification blueprint for autonomy in agent systems. The combination of A2T and L0--L5 enables both operational diagnosis and executive communication across personal, public, and organizational deployments. A cross-ecosystem survey of 1,704 open-source projects and 53 closed products shows that most current systems remain concentrated in bounded autonomy tiers, especially L1--L2 and A0--A3. This reinforces the central claim that trustworthy agentic autonomy is not a model-only property; it is a socio-technical outcome produced by capability, authority boundaries, human oversight design, and auditable governance infrastructure. L5 is therefore retained as the framework's full-automation endpoint: a \emph{Lawful Agent Society} remains theoretically necessary even when it is not yet an observed product class.
 
 \begin{acks}
 This manuscript is prepared as a submission draft. Funding acknowledgments and institutional approval statements will be finalized in the camera-ready stage.
@@ -317,47 +350,47 @@ This manuscript is prepared as a submission draft. Funding acknowledgments and i
 \appendix
 
 \section{Survey Corpora: Named Exemplars and Product Inventory}
-The closed-product corpus is fully enumerated below. Because the open-source corpus contains 1,704 rated projects, the appendix reports representative named exemplars while the full machine-readable inventory is preserved in the survey artifacts.
+The closed-product corpus is fully enumerated below. Because the open-source corpus contains 1,704 rated projects, the appendix reports representative named exemplars while the full machine-readable inventory is preserved in the survey artifacts. For open-source exemplars, we report the empirical profile ID alongside the original threshold-based raw label retained in the released dataset. These legacy raw labels are included for auditability; they should not be read as proof that the revised framework observes empirical L5 deployments.
 \begin{table*}[t]
-\caption{Representative open-source exemplars from the rated corpus (L0--L2).}
+\caption{Representative open-source exemplars from lower and middle empirical profiles. Legacy raw labels are shown as audit trails from the original rubric.}
 \label{tab:oss-exemplars-1}
 \scriptsize
-\begin{tabularx}{\textwidth}{p{0.06\textwidth}p{0.27\textwidth}p{0.09\textwidth}p{0.08\textwidth}X}
+\begin{tabularx}{\textwidth}{p{0.07\textwidth}p{0.10\textwidth}p{0.25\textwidth}p{0.09\textwidth}p{0.08\textwidth}X}
 \toprule
-Level & Project & Kind & Stars & Why representative \\
+Profile & Legacy raw label & Project & Kind & Stars & Why representative \\
 \midrule
-L0 & anthropics/skills~\cite{repoAnthropicsSkills2026} & application & 84,756 & Public skill repository with no direct production write path. \\
-L0 & humanlayer/humanlayer~\cite{repoHumanlayerHumanlayer2026} & application & 9,658 & Approval-oriented coordination layer that keeps final authority with humans. \\
-L0 & OpenBB-finance/OpenBB~\cite{repoOpenBBFinanceOpenBB2026} & framework & 62,596 & Powerful analytics framework but typically read-heavy in public evidence. \\
-L1 & langflow-ai/langflow~\cite{repoLangflowAiLangflow2026} & framework & 145,276 & Workflow builder with bounded orchestration and operator-centric control. \\
-L1 & langchain-ai/langchain~\cite{repoLangchainAiLangchain2026} & framework & 128,355 & Canonical agent framework, but public evidence mostly shows library-level control. \\
-L1 & OpenHands/OpenHands~\cite{repoOpenHandsOpenHands2026} & application & 68,611 & Developer agent with sandboxed execution and substantial operator steering. \\
-L1 & FlowiseAI/Flowise~\cite{repoFlowiseAIFlowise2026} & application & 50,390 & Visual flow builder for controlled automations and chat workflows. \\
-L2 & Significant-Gravitas/AutoGPT~\cite{repoSignificantGravitasAutoGPT2026} & application & 182,200 & Dynamic looped tool use in bounded environments. \\
-L2 & langgenius/dify~\cite{repoLanggeniusDify2026} & framework & 131,330 & Production workflow platform with agent nodes and runtime controls. \\
-L2 & browser-use/browser-use~\cite{repoBrowserUseBrowserUse2026} & application & 79,673 & Task automation with browser state change but bounded local scope. \\
-L2 & microsoft/autogen~\cite{repoMicrosoftAutogen2026} & framework & 55,197 & Multi-agent orchestration framework with delegated tool use. \\
-L2 & crewAIInc/crewAI~\cite{repoCrewAIIncCrewAI2026} & framework & 45,201 & Role-based multi-agent framework with memory and guardrails. \\
+P0 & L0 & anthropics/skills~\cite{repoAnthropicsSkills2026} & application & 84,756 & Public skill repository with no direct production write path. \\
+P0 & L0 & humanlayer/humanlayer~\cite{repoHumanlayerHumanlayer2026} & application & 9,658 & Approval-oriented coordination layer that keeps final authority with humans. \\
+P0 & L0 & OpenBB-finance/OpenBB~\cite{repoOpenBBFinanceOpenBB2026} & framework & 62,596 & Powerful analytics framework but typically read-heavy in public evidence. \\
+P0 & L1 & OpenHands/OpenHands~\cite{repoOpenHandsOpenHands2026} & application & 68,611 & Developer agent that remains heavily operator-steered despite visible execution capability. \\
+P1 & L1 & FlowiseAI/Flowise~\cite{repoFlowiseAIFlowise2026} & application & 50,390 & Visual flow builder that exposes actuation, but with shallow provenance and governance. \\
+P1 & L2 & browser-use/browser-use~\cite{repoBrowserUseBrowserUse2026} & application & 79,673 & Task automation with browser state change and bounded local scope. \\
+P2 & L1 & langflow-ai/langflow~\cite{repoLangflowAiLangflow2026} & framework & 145,276 & Workflow builder with substantial orchestration capability but moderate authority. \\
+P2 & L1 & langchain-ai/langchain~\cite{repoLangchainAiLangchain2026} & framework & 128,355 & Canonical agent framework whose public evidence is richer in composition than in governance. \\
+P2 & L2 & langgenius/dify~\cite{repoLanggeniusDify2026} & framework & 131,330 & Production workflow platform with agent nodes and runtime controls. \\
+P2 & L2 & microsoft/autogen~\cite{repoMicrosoftAutogen2026} & framework & 55,197 & Multi-agent orchestration framework with delegated tool use and limited formal oversight. \\
+P3 & L2 & Significant-Gravitas/AutoGPT~\cite{repoSignificantGravitasAutoGPT2026} & application & 182,200 & High-authority, high-risk automation archetype with limited governance structure in public evidence. \\
 \bottomrule
 \end{tabularx}
 \end{table*}
 
 \begin{table*}[t]
-\caption{Representative open-source exemplars from the rated corpus (L3--L5).}
+\caption{Representative open-source exemplars from the highest empirical profile. Legacy L5 raw labels do not imply observed empirical L5 deployments in the revised framework.}
 \label{tab:oss-exemplars-2}
 \scriptsize
-\begin{tabularx}{\textwidth}{p{0.06\textwidth}p{0.27\textwidth}p{0.09\textwidth}p{0.08\textwidth}X}
+\begin{tabularx}{\textwidth}{p{0.07\textwidth}p{0.10\textwidth}p{0.25\textwidth}p{0.09\textwidth}p{0.08\textwidth}X}
 \toprule
-Level & Project & Kind & Stars & Why representative \\
+Profile & Legacy raw label & Project & Kind & Stars & Why representative \\
 \midrule
-L3 & KeygraphHQ/shannon~\cite{repoKeygraphHQShannon2026} & application & 31,641 & Higher-autonomy application with stronger governance framing in public evidence. \\
-L3 & RightNow-AI/openfang~\cite{repoRightNowAIOpenfang2026} & framework & 10,433 & Open-source agent stack emphasizing security and policy controls. \\
-L3 & ag2ai/ag2~\cite{repoAg2aiAg22026} & framework & 4,222 & Multi-agent framework with more explicit checkpointing and coordinated autonomy. \\
-L4 & MervinPraison/PraisonAI~\cite{repoMervinPraisonPraisonAI2026} & framework & 5,626 & More mature orchestration and evaluation posture than typical OSS frameworks. \\
-L4 & IBM/mcp-context-forge~\cite{repoIBMMcpContextForge2026} & framework & 3,370 & Strong observability and control surface around tool context handling. \\
-L5 & embabel/embabel-agent~\cite{repoEmbabelEmbabelAgent2026} & framework & 3,153 & Open-ended agent architecture approaching cross-domain autonomy claims. \\
-L5 & wonderwhy-er/DesktopCommanderMCP~\cite{repoWonderwhyErDesktopCommanderMCP2026} & application & 5,596 & Desktop-control agent with broad side-effect surface in public evidence. \\
-L5 & vxcontrol/pentagi~\cite{repoVxcontrolPentagi2026} & application & 9,085 & Security-operation agent with unusually high authority claims. \\
+P4 & L2 & crewAIInc/crewAI~\cite{repoCrewAIIncCrewAI2026} & framework & 45,201 & Strong orchestration stack with unusually high autonomy scores for a widely adopted framework. \\
+P4 & L3 & KeygraphHQ/shannon~\cite{repoKeygraphHQShannon2026} & application & 31,641 & Higher-autonomy application with stronger governance framing in public evidence. \\
+P4 & L3 & RightNow-AI/openfang~\cite{repoRightNowAIOpenfang2026} & framework & 10,433 & Open-source agent stack emphasizing security and policy controls. \\
+P4 & L3 & ag2ai/ag2~\cite{repoAg2aiAg22026} & framework & 4,222 & Multi-agent framework with more explicit checkpointing and coordinated autonomy. \\
+P4 & L4 & MervinPraison/PraisonAI~\cite{repoMervinPraisonPraisonAI2026} & framework & 5,626 & Mature orchestration and evaluation posture relative to typical OSS frameworks. \\
+P4 & L4 & IBM/mcp-context-forge~\cite{repoIBMMcpContextForge2026} & framework & 3,370 & Strong observability and control surface around tool context handling. \\
+P4 & L5 & embabel/embabel-agent~\cite{repoEmbabelEmbabelAgent2026} & framework & 3,153 & Illustrates how the original threshold rubric could assign a high-end raw label without proving institution-level governance. \\
+P4 & L5 & wonderwhy-er/DesktopCommanderMCP~\cite{repoWonderwhyErDesktopCommanderMCP2026} & application & 5,596 & Broad desktop actuation surface, but still short of the institutional controls required for empirical L5. \\
+P4 & L5 & vxcontrol/pentagi~\cite{repoVxcontrolPentagi2026} & application & 9,085 & Security-operation agent with unusually high authority claims and partial governance signals. \\
 \bottomrule
 \end{tabularx}
 \end{table*}
@@ -457,7 +490,7 @@ Microsoft & Copilot Studio~\cite{prodMicrosoftCopilotStudio2026} & agent\_builde
 NVIDIA & NVIDIA AI Foundry~\cite{prodNVIDIANVIDIAAIFoundry2026} & agent\_builder & A3 & Agent-construction surface. \\
 NVIDIA & NVIDIA NIM~\cite{prodNVIDIANVIDIANIM2026} & enterprise\_platform & A4 & Managed enterprise platform. \\
 OpenAI & Deep Research~\cite{prodOpenAIDeepResearch2026} & workflow\_automation & A3 & Task-delegation workflow product. \\
-OpenAI & Operator~\cite{prodOpenAIOperator2026} & autonomous\_system & A5 & Open-ended cross-service autonomy claim. \\
+OpenAI & Operator~\cite{prodOpenAIOperator2026} & autonomous\_system & A5 & Legacy product-ladder boundary probe rather than confirmed empirical L5. \\
 Perplexity & Perplexity Deep Research~\cite{prodPerplexityPerplexityDeepResearch2026} & workflow\_automation & A3 & Task-delegation workflow product. \\
 \bottomrule
 \end{tabularx}

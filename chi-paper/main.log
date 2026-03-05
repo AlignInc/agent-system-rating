@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.10.26)  6 MAR 2026 02:56
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.10.26)  6 MAR 2026 03:20
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1123,8 +1123,6 @@ LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/n' will be
 (Font)              scaled to size 9.0pt on input line 88.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/n' will be
 (Font)              scaled to size 10.95pt on input line 88.
-LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/it' will be
-(Font)              scaled to size 9.0pt on input line 88.
 LaTeX Font Info:    Font shape `TS1/LinuxLibertineT-TLF/m/n' will be
 (Font)              scaled to size 9.0pt on input line 88.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/n' will be
@@ -1143,7 +1141,12 @@ LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
 (Font)              scaled to size 9.0pt on input line 88.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
 (Font)              scaled to size 9.0pt on input line 88.
+LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/it' will be
+(Font)              scaled to size 9.0pt on input line 88.
 
+
+
+Underfull \vbox (badness 3977) has occurred while \output is active []
 
 
 
@@ -1162,93 +1165,28 @@ Underfull \hbox (badness 10000) in paragraph at lines 134--134
  []
 
 
-Underfull \hbox (badness 1748) in paragraph at lines 173--173
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+
+Underfull \hbox (badness 1748) in paragraph at lines 176--176
 []|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Threat mod-els, bench-mark out-
  []
 
 
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 196--196
-[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Supervised pro-duc-tion
+Underfull \hbox (badness 1910) in paragraph at lines 199--199
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Assistant as ref-er-ence; user re-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 196--196
-[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Human sign-off as gov-er-nance
+Underfull \hbox (badness 2334) in paragraph at lines 199--199
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Co-pilot mode; user re-peat-edly
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 196--196
-[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) A-ODD-bounded au-
- []
-
-
-Underfull \hbox (badness 2529) in paragraph at lines 196--196
-[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Exceptional and con-tro-ver-sial in
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 213--213
-[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Open-source
- []
-
-
-Underfull \hbox (badness 1681) in paragraph at lines 213--213
-[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) 1,704 projects; 1,112 ap-pli-ca-
- []
-
-
-Underfull \hbox (badness 2393) in paragraph at lines 213--213
-\T1/LinuxLibertineT-TLF/m/n/8 (+20) L2: 859 (50.4%), L3--L5: 58
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 213--213
-\T1/LinuxLibertineT-TLF/m/n/8 (+20) ex-pose bounded, operator-steered
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 213--213
-\T1/LinuxLibertineT-TLF/m/n/8 (+20) than high-authority pro-duc-tion
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 213--213
-[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Closed-source
- []
-
-LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 6.0pt on input line 221.
-
-Underfull \hbox (badness 1546) in paragraph at lines 233--233
-[]|\T1/LinuxLibertineT-TLF/m/n/6 (+20) OpenAI API [[]], An-thropic API [[]], Ge
-m-ini API [[]],
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 233--233
-[]|\T1/LinuxLibertineT-TLF/m/n/6 (+20) Workflow au-toma-tion / agent
- []
-
-
-Underfull \hbox (badness 3407) in paragraph at lines 251--251
-[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Strong O+T and
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 251--251
-\T1/LinuxLibertineT-TLF/m/n/8 (+20) ded-i-cated gov-er-
- []
-
-
-Underfull \hbox (badness 1077) in paragraph at lines 251--251
-[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Certification plus
- []
-
-
-Underfull \hbox (badness 1028) in paragraph at lines 251--251
-\T1/LinuxLibertineT-TLF/m/n/8 (+20) con-tin-u-ous mon-i-
+Underfull \hbox (badness 10000) in paragraph at lines 199--199
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) High-authority su-per-vised
  []
 
 
@@ -1257,9 +1195,9 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
-(Font)              scaled to size 9.0pt on input line 252.
+(Font)              scaled to size 9.0pt on input line 204.
 LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
-(Font)              scaled to size 7.0pt on input line 252.
+(Font)              scaled to size 7.0pt on input line 204.
 [2.2{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/libertine/lbtn_oexx6f.e
 nc}]
 Underfull \vbox (badness 10000) has occurred while \output is active []
@@ -1267,47 +1205,103 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
+Overfull \vbox (21.4896pt too high) has occurred while \output is active []
 
 
 
 [3.3]
+Underfull \hbox (badness 10000) in paragraph at lines 216--216
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Open-source
+ []
+
+
+Underfull \hbox (badness 1681) in paragraph at lines 216--216
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) 1,704 projects; 1,112 ap-pli-ca-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 216--216
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Closed-source
+ []
+
+LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
+(Font)              scaled to size 6.0pt on input line 225.
+
+Underfull \hbox (badness 1546) in paragraph at lines 259--259
+[]|\T1/LinuxLibertineT-TLF/m/n/6 (+20) OpenAI API [[]], An-thropic API [[]], Ge
+m-ini API [[]],
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 259--259
+[]|\T1/LinuxLibertineT-TLF/m/n/6 (+20) Workflow au-toma-tion / agent
+ []
+
+
+Underfull \hbox (badness 4713) in paragraph at lines 259--259
+[]|\T1/LinuxLibertineT-TLF/m/n/6 (+20) Beyond ob-served
+ []
 
 
 
-[4.4] Processing 'acks' comment.
+
+Underfull \hbox (badness 3407) in paragraph at lines 278--278
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Strong O+T and
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 278--278
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) ded-i-cated gov-er-
+ []
+
+
+Underfull \hbox (badness 1077) in paragraph at lines 278--278
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Certification plus
+ []
+
+
+Underfull \hbox (badness 1028) in paragraph at lines 278--278
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) con-tin-u-ous mon-i-
+ []
+
+
+
+[4.4]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+[5.5]
+
+Processing 'acks' comment.
 \openout3 = `comment.cut'.
 
  Comment 'acks' writing to comment.cut.
 Straight input of comment.cut. (./comment.cut)
 
-
-
-[5.5
-
-]
-Underfull \hbox (badness 10000) in alignment at lines 382--382
+[6.6]
+Underfull \hbox (badness 10000) in alignment at lines 415--415
 [][][][][] 
  []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 463--463
-[]|\T1/LinuxLibertineT-TLF/m/n/6 (+20) Open-ended cross-service au-ton-omy
- []
-
-LaTeX Font Info:    Trying to load font information for T1+zi4 on input line 46
-7.
+LaTeX Font Info:    Trying to load font information for T1+zi4 on input line 50
+0.
 (/usr/local/texlive/2025/texmf-dist/tex/latex/inconsolata/t1zi4.fd
 File: t1zi4.fd 2018/01/14 T1/zi4 (Inconsolata)
 )
 LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
-(Font)              scaled to size 9.0pt on input line 467.
+(Font)              scaled to size 9.0pt on input line 500.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `zi4' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
-(Font)              scaled to size 7.0pt on input line 467.
+(Font)              scaled to size 7.0pt on input line 500.
 
 
 (./main.bbl
@@ -1324,108 +1318,108 @@ LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/it' will be
 LaTeX Info: Redefining \tempurl on input line 192.
 LaTeX Info: Redefining \tempurl on input line 207.
 LaTeX Info: Redefining \tempurl on input line 222.
-LaTeX Info: Redefining \tempurl on input line 248.
-LaTeX Info: Redefining \tempurl on input line 262.
 
 
-[6.6
+[7.7
 
 {/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/inconsolata/i4-t1-4.enc}]
+LaTeX Info: Redefining \tempurl on input line 248.
+LaTeX Info: Redefining \tempurl on input line 262.
 LaTeX Info: Redefining \tempurl on input line 276.
 LaTeX Info: Redefining \tempurl on input line 291.
 LaTeX Info: Redefining \tempurl on input line 306.
-LaTeX Info: Redefining \tempurl on input line 321.
-LaTeX Info: Redefining \tempurl on input line 338.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 
+LaTeX Info: Redefining \tempurl on input line 321.
+LaTeX Info: Redefining \tempurl on input line 338.
 LaTeX Info: Redefining \tempurl on input line 355.
 LaTeX Info: Redefining \tempurl on input line 369.
 LaTeX Info: Redefining \tempurl on input line 384.
-LaTeX Info: Redefining \tempurl on input line 399.
-LaTeX Info: Redefining \tempurl on input line 414.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-
-[7.7]
-LaTeX Info: Redefining \tempurl on input line 429.
-LaTeX Info: Redefining \tempurl on input line 444.
-LaTeX Info: Redefining \tempurl on input line 473.
-LaTeX Info: Redefining \tempurl on input line 502.
-LaTeX Info: Redefining \tempurl on input line 516.
-LaTeX Info: Redefining \tempurl on input line 543.
-LaTeX Info: Redefining \tempurl on input line 558.
-LaTeX Info: Redefining \tempurl on input line 573.
-LaTeX Info: Redefining \tempurl on input line 588.
-LaTeX Info: Redefining \tempurl on input line 603.
-LaTeX Info: Redefining \tempurl on input line 617.
-LaTeX Info: Redefining \tempurl on input line 631.
-LaTeX Info: Redefining \tempurl on input line 645.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-
-LaTeX Info: Redefining \tempurl on input line 662.
-LaTeX Info: Redefining \tempurl on input line 676.
-LaTeX Info: Redefining \tempurl on input line 688.
-LaTeX Info: Redefining \tempurl on input line 703.
-LaTeX Info: Redefining \tempurl on input line 718.
-LaTeX Info: Redefining \tempurl on input line 733.
-LaTeX Info: Redefining \tempurl on input line 748.
-LaTeX Info: Redefining \tempurl on input line 762.
-LaTeX Info: Redefining \tempurl on input line 776.
-LaTeX Info: Redefining \tempurl on input line 791.
-LaTeX Info: Redefining \tempurl on input line 806.
-LaTeX Info: Redefining \tempurl on input line 821.
-LaTeX Info: Redefining \tempurl on input line 836.
-LaTeX Info: Redefining \tempurl on input line 851.
-LaTeX Info: Redefining \tempurl on input line 866.
-LaTeX Info: Redefining \tempurl on input line 881.
-LaTeX Info: Redefining \tempurl on input line 896.
-LaTeX Info: Redefining \tempurl on input line 911.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 
 [8.8]
-LaTeX Info: Redefining \tempurl on input line 926.
-LaTeX Info: Redefining \tempurl on input line 941.
+LaTeX Info: Redefining \tempurl on input line 399.
+LaTeX Info: Redefining \tempurl on input line 414.
+LaTeX Info: Redefining \tempurl on input line 429.
+LaTeX Info: Redefining \tempurl on input line 444.
+LaTeX Info: Redefining \tempurl on input line 459.
+LaTeX Info: Redefining \tempurl on input line 488.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+LaTeX Info: Redefining \tempurl on input line 502.
+LaTeX Info: Redefining \tempurl on input line 516.
+LaTeX Info: Redefining \tempurl on input line 531.
+LaTeX Info: Redefining \tempurl on input line 546.
+LaTeX Info: Redefining \tempurl on input line 561.
+LaTeX Info: Redefining \tempurl on input line 576.
+LaTeX Info: Redefining \tempurl on input line 590.
+LaTeX Info: Redefining \tempurl on input line 604.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+[9.9]
+LaTeX Info: Redefining \tempurl on input line 618.
+LaTeX Info: Redefining \tempurl on input line 635.
+LaTeX Info: Redefining \tempurl on input line 649.
+LaTeX Info: Redefining \tempurl on input line 661.
+LaTeX Info: Redefining \tempurl on input line 676.
+LaTeX Info: Redefining \tempurl on input line 691.
+LaTeX Info: Redefining \tempurl on input line 706.
+LaTeX Info: Redefining \tempurl on input line 721.
+LaTeX Info: Redefining \tempurl on input line 735.
+LaTeX Info: Redefining \tempurl on input line 749.
+LaTeX Info: Redefining \tempurl on input line 764.
+LaTeX Info: Redefining \tempurl on input line 779.
+LaTeX Info: Redefining \tempurl on input line 794.
+LaTeX Info: Redefining \tempurl on input line 809.
+LaTeX Info: Redefining \tempurl on input line 824.
+LaTeX Info: Redefining \tempurl on input line 839.
+LaTeX Info: Redefining \tempurl on input line 854.
+LaTeX Info: Redefining \tempurl on input line 869.
+LaTeX Info: Redefining \tempurl on input line 884.
+LaTeX Info: Redefining \tempurl on input line 899.
+LaTeX Info: Redefining \tempurl on input line 914.
+LaTeX Info: Redefining \tempurl on input line 931.
+LaTeX Info: Redefining \tempurl on input line 943.
 LaTeX Info: Redefining \tempurl on input line 958.
-LaTeX Info: Redefining \tempurl on input line 970.
+LaTeX Info: Redefining \tempurl on input line 973.
 LaTeX Info: Redefining \tempurl on input line 985.
 LaTeX Info: Redefining \tempurl on input line 1000.
-LaTeX Info: Redefining \tempurl on input line 1012.
-LaTeX Info: Redefining \tempurl on input line 1027.
-LaTeX Info: Redefining \tempurl on input line 1042.
-LaTeX Info: Redefining \tempurl on input line 1057.
-LaTeX Info: Redefining \tempurl on input line 1072.
-LaTeX Info: Redefining \tempurl on input line 1087.
-LaTeX Info: Redefining \tempurl on input line 1102.
-LaTeX Info: Redefining \tempurl on input line 1118.
-LaTeX Info: Redefining \tempurl on input line 1168.
-LaTeX Info: Redefining \tempurl on input line 1183.
-LaTeX Info: Redefining \tempurl on input line 1198.
-LaTeX Info: Redefining \tempurl on input line 1213.
+LaTeX Info: Redefining \tempurl on input line 1015.
+LaTeX Info: Redefining \tempurl on input line 1030.
+LaTeX Info: Redefining \tempurl on input line 1045.
+LaTeX Info: Redefining \tempurl on input line 1060.
+LaTeX Info: Redefining \tempurl on input line 1075.
+LaTeX Info: Redefining \tempurl on input line 1091.
+
+
+LaTeX Info: Redefining \tempurl on input line 1141.
+LaTeX Info: Redefining \tempurl on input line 1156.
+LaTeX Info: Redefining \tempurl on input line 1171.
+LaTeX Info: Redefining \tempurl on input line 1186.
+LaTeX Info: Redefining \tempurl on input line 1203.
+LaTeX Info: Redefining \tempurl on input line 1215.
 LaTeX Info: Redefining \tempurl on input line 1230.
-LaTeX Info: Redefining \tempurl on input line 1242.
-LaTeX Info: Redefining \tempurl on input line 1257.
-LaTeX Info: Redefining \tempurl on input line 1272.
+LaTeX Info: Redefining \tempurl on input line 1245.
+LaTeX Info: Redefining \tempurl on input line 1260.
+LaTeX Info: Redefining \tempurl on input line 1275.
 LaTeX Info: Redefining \tempurl on input line 1287.
-LaTeX Info: Redefining \tempurl on input line 1302.
-LaTeX Info: Redefining \tempurl on input line 1314.
-LaTeX Info: Redefining \tempurl on input line 1328.
-LaTeX Info: Redefining \tempurl on input line 1342.
-LaTeX Info: Redefining \tempurl on input line 1360.
-LaTeX Info: Redefining \tempurl on input line 1374.
-
-
-LaTeX Info: Redefining \tempurl on input line 1389.
+LaTeX Info: Redefining \tempurl on input line 1301.
+LaTeX Info: Redefining \tempurl on input line 1315.
+LaTeX Info: Redefining \tempurl on input line 1333.
+LaTeX Info: Redefining \tempurl on input line 1347.
+LaTeX Info: Redefining \tempurl on input line 1362.
 )
 
 Class acmart Warning: ACM reference format is mandatory 
@@ -1440,7 +1434,7 @@ Package balance Warning: You have called \balance in second column
 (balance)                Columns might not be balanced.
 
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 8.8pt on input line 554.
+(Font)              scaled to size 8.8pt on input line 587.
 
 Overfull \hbox (8.9816pt too wide) has occurred while \output is active
  [][][][][][][] 
@@ -1456,23 +1450,23 @@ File: se-pdfdoc.def 2019/11/29 v1.12 stringenc: PDFDocEncoding
 )
 (/usr/local/texlive/2025/texmf-dist/tex/generic/stringenc/se-utf8.def
 File: se-utf8.def 2019/11/29 v1.12 stringenc: UTF-8
-) [9.9]
+) [10.10]
 (./main.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 0BD9645D7BA2C0C8CD06EBFC5AF489DC;6090.
+(rerunfilecheck)             Checksum: 42B29E48B2BA7A2384298077BFDC4E6F;7199.
  ) 
 Here is how much of TeX's memory you used:
- 24030 strings out of 473190
- 391106 string characters out of 5715799
- 1307698 words of memory out of 5000000
- 45986 multiletter control sequences out of 15000+600000
- 744208 words of font info for 482 fonts, out of 8000000 for 9000
+ 24109 strings out of 473190
+ 392922 string characters out of 5715799
+ 1316970 words of memory out of 5000000
+ 45985 multiletter control sequences out of 15000+600000
+ 750687 words of font info for 530 fonts, out of 8000000 for 9000
  1302 hyphenation exceptions out of 8191
- 90i,12n,131p,1040b,1565s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,12n,131p,1305b,1565s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/inconsolata/Inconsolat
 a-zi4r.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/newtx/Liberti
 neMathMI.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/newtx/Liber
@@ -1484,10 +1478,10 @@ ic/libertine/LinLibertineTB.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1
 /public/libertine/LinLibertineTI.pfb></usr/local/texlive/2025/texmf-dist/fonts/
 type1/public/newtx/txmiaX.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/p
 ublic/newtx/txsys.pfb>
-Output written on main.pdf (9 pages, 480347 bytes).
+Output written on main.pdf (10 pages, 487773 bytes).
 PDF statistics:
- 976 PDF objects out of 1000 (max. 8388607)
- 718 compressed objects within 8 object streams
- 236 named destinations out of 1000 (max. 500000)
- 95497 words of extra memory for PDF output out of 106986 (max. 10000000)
+ 983 PDF objects out of 1000 (max. 8388607)
+ 724 compressed objects within 8 object streams
+ 244 named destinations out of 1000 (max. 500000)
+ 95529 words of extra memory for PDF output out of 106986 (max. 10000000)
 
