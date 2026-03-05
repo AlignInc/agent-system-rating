@@ -50,7 +50,7 @@
 \begin{abstract}
 AI systems are increasingly agentic: they plan, call tools, and change external state across personal, public, and organizational settings. This shift turns model errors into real-world incidents and makes autonomy a joint property of capability, authority boundaries, oversight design, traceability, and accountable ownership. We contribute (1) A2T, a six-axis Autonomy and Accountability Taxonomy for agent-system deployments; and (2) an L0--L5 scalar taxonomy that instantiates the Levels of Automation Model (LOM) tradition for agent systems.
 
-Our L0--L5 is designed for communication and certification while remaining domain-agnostic. We argue that the L5 endpoint is a \emph{Lawful Agent Society}: autonomy governed by normative and institutional constraints beyond technical guardrails. A pilot public-evidence inventory illustrates how contemporary systems cluster around configurable L2--L3 deployments.
+Our L0--L5 is designed for communication and certification while remaining domain-agnostic. We argue that the L5 endpoint is a \emph{Lawful Agent Society}: autonomy governed by normative and institutional constraints beyond technical guardrails. A public-evidence survey of 1,704 open-source projects and 53 closed-source products shows that contemporary systems cluster around bounded L1--L2 or A0--A3 configurations, with only sparse evidence for higher-autonomy deployments.
 \end{abstract}
 
 \keywords{agent systems, AI systems, levels of automation, autonomy levels, human-in-the-loop, governance, auditability}
@@ -97,6 +97,7 @@ This paper contributes:
   \item \textbf{A2T}, a six-axis taxonomy to measure autonomy and accountability in agent-system deployments.
   \item An \textbf{L0--L5} scalar classification for agent systems as an LOM instantiation, borrowing communicative intuition from established automation taxonomies.
   \item A certifiable assessment workflow, \textbf{AI System Automation Certificate (ASAC)}, with evidence requirements and recertification triggers.
+  \item A cross-ecosystem public-evidence survey of 1,704 open-source projects and 53 named closed products, showing how current ecosystems distribute across bounded autonomy tiers.
   \item A conceptual L5 endpoint, \textbf{Lawful Agent Society}, for autonomy governed by normative and institutional constraints.
 \end{enumerate}
 
@@ -138,6 +139,11 @@ NIST AI RMF 1.0 \cite{nist2023airmf} & Governance framework & N/A & Govern/Map/M
 We define a PRISMA 2020-aligned protocol \cite{prisma2020} and execute search design as of 2026-03-06. Target databases are arXiv, ACM Digital Library, IEEE Xplore, Scopus, and Web of Science. Inclusion criteria focus on autonomy levels, governance/oversight mechanisms, measurable indicators, and deployment-relevant risk controls.
 
 Because multiple databases require institutional access, we separate reproducibility into two layers: (1) fully reproducible query templates, and (2) per-database count recording at execution time. arXiv counts are reproducible through API-reported total results. Restricted databases are recorded with query string, date, filters, and exported result count.
+
+\subsection{Public-Evidence Survey Corpus}
+In parallel with the literature review, we constructed two public-evidence survey corpora dated 2026-03-06 to ground the taxonomy in contemporary systems. The open-source corpus contains 1,704 GitHub projects with at least 500 stars whose repository metadata and public materials positioned them as agent-related frameworks or applications. The closed-source corpus contains 53 named products from 22 companies spanning the United States, China, the European Union, and Canada. For the closed-source side, the unit of analysis is the product rather than the firm because one vendor may simultaneously expose an A0 chat assistant, an A2 API, an A3 workflow product, and an A4 enterprise platform.
+
+Open-source items were rated on the full A2T vector and then mapped to L0--L5. Closed products were rated on an A0--A5 product ladder derived from public product packaging, authority surface, and documented operating scope; this coarser ladder is necessary because external documentation often exposes product authority more clearly than internal orchestration details. Across both corpora, evidence was restricted to official product pages, documentation, governance/security pages, and repository materials available at snapshot time.
 
 \subsection{Coding and Synthesis}
 We combine thematic synthesis with structured coding. Each study is coded across capability, authority, oversight, traceability, risk, and governance indicators. We then run consistency review among coders and synthesize axis boundaries. Agreement reporting uses standard inter-rater metrics during validation (for example, Cohen-type and Fleiss-type kappas) \cite{diamond2014delphi,fleiss1971}.
@@ -190,28 +196,44 @@ L5 & Lawful Agent Society & Open-ended autonomy beyond any single A-ODD; require
 \end{tabularx}
 \end{table*}
 
-\subsection{Pilot Public-Evidence Inventory}
-We scored representative systems using only public evidence (official docs, product documentation, governance/security pages, and framework docs). This creates a transparent but conservative estimate because internal controls are not directly observable \cite{cihon2025autonomy,openai2023governing}.
+\subsection{Corpus-Scale Public-Evidence Survey}
+The survey corpus is substantially larger than the illustrative pilot inventory used in the initial taxonomy framing. Table~\ref{tab:survey-corpora} summarizes the two corpora. On the open-source side, 1,519 of 1,704 projects (89.1\%) fall in L1--L2, and only 58 (3.4\%) land in L3--L5. This indicates that public agent ecosystems already normalize multi-step tool use, but rarely expose the stronger oversight, traceability, and governance posture needed for higher-autonomy claims. The L3--L5 tail is split almost evenly between frameworks (31) and applications (27), suggesting that mature autonomy remains exceptional regardless of packaging.
 
 \begin{table*}[t]
-\caption{Condensed pilot inventory from public evidence. Scores are nominal deployment assumptions and may vary by configuration.}
-\label{tab:pilot-condensed}
-\scriptsize
-\begin{tabularx}{\textwidth}{p{0.19\textwidth}p{0.12\textwidth}X p{0.16\textwidth}p{0.08\textwidth}}
+\caption{Summary of the two public-evidence survey corpora.}
+\label{tab:survey-corpora}
+\small
+\begin{tabularx}{\textwidth}{p{0.12\textwidth}p{0.15\textwidth}p{0.20\textwidth}p{0.19\textwidth}X}
 \toprule
-System & Type & Evidence basis (public) & Nominal A2T (C,A,O,T,R,G) & L-level \\
+Corpus & Unit of analysis & Coverage & Level distribution & Primary reading \\
 \midrule
-OpenAI Responses API & Commercial API & Built-in tools and agent-like interfaces in official docs \cite{openai2023governing}. & (3,2,2,2,3,1) & L2 \\
-Amazon Bedrock Agents & Commercial platform & Action groups, orchestration, and deployment controls in platform docs. & (3,3,2,2,4,2) & L2--L3 \\
-Vertex AI Agent Builder & Commercial platform & Tool governance and organizational integration documentation. & (3,3,2,2,4,2) & L2--L3 \\
-Microsoft Copilot Studio & Commercial platform & Agent-building and governance guidance in product docs. & (3,3,2,2,4,3) & L2--L3 \\
-UiPath Agents & Automation platform & Policy controls and audit log emphasis in cloud documentation. & (3,4,3,4,4,4) & L3 \\
-LangChain / LangGraph & Open-source framework & Tool-using agent patterns, HITL interrupts, persistence features. & (3,2,3,2,4,1) & L2 \\
-LlamaIndex / AutoGen & Open-source framework & Agent orchestration and workflow composition support. & (3,2,2,2,4,1) & L2 \\
-Dify / OpenHands & Open-source platform & Agent workflow builders with operational controls and runtime constraints. & (3--4,3,2,2--3,4,2) & L2--L3 \\
+Open-source projects & GitHub project & 1,704 projects; 1,112 applications and 592 frameworks; stars $\geq$ 500 & L0: 127 (7.5\%), L1: 660 (38.7\%), L2: 859 (50.4\%), L3--L5: 58 (3.4\%) & Public repositories overwhelmingly expose bounded, operator-steered or locally scoped autonomy rather than high-authority production governance. \\
+Closed-source products & Named product surface & 53 products from 22 companies across US/CN/EU/CA & A0: 15 (28.3\%), A1: 1 (1.9\%), A2: 16 (30.2\%), A3: 12 (22.6\%), A4: 8 (15.1\%), A5: 1 (1.9\%) & Commercial packaging forms a ladder from chat surfaces to workflow products, enterprise platforms, and a single publicly visible A5-style system. \\
 \bottomrule
 \end{tabularx}
 \end{table*}
+
+The closed-product corpus shows a clearer commercial ladder. All 15 chat products are A0; the only A1 case is search; model APIs and coding tools cluster at A2; workflow automation products and agent builders cluster at A3; enterprise platforms cluster at A4; and only one product, Operator, reaches A5 in our public-evidence reading. This alignment is not merely between firms but within firms. OpenAI alone spans ChatGPT (A0), Codex and the OpenAI API (A2), Deep Research (A3), and Operator (A5) \cite{prodOpenAIChatGPT2026,prodOpenAICodex2026,prodOpenAIOpenAIAPI2026,prodOpenAIDeepResearch2026,prodOpenAIOperator2026}. Similar within-vendor tiering appears for Google, Microsoft, Cohere, Mistral, and Perplexity. Regionally, the US-heavy sample accounts for 14 of the 21 A3--A5 products, while the Chinese subset is dominated by paired chat and API offerings. We interpret this as a market-packaging pattern rather than a claim that one region has intrinsically ``more autonomous'' models.
+
+\begin{table*}[t]
+\caption{Closed-product ladder observed in the public-evidence survey.}
+\label{tab:closed-product-ladder}
+\scriptsize
+\begin{tabularx}{\textwidth}{p{0.17\textwidth}p{0.06\textwidth}p{0.09\textwidth}p{0.30\textwidth}X}
+\toprule
+Product form & $n$ & Typical A-level & Representative products & Interpretation \\
+\midrule
+Chat assistant & 15 & A0 & ChatGPT~\cite{prodOpenAIChatGPT2026}, Claude~\cite{prodAnthropicClaude2026}, Gemini~\cite{prodGoogleGemini2026}, Kimi~\cite{prodMoonshotAIKimi2026}, Le Chat~\cite{prodMistralLeChat2026} & Conversational surfaces with limited direct authority over external systems. \\
+Search assistant & 1 & A1 & Perplexity Search~\cite{prodPerplexityPerplexitySearch2026} & Retrieval-heavy assistance adds routing and evidence aggregation without broad actuation. \\
+Model API / coding surface & 16 & A2 & OpenAI API~\cite{prodOpenAIOpenAIAPI2026}, Anthropic API~\cite{prodAnthropicAnthropicAPI2026}, Gemini API~\cite{prodGoogleGeminiAPI2026}, Codex~\cite{prodOpenAICodex2026}, Claude Code~\cite{prodAnthropicClaudeCode2026}, Hunyuan~\cite{prodTencentHunyuan2026} & Developers can bind tools and write actions, but authority usually remains application-bounded. \\
+Workflow automation / agent builder & 12 & A3 & Deep Research~\cite{prodOpenAIDeepResearch2026}, Amazon Q~\cite{prodAmazonAmazonQ2026}, Copilot Studio~\cite{prodMicrosoftCopilotStudio2026}, Vertex AI Agent Builder~\cite{prodGoogleVertexAIAgentBuilder2026}, Mistral Agents API~\cite{prodMistralMistralAgentsAPI2026}, AutoGLM~\cite{prodZhipuAIAutoGLM2026} & Productized multi-step execution with explicit user task delegation and stronger oversight expectations. \\
+Enterprise platform & 8 & A4 & Amazon Bedrock~\cite{prodAmazonAmazonBedrock2026}, Azure OpenAI Service~\cite{prodMicrosoftAzureOpenAIService2026}, Qianfan Model Studio~\cite{prodBaiduQianfanModelStudio2026}, Cohere Platform~\cite{prodCohereCoherePlatform2026}, Aleph Alpha Platform~\cite{prodAlephAlphaAlephAlphaPlatform2026}, NVIDIA NIM~\cite{prodNVIDIANVIDIANIM2026} & Managed organizational deployment surfaces combine runtime, policy, and administrative control layers. \\
+Autonomous system & 1 & A5 & Operator~\cite{prodOpenAIOperator2026} & The only product in the sample publicly framed as open-ended cross-service autonomy. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+The open-source corpus is noisier because repository metadata mix end-user applications, libraries, prompt collections, coordination layers, and infrastructure wrappers. Even with that boundary noise, the named exemplars in Appendix Tables~\ref{tab:oss-exemplars-1} and~\ref{tab:oss-exemplars-2} illustrate an orderly gradient: LangChain and Langflow remain mostly operator-steered L1 scaffolding \cite{repoLangchainAiLangchain2026,repoLangflowAiLangflow2026}; AutoGPT, Dify, browser-use, AutoGen, and CrewAI cluster in L2 \cite{repoSignificantGravitasAutoGPT2026,repoLanggeniusDify2026,repoBrowserUseBrowserUse2026,repoMicrosoftAutogen2026,repoCrewAIIncCrewAI2026}; and the L3--L5 tail is represented by projects such as openfang, PraisonAI, embabel-agent, DesktopCommanderMCP, and pentagi \cite{repoRightNowAIOpenfang2026,repoMervinPraisonPraisonAI2026,repoEmbabelEmbabelAgent2026,repoWonderwhyErDesktopCommanderMCP2026,repoVxcontrolPentagi2026}.
 
 \subsection{Risk-Bounded Governance Interpretation}
 \begin{table}[t]
@@ -258,10 +280,10 @@ Both paths feed agreement analysis and rubric revision.
 
 \section{Discussion}
 \subsection{Why a Multi-Axis Model Is Necessary}
-A single autonomy label hides important trade-offs. High capability with low authority can be safe and useful in constrained deployments, while moderate capability with excessive authority and weak auditability can be operationally fragile. A2T keeps these factors separable and makes control gaps inspectable.
+A single autonomy label hides important trade-offs. High capability with low authority can be safe and useful in constrained deployments, while moderate capability with excessive authority and weak auditability can be operationally fragile. The corpus-level evidence makes this concrete. LangChain and Langflow are highly visible but remain L1 in our public-evidence reading because capability alone does not imply production authority or mature governance \cite{repoLangchainAiLangchain2026,repoLangflowAiLangflow2026}. Conversely, smaller or more specialized systems can rate higher when they expose stronger authority, policy gating, or audit surfaces. Likewise, within one vendor, ChatGPT, Codex, Deep Research, and Operator occupy different autonomy tiers despite sharing upstream model families \cite{prodOpenAIChatGPT2026,prodOpenAICodex2026,prodOpenAIDeepResearch2026,prodOpenAIOperator2026}. A single label attached to the company or model family would erase these operational differences.
 
 \subsection{HCI Implications}
-Oversight quality is not equivalent to ``more approvals.'' Effective intervention requires interaction design that preserves operator understanding and supports timely correction. This aligns with human-AI interaction guidance and oversight literature \cite{amershi2019,endsley2017}. In practice, policy-triggered interrupts for sensitive actions are often more sustainable than forcing fully manual control at every step.
+Oversight quality is not equivalent to ``more approvals.'' Effective intervention requires interaction design that preserves operator understanding and supports timely correction. This aligns with human-AI interaction guidance and oversight literature \cite{amershi2019,endsley2017}. The closed-product ladder suggests that end users mostly encounter autonomy as product packaging transitions: chat (A0), API/coding surfaces (A2), workflow delegation (A3), and managed enterprise platforms (A4). HCI questions therefore differ by tier. A0 surfaces optimize comprehension and recoverability, A2 surfaces require safe tool-binding and permission cues, A3 systems depend on approval and interruption design, and A4 deployments must make policy boundaries legible to administrators as well as operators. In practice, policy-triggered interrupts for sensitive actions are often more sustainable than forcing fully manual control at every step.
 
 \subsection{ASAC: Practical Certification Layer}
 We define ASAC as a deployment-facing process:
@@ -278,63 +300,165 @@ This process can be mapped to NIST AI RMF functions and operationalized inside I
 \section{Limitations and Threats to Validity}
 \begin{itemize}[leftmargin=*]
   \item \textbf{Public-evidence bias:} vendor documentation may under-report internal mitigations or failure modes.
+  \item \textbf{Open-source boundary noise:} the star-and-metadata filter captures adjacent resources, benchmarks, prompt collections, and coordination layers in addition to deployable agents. We retain this boundary because public ecosystems blur these categories, but it likely inflates L0--L1 counts.
+  \item \textbf{Product-form anchoring:} the closed-product A-levels intentionally track externally visible packaging (chat, API, workflow, platform). The strong alignment between product type and A-level is therefore evidence about how the market packages autonomy, not a claim that product type is independent of the rubric.
   \item \textbf{Configuration sensitivity:} L-level is a property of deployed configuration, not framework name.
-  \item \textbf{Search-count incompleteness:} some databases require manual export under institutional access constraints.
+  \item \textbf{Regional and market coverage:} the closed-product corpus is purposive rather than exhaustive and over-represents US-facing products relative to other regions.
 \end{itemize}
 
 \section{Conclusion}
-We provide a CHI-ready measurement and certification blueprint for autonomy in agent systems. The combination of A2T and L0--L5 enables both operational diagnosis and executive communication across personal, public, and organizational deployments. The central claim is that trustworthy agentic autonomy is not a model-only property; it is a socio-technical outcome produced by capability, authority boundaries, human oversight design, and auditable governance infrastructure. At the conceptual endpoint, Lawful Agent Societies motivate constraints beyond technical guardrails toward institutional accountability.
+We provide a CHI-ready measurement and certification blueprint for autonomy in agent systems. The combination of A2T and L0--L5 enables both operational diagnosis and executive communication across personal, public, and organizational deployments. A cross-ecosystem survey of 1,704 open-source projects and 53 closed products shows that most current systems remain concentrated in bounded autonomy tiers, especially L1--L2 and A0--A3. This reinforces the central claim that trustworthy agentic autonomy is not a model-only property; it is a socio-technical outcome produced by capability, authority boundaries, human oversight design, and auditable governance infrastructure. At the conceptual endpoint, Lawful Agent Societies motivate constraints beyond technical guardrails toward institutional accountability.
 
 \begin{acks}
 This manuscript is prepared as a submission draft. Funding acknowledgments and institutional approval statements will be finalized in the camera-ready stage.
 \end{acks}
 
+\clearpage
 \appendix
 
-\section{Full Pilot Inventory (Public-Evidence Grading)}
+\section{Survey Corpora: Named Exemplars and Product Inventory}
+The closed-product corpus is fully enumerated below. Because the open-source corpus contains 1,704 rated projects, the appendix reports representative named exemplars while the full machine-readable inventory is preserved in the survey artifacts.
 \begin{table*}[t]
-\caption{Extended inventory (Part 1).}
-\label{tab:inventory-appendix-1}
+\caption{Representative open-source exemplars from the rated corpus (L0--L2).}
+\label{tab:oss-exemplars-1}
 \scriptsize
-\begin{tabularx}{\textwidth}{p{0.18\textwidth}p{0.12\textwidth}X p{0.15\textwidth}p{0.08\textwidth}}
+\begin{tabularx}{\textwidth}{p{0.06\textwidth}p{0.27\textwidth}p{0.09\textwidth}p{0.08\textwidth}X}
 \toprule
-System & Type & Evidence basis & Nominal A2T & L-level \\
+Level & Project & Kind & Stars & Why representative \\
 \midrule
-OpenAI Responses API & Commercial API & Official tool and agent interface documentation. & (3,2,2,2,3,1) & L2 \\
-AWS Bedrock Agents & Commercial platform & Agent orchestration, action groups, and KB docs. & (3,3,2,2,4,2) & L2--L3 \\
-Vertex AI Agent Builder & Commercial platform & Tool governance and deployment docs. & (3,3,2,2,4,2) & L2--L3 \\
-Microsoft Copilot Studio & Commercial platform & Agent creation and governance references. & (3,3,2,2,4,3) & L2--L3 \\
-Snowflake Cortex Agents & Commercial platform & Agent planning and usage-history observability docs. & (3,3,2,3,4,3) & L2--L3 \\
-Databricks Mosaic AI Agent Framework & Commercial platform & Agent deployment and monitoring docs. & (3,3,2,3,4,3) & L2--L3 \\
-SAP Joule Studio & Commercial suite & Agent orchestration across SAP and non-SAP systems. & (3,4,2,2,4,3) & L2--L3 \\
-ServiceNow Now Assist Agents & Commercial workflow & Product release and capability documentation. & (3,4,2,2,5,3) & L2--L3 \\
-Salesforce Agentforce & Commercial suite & Setup and control references in official help docs. & (3,4,2,2,5,3) & L2--L3 \\
-IBM watsonx Orchestrate & Commercial platform & Logging and workflow oversight guidance. & (3,3,2,4,4,3) & L2--L3 \\
-UiPath Agents & Automation platform & Policy-based governance and audit logging controls. & (3,4,3,4,4,4) & L3 \\
-Automation Anywhere A360 & Automation platform & Audit logs and fallback event handling documentation. & (2,3,2,3,4,3) & L2--L3 \\
+L0 & anthropics/skills~\cite{repoAnthropicsSkills2026} & application & 84,756 & Public skill repository with no direct production write path. \\
+L0 & humanlayer/humanlayer~\cite{repoHumanlayerHumanlayer2026} & application & 9,658 & Approval-oriented coordination layer that keeps final authority with humans. \\
+L0 & OpenBB-finance/OpenBB~\cite{repoOpenBBFinanceOpenBB2026} & framework & 62,596 & Powerful analytics framework but typically read-heavy in public evidence. \\
+L1 & langflow-ai/langflow~\cite{repoLangflowAiLangflow2026} & framework & 145,276 & Workflow builder with bounded orchestration and operator-centric control. \\
+L1 & langchain-ai/langchain~\cite{repoLangchainAiLangchain2026} & framework & 128,355 & Canonical agent framework, but public evidence mostly shows library-level control. \\
+L1 & OpenHands/OpenHands~\cite{repoOpenHandsOpenHands2026} & application & 68,611 & Developer agent with sandboxed execution and substantial operator steering. \\
+L1 & FlowiseAI/Flowise~\cite{repoFlowiseAIFlowise2026} & application & 50,390 & Visual flow builder for controlled automations and chat workflows. \\
+L2 & Significant-Gravitas/AutoGPT~\cite{repoSignificantGravitasAutoGPT2026} & application & 182,200 & Dynamic looped tool use in bounded environments. \\
+L2 & langgenius/dify~\cite{repoLanggeniusDify2026} & framework & 131,330 & Production workflow platform with agent nodes and runtime controls. \\
+L2 & browser-use/browser-use~\cite{repoBrowserUseBrowserUse2026} & application & 79,673 & Task automation with browser state change but bounded local scope. \\
+L2 & microsoft/autogen~\cite{repoMicrosoftAutogen2026} & framework & 55,197 & Multi-agent orchestration framework with delegated tool use. \\
+L2 & crewAIInc/crewAI~\cite{repoCrewAIIncCrewAI2026} & framework & 45,201 & Role-based multi-agent framework with memory and guardrails. \\
 \bottomrule
 \end{tabularx}
 \end{table*}
 
 \begin{table*}[t]
-\caption{Extended inventory (Part 2).}
-\label{tab:inventory-appendix-2}
+\caption{Representative open-source exemplars from the rated corpus (L3--L5).}
+\label{tab:oss-exemplars-2}
 \scriptsize
-\begin{tabularx}{\textwidth}{p{0.18\textwidth}p{0.12\textwidth}X p{0.15\textwidth}p{0.08\textwidth}}
+\begin{tabularx}{\textwidth}{p{0.06\textwidth}p{0.27\textwidth}p{0.09\textwidth}p{0.08\textwidth}X}
 \toprule
-System & Type & Evidence basis & Nominal A2T & L-level \\
+Level & Project & Kind & Stars & Why representative \\
 \midrule
-LangChain & Open source framework & Tool/agent composition with HITL middleware patterns. & (3,2,3,2,4,1) & L2 \\
-LangGraph & Open source framework & Interrupts, persistence, and recovery design patterns. & (3,2,3,2,4,1) & L2 \\
-LlamaIndex & Open source framework & Agentic workflows and tool abstractions. & (3,2,2,2,4,1) & L2 \\
-Microsoft AutoGen & Open source framework & Multi-agent workflow and orchestration examples. & (3,2,2,2,4,1) & L2 \\
-Microsoft Agent Framework & Open source framework & Workflow checkpointing and HITL support docs. & (3,2,3,2,4,1) & L2 \\
-CrewAI & Open source framework & Guardrails, memory, and observability-oriented docs. & (3,2,2,2,4,1) & L2 \\
-Haystack Agents & Open source framework & Tool-calling agent components and stop criteria. & (3,2,2,2,4,1) & L2 \\
-Dify & Open source platform & Agent node and autonomous workflow features. & (3,3,2,3,4,2) & L2--L3 \\
-OpenHands & Open source platform & Sandboxed runtime and access-control positioning. & (4,3,2,2,4,2) & L2--L3 \\
-AutoGPT & Open source project & Autonomous-agent framing and project docs. & (3,2,1,1,4,1) & L2 \\
-AgentGPT & Open source project & Goal decomposition and loop execution docs. & (3,2,1,1,4,1) & L2 \\
+L3 & KeygraphHQ/shannon~\cite{repoKeygraphHQShannon2026} & application & 31,641 & Higher-autonomy application with stronger governance framing in public evidence. \\
+L3 & RightNow-AI/openfang~\cite{repoRightNowAIOpenfang2026} & framework & 10,433 & Open-source agent stack emphasizing security and policy controls. \\
+L3 & ag2ai/ag2~\cite{repoAg2aiAg22026} & framework & 4,222 & Multi-agent framework with more explicit checkpointing and coordinated autonomy. \\
+L4 & MervinPraison/PraisonAI~\cite{repoMervinPraisonPraisonAI2026} & framework & 5,626 & More mature orchestration and evaluation posture than typical OSS frameworks. \\
+L4 & IBM/mcp-context-forge~\cite{repoIBMMcpContextForge2026} & framework & 3,370 & Strong observability and control surface around tool context handling. \\
+L5 & embabel/embabel-agent~\cite{repoEmbabelEmbabelAgent2026} & framework & 3,153 & Open-ended agent architecture approaching cross-domain autonomy claims. \\
+L5 & wonderwhy-er/DesktopCommanderMCP~\cite{repoWonderwhyErDesktopCommanderMCP2026} & application & 5,596 & Desktop-control agent with broad side-effect surface in public evidence. \\
+L5 & vxcontrol/pentagi~\cite{repoVxcontrolPentagi2026} & application & 9,085 & Security-operation agent with unusually high authority claims. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Closed-source product inventory from Canada and the European Union.}
+\label{tab:closed-inventory-ca-eu}
+\scriptsize
+\begin{tabularx}{\textwidth}{p{0.08\textwidth}p{0.14\textwidth}p{0.32\textwidth}p{0.16\textwidth}p{0.08\textwidth}}
+\toprule
+Region & Company & Product & Type & A-level \\
+\midrule
+CA & Cohere & Cohere API~\cite{prodCohereCohereAPI2026} & model\_api & A2 \\
+CA & Cohere & Cohere Platform~\cite{prodCohereCoherePlatform2026} & enterprise\_platform & A4 \\
+CA & Cohere & Coral~\cite{prodCohereCoral2026} & workflow\_automation & A3 \\
+EU & Aleph Alpha & Aleph Alpha API~\cite{prodAlephAlphaAlephAlphaAPI2026} & model\_api & A2 \\
+EU & Aleph Alpha & Aleph Alpha Platform~\cite{prodAlephAlphaAlephAlphaPlatform2026} & enterprise\_platform & A4 \\
+EU & Mistral & La Plateforme~\cite{prodMistralLaPlateforme2026} & model\_api & A2 \\
+EU & Mistral & Le Chat~\cite{prodMistralLeChat2026} & chat & A0 \\
+EU & Mistral & Mistral Agents API~\cite{prodMistralMistralAgentsAPI2026} & agent\_builder & A3 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Closed-source product inventory from China.}
+\label{tab:closed-inventory-cn}
+\scriptsize
+\begin{tabularx}{\textwidth}{p{0.14\textwidth}p{0.32\textwidth}p{0.16\textwidth}p{0.08\textwidth}X}
+\toprule
+Company & Product & Type & A-level & Notes \\
+\midrule
+01.AI & Lingyiwanwu Platform~\cite{prod01AILingyiwanwuPlatform2026} & model\_api & A2 & API-facing product surface. \\
+Alibaba & Alibaba Cloud Model Studio~\cite{prodAlibabaAlibabaCloudModelStudio2026} & enterprise\_platform & A4 & Managed enterprise platform. \\
+Alibaba & Tongyi Qianwen~\cite{prodAlibabaTongyiQianwen2026} & chat & A0 & Conversational assistant surface. \\
+Baidu & ERNIE Bot~\cite{prodBaiduERNIEBot2026} & chat & A0 & Conversational assistant surface. \\
+Baidu & Qianfan Model Studio~\cite{prodBaiduQianfanModelStudio2026} & enterprise\_platform & A4 & Managed enterprise platform. \\
+ByteDance & Doubao~\cite{prodByteDanceDoubao2026} & chat & A0 & Conversational assistant surface. \\
+ByteDance & Doubao API~\cite{prodByteDanceDoubaoAPI2026} & model\_api & A2 & API-facing product surface. \\
+DeepSeek & DeepSeek API~\cite{prodDeepSeekDeepSeekAPI2026} & model\_api & A2 & API-facing product surface. \\
+DeepSeek & DeepSeek Chat~\cite{prodDeepSeekDeepSeekChat2026} & chat & A0 & Conversational assistant surface. \\
+MiniMax & MiniMax API~\cite{prodMiniMaxMiniMaxAPI2026} & model\_api & A2 & API-facing product surface. \\
+MiniMax & MiniMax Assistant~\cite{prodMiniMaxMiniMaxAssistant2026} & chat & A0 & Conversational assistant surface. \\
+Moonshot AI & Kimi~\cite{prodMoonshotAIKimi2026} & chat & A0 & Conversational assistant surface. \\
+Moonshot AI & Moonshot API~\cite{prodMoonshotAIMoonshotAPI2026} & model\_api & A2 & API-facing product surface. \\
+Tencent & Hunyuan~\cite{prodTencentHunyuan2026} & model\_api & A2 & API-facing product surface. \\
+Tencent & Yuanbao~\cite{prodTencentYuanbao2026} & chat & A0 & Conversational assistant surface. \\
+Zhipu AI & AutoGLM~\cite{prodZhipuAIAutoGLM2026} & workflow\_automation & A3 & Task-delegation workflow product. \\
+Zhipu AI & GLM API~\cite{prodZhipuAIGLMAPI2026} & model\_api & A2 & API-facing product surface. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Closed-source product inventory from the United States (A0--A2 surfaces).}
+\label{tab:closed-inventory-us-1}
+\scriptsize
+\begin{tabularx}{\textwidth}{p{0.14\textwidth}p{0.32\textwidth}p{0.16\textwidth}p{0.08\textwidth}X}
+\toprule
+Company & Product & Type & A-level & Notes \\
+\midrule
+Anthropic & Claude~\cite{prodAnthropicClaude2026} & chat & A0 & Conversational assistant surface. \\
+Anthropic & Anthropic API~\cite{prodAnthropicAnthropicAPI2026} & model\_api & A2 & API-facing product surface. \\
+Anthropic & Claude Code~\cite{prodAnthropicClaudeCode2026} & coding & A2 & Coding-oriented bounded tool surface. \\
+Google & Gemini~\cite{prodGoogleGemini2026} & chat & A0 & Conversational assistant surface. \\
+Google & Gemini API~\cite{prodGoogleGeminiAPI2026} & model\_api & A2 & API-facing product surface. \\
+Meta & Meta AI~\cite{prodMetaMetaAI2026} & chat & A0 & Conversational assistant surface. \\
+Microsoft & Microsoft Copilot~\cite{prodMicrosoftMicrosoftCopilot2026} & chat & A0 & Conversational assistant surface. \\
+OpenAI & ChatGPT~\cite{prodOpenAIChatGPT2026} & chat & A0 & Conversational assistant surface. \\
+OpenAI & Codex~\cite{prodOpenAICodex2026} & coding & A2 & Coding-oriented bounded tool surface. \\
+OpenAI & OpenAI API~\cite{prodOpenAIOpenAIAPI2026} & model\_api & A2 & API-facing product surface. \\
+Perplexity & Perplexity Assistant~\cite{prodPerplexityPerplexityAssistant2026} & chat & A0 & Conversational assistant surface. \\
+Perplexity & Perplexity Search~\cite{prodPerplexityPerplexitySearch2026} & search & A1 & Retrieval-centric assistance. \\
+xAI & Grok~\cite{prodXAIGrok2026} & chat & A0 & Conversational assistant surface. \\
+xAI & xAI API~\cite{prodXAIXAIAPI2026} & model\_api & A2 & API-facing product surface. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Closed-source product inventory from the United States (A3--A5 surfaces).}
+\label{tab:closed-inventory-us-2}
+\scriptsize
+\begin{tabularx}{\textwidth}{p{0.14\textwidth}p{0.32\textwidth}p{0.16\textwidth}p{0.08\textwidth}X}
+\toprule
+Company & Product & Type & A-level & Notes \\
+\midrule
+Amazon & Agents for Amazon Bedrock~\cite{prodAmazonAgentsForAmazonBedrock2026} & agent\_builder & A3 & Agent-construction surface. \\
+Amazon & Amazon Bedrock~\cite{prodAmazonAmazonBedrock2026} & enterprise\_platform & A4 & Managed enterprise platform. \\
+Amazon & Amazon Q~\cite{prodAmazonAmazonQ2026} & workflow\_automation & A3 & Task-delegation workflow product. \\
+Google & Vertex AI Agent Builder~\cite{prodGoogleVertexAIAgentBuilder2026} & agent\_builder & A3 & Agent-construction surface. \\
+IBM & watsonx Orchestrate~\cite{prodIBMWatsonxOrchestrate2026} & workflow\_automation & A3 & Task-delegation workflow product. \\
+IBM & watsonx.ai~\cite{prodIBMWatsonxAi2026} & enterprise\_platform & A4 & Managed enterprise platform. \\
+Meta & Meta AI Studio~\cite{prodMetaMetaAIStudio2026} & agent\_builder & A3 & Agent-construction surface. \\
+Microsoft & Azure OpenAI Service~\cite{prodMicrosoftAzureOpenAIService2026} & enterprise\_platform & A4 & Managed enterprise platform. \\
+Microsoft & Copilot Studio~\cite{prodMicrosoftCopilotStudio2026} & agent\_builder & A3 & Agent-construction surface. \\
+NVIDIA & NVIDIA AI Foundry~\cite{prodNVIDIANVIDIAAIFoundry2026} & agent\_builder & A3 & Agent-construction surface. \\
+NVIDIA & NVIDIA NIM~\cite{prodNVIDIANVIDIANIM2026} & enterprise\_platform & A4 & Managed enterprise platform. \\
+OpenAI & Deep Research~\cite{prodOpenAIDeepResearch2026} & workflow\_automation & A3 & Task-delegation workflow product. \\
+OpenAI & Operator~\cite{prodOpenAIOperator2026} & autonomous\_system & A5 & Open-ended cross-service autonomy claim. \\
+Perplexity & Perplexity Deep Research~\cite{prodPerplexityPerplexityDeepResearch2026} & workflow\_automation & A3 & Task-delegation workflow product. \\
 \bottomrule
 \end{tabularx}
 \end{table*}
