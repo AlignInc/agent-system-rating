@@ -21,27 +21,18 @@
   columns=fullflexible
 }
 
-\title{A Systematic Literature Review and Certifiable L0--L5 Automation/Autonomy Rating for Enterprise AI Systems}
+\title{Lawful Agent Societies: A2T and L0--L5 Levels of Automation for Agent Systems}
 
 \author{Hua Xu}
 \authornote{Hua Xu and Chenhao Xu contributed equally to this work.}
 \authornote{Corresponding author.}
-\affiliation{%
-  \institution{Department of Computer Science and Engineering, The Hong Kong University of Science and Technology}
-  \city{Hong Kong}
-  \country{China}
-}
 \email{hua.xu@ust.hk}
 
 \author{Chenhao Xu}
 \authornotemark[1]
-\affiliation{%
-  \institution{Department of Computer Science and Engineering, The Hong Kong University of Science and Technology}
-  \city{Hong Kong}
-  \country{China}
-}
 
 \author{Yike Guo}
+
 \affiliation{%
   \institution{Department of Computer Science and Engineering, The Hong Kong University of Science and Technology}
   \city{Hong Kong}
@@ -57,14 +48,12 @@
 \begin{document}
 
 \begin{abstract}
-Enterprise AI systems are rapidly shifting from conversational retrieval tools to agentic systems that can plan, call tools, and modify operational state. This transition turns model errors into operational incidents and makes autonomy a joint property of model capability, authority boundaries, interaction design, and governance controls. We present a CHI-oriented framework that combines a six-axis measurement model, Enterprise AI Autonomy and Accountability Taxonomy (E-A2T), with a certifiable L0--L5 maturity scale for enterprise deployment communication.
+AI systems are increasingly agentic: they plan, call tools, and change external state across personal, public, and organizational settings. This shift turns model errors into real-world incidents and makes autonomy a joint property of capability, authority boundaries, oversight design, traceability, and accountable ownership. We contribute (1) A2T, a six-axis Autonomy and Accountability Taxonomy for agent-system deployments; and (2) an L0--L5 scalar taxonomy that instantiates the Levels of Automation Model (LOM) tradition for agent systems.
 
-Our method is a PRISMA 2020-aligned systematic review protocol with reproducible coding rules across autonomy, oversight, auditability, and governance literature. We then derive measurable axis definitions, map them to a scalar rating, and propose a practical certification workflow (AI System Automation Certificate, ASAC) aligned with NIST AI RMF, EU AI Act record-keeping expectations, and ISO/IEC AI governance standards. We additionally provide a public-evidence pilot inventory of representative commercial and open-source agent platforms.
-
-The contribution is a reproducible, deployment-facing autonomy rating blueprint that integrates HCI oversight concerns with enterprise governance requirements.
+Our L0--L5 is designed for communication and certification while remaining domain-agnostic. We argue that the L5 endpoint requires \emph{Law for the Agent} and \emph{Law for the Agent Society}: normative and institutional constraints beyond technical guardrails, motivating the notion of a \emph{Lawful Agent Society}. A pilot public-evidence inventory illustrates how contemporary systems cluster around configurable L2--L3 deployments.
 \end{abstract}
 
-\keywords{enterprise AI, agentic systems, autonomy levels, governance, human-in-the-loop, auditability, PRISMA, certification}
+\keywords{agent systems, AI systems, levels of automation, autonomy levels, human-in-the-loop, governance, auditability}
 
 \begin{CCSXML}
 <ccs2012>
@@ -99,15 +88,16 @@ The contribution is a reproducible, deployment-facing autonomy rating blueprint 
 \maketitle
 
 \section{Introduction}
-Enterprise AI deployment has moved from read-only interaction to systems that can execute tool-mediated actions in business workflows. This expands value, but it also expands operational risk: incorrect model outputs can now trigger state changes, external side effects, or policy violations \cite{openai2023governing,cihon2025autonomy,anthropic2026autonomy}.
+AI systems are shifting from read-only interaction to agent systems that can execute tool-mediated actions and change external state. This expands utility but also expands operational risk: incorrect outputs can now trigger real-world side effects. Autonomy, therefore, is not merely a model capability; it is co-produced by capability, authority boundaries, oversight design, and accountability mechanisms \cite{parasuraman2000,endsley2017,openai2023governing,cihon2025autonomy}.
 
-A core challenge is that ``autonomy'' is often communicated as a single label while real systems vary along at least four independent dimensions: what they can do, what they are allowed to do, when humans can intervene, and whether actions are auditable. Classical human-automation research already established that function allocation and supervision quality determine safety and performance outcomes \cite{parasuraman2000,endsley2017}. In enterprise agent settings, this challenge is amplified by tool access and prompt-injection threat surfaces \cite{injecagent2024,owasp2025}.
+We treat L0--L5 as a concrete instantiation of the Levels of Automation Model (LOM) tradition for agent systems: a deployment-facing classification of how much of a system's Business-State Task (BST) is automated, under what operating domain constraints (Agent Operational Design Domain; A-ODD), and under what responsibility-transfer and fallback mechanisms.
 
 This paper contributes:
 \begin{enumerate}[leftmargin=*,label=\arabic*)]
-  \item \textbf{E-A2T}, a measurable six-axis taxonomy for enterprise autonomy and accountability.
-  \item \textbf{L0--L5}, a communication-oriented maturity scale inspired by driving automation responsibility transfer logic \cite{sae2021j3016,aaa2020ada}.
+  \item \textbf{A2T}, a six-axis taxonomy to measure autonomy and accountability in agent-system deployments.
+  \item An \textbf{L0--L5} scalar classification for agent systems as an LOM instantiation, borrowing communicative intuition from established automation taxonomies.
   \item A certifiable assessment workflow, \textbf{AI System Automation Certificate (ASAC)}, with evidence requirements and recertification triggers.
+  \item A conceptual L5 endpoint, \textbf{Lawful Agent Society}, motivating \emph{Law for the Agent / Law for the Agent Society}.
 \end{enumerate}
 
 \section{Related Work}
@@ -124,7 +114,7 @@ Governance frameworks emphasize lifecycle accountability, embedded documentation
 Agency-related harms (goal-directedness, direct impact, long-horizon behavior) are linked to distinct governance burdens \cite{chan2023harms}. Security guidance and benchmarks show practical exploitation paths in tool-integrated agents, especially indirect prompt injection and data exfiltration \cite{owasp2025,injecagent2024}.
 
 \begin{table*}[t]
-\caption{Representative literature matrix used to derive E-A2T (condensed).}
+\caption{Representative literature matrix used to derive A2T (condensed).}
 \label{tab:lit-matrix}
 \small
 \begin{tabularx}{\textwidth}{p{0.22\textwidth}p{0.16\textwidth}p{0.08\textwidth}X}
@@ -152,15 +142,15 @@ Because multiple databases require institutional access, we separate reproducibi
 \subsection{Coding and Synthesis}
 We combine thematic synthesis with structured coding. Each study is coded across capability, authority, oversight, traceability, risk, and governance indicators. We then run consistency review among coders and synthesize axis boundaries. Agreement reporting uses standard inter-rater metrics during validation (for example, Cohen-type and Fleiss-type kappas) \cite{diamond2014delphi,fleiss1971}.
 
-\subsection{E-A2T Definition}
+\subsection{A2T Definition}
 The measurement vector is:
 \begin{equation}
-\mathrm{E\text{-}A2T} = \langle C, A, O, T, R, G \rangle
+\mathrm{A2T} = \langle C, A, O, T, R, G \rangle
 \end{equation}
 where each axis is ordinal (0--5): capability (C), authority (A), oversight (O), traceability (T), risk/blast radius (R), and governance embedding (G).
 
 \begin{table*}[t]
-\caption{E-A2T axis definitions and measurable indicators.}
+\caption{A2T axis definitions and measurable indicators.}
 \label{tab:e-a2t}
 \small
 \begin{tabularx}{\textwidth}{p{0.10\textwidth}p{0.20\textwidth}X p{0.22\textwidth}}
@@ -178,7 +168,7 @@ G & Governance / Org Form & Named ownership, monitoring and incident response, r
 \end{table*}
 
 \subsection{Scalar Mapping to L0--L5}
-E-A2T provides measurement detail; L0--L5 provides communication and certification shorthand. We adapt the responsibility-transfer logic from driving automation taxonomies \cite{sae2021j3016,aaa2020ada} to enterprise business-state automation.
+A2T provides measurement detail; L0--L5 provides communication and certification shorthand. We define a system's \textbf{Business-State Task (BST)} as the perception, reasoning, tool-use, and write actions required to change real-world or digital state, and define \textbf{Agent Operational Design Domain (A-ODD)} as the bounded set of tools, permissions, data domains, policies, and operating constraints under which an agent may execute BSTs. L0--L5 summarizes how much BST automation is enabled within an A-ODD and how responsibility transfers to humans via sign-off, override, and rollback mechanisms. We borrow communicative intuition from driving automation taxonomies (e.g., adaptive cruise control as low-level assistance) \cite{sae2021j3016}.
 
 \section{Results}
 \subsection{L0--L5 Definitions}
@@ -194,8 +184,8 @@ L0 & Read-only interaction & No production write authority; minimal automation o
 L1 & Static workflow automation & Deterministic scripted steps with bounded authority and basic logging. & Automation as macro; user supervises exceptions. \\
 L2 & Dynamic tool use, local autonomy & Multi-step tool use in bounded scope; sensitive actions require interruption paths. & Co-pilot mode; frequent human correction in-loop. \\
 L3 & Supervised production agent & Production write authority exists; mandatory human sign-off for high-risk actions; structured audit trails required. & Human sign-off as governance checkpoint. \\
-L4 & Governed enterprise agentic system & High capability and bounded high authority under explicit guardrails; continuous risk operations and mature traceability. & Unattended inside policy fences with override. \\
-L5 & Unbounded autonomous enterprise & Broad autonomous goal pursuit with minimal default intervention; largely conceptual due to accountability constraints. & Exceptional and controversial in practice. \\
+L4 & A-ODD-bounded autonomous agent system & High capability and bounded high authority under explicit guardrails; continuous risk operations and mature traceability. & Unattended inside policy fences with override. \\
+L5 & Lawful Agent Society & Open-ended autonomy beyond any single A-ODD; requires Law for the Agent and Law for the Agent Society. & Exceptional and controversial in practice. \\
 \bottomrule
 \end{tabularx}
 \end{table*}
@@ -209,11 +199,11 @@ We scored representative systems using only public evidence (official docs, prod
 \scriptsize
 \begin{tabularx}{\textwidth}{p{0.19\textwidth}p{0.12\textwidth}X p{0.16\textwidth}p{0.08\textwidth}}
 \toprule
-System & Type & Evidence basis (public) & Nominal E-A2T (C,A,O,T,R,G) & L-level \\
+System & Type & Evidence basis (public) & Nominal A2T (C,A,O,T,R,G) & L-level \\
 \midrule
 OpenAI Responses API & Commercial API & Built-in tools and agent-like interfaces in official docs \cite{openai2023governing}. & (3,2,2,2,3,1) & L2 \\
-Amazon Bedrock Agents & Commercial platform & Action groups, orchestration, and enterprise controls in platform docs. & (3,3,2,2,4,2) & L2--L3 \\
-Vertex AI Agent Builder & Commercial platform & Tool governance and enterprise integration documentation. & (3,3,2,2,4,2) & L2--L3 \\
+Amazon Bedrock Agents & Commercial platform & Action groups, orchestration, and deployment controls in platform docs. & (3,3,2,2,4,2) & L2--L3 \\
+Vertex AI Agent Builder & Commercial platform & Tool governance and organizational integration documentation. & (3,3,2,2,4,2) & L2--L3 \\
 Microsoft Copilot Studio & Commercial platform & Agent-building and governance guidance in product docs. & (3,3,2,2,4,3) & L2--L3 \\
 UiPath Agents & Automation platform & Policy controls and audit log emphasis in cloud documentation. & (3,4,3,4,4,4) & L3 \\
 LangChain / LangGraph & Open-source framework & Tool-using agent patterns, HITL interrupts, persistence features. & (3,2,3,2,4,1) & L2 \\
@@ -245,7 +235,7 @@ The key pattern is mismatch risk: high authority without corresponding oversight
 \begin{figure}[t]
 \centering
 \fbox{\parbox{0.95\columnwidth}{
-\textbf{E-A2T to Certificate Workflow}\\
+\textbf{A2T to Certificate Workflow}\\
 System evidence $\rightarrow$ axis scoring (C,A,O,T,R,G) $\rightarrow$ L0--L5 mapping $\rightarrow$ certification decision and conditions.
 }}
 \caption{Textual diagram replacement for taxonomy-to-certificate flow (replacing Mermaid source).}
@@ -268,7 +258,7 @@ Both paths feed agreement analysis and rubric revision.
 
 \section{Discussion}
 \subsection{Why a Multi-Axis Model Is Necessary}
-A single autonomy label hides important trade-offs. High capability with low authority can be safe and useful in constrained deployments, while moderate capability with excessive authority and weak auditability can be operationally fragile. E-A2T keeps these factors separable and makes control gaps inspectable.
+A single autonomy label hides important trade-offs. High capability with low authority can be safe and useful in constrained deployments, while moderate capability with excessive authority and weak auditability can be operationally fragile. A2T keeps these factors separable and makes control gaps inspectable.
 
 \subsection{HCI Implications}
 Oversight quality is not equivalent to ``more approvals.'' Effective intervention requires interaction design that preserves operator understanding and supports timely correction. This aligns with human-AI interaction guidance and oversight literature \cite{amershi2019,endsley2017}. In practice, policy-triggered interrupts for sensitive actions are often more sustainable than forcing fully manual control at every step.
@@ -278,7 +268,7 @@ We define ASAC as a deployment-facing process:
 \begin{enumerate}[leftmargin=*]
   \item Scope boundary and operating constraints.
   \item Evidence package collection (tool inventory, IAM mapping, oversight policy, log schema, threat model).
-  \item E-A2T scoring and L-level assignment.
+  \item A2T scoring and L-level assignment.
   \item Decision (pass/conditional/fail), conditions, and expiry.
   \item Recertification on major model/tool/authority changes or scheduled cycle.
 \end{enumerate}
@@ -293,7 +283,7 @@ This process can be mapped to NIST AI RMF functions and operationalized inside I
 \end{itemize}
 
 \section{Conclusion}
-We provide a CHI-ready measurement and certification blueprint for enterprise AI autonomy. The combination of E-A2T and L0--L5 enables both operational diagnosis and executive communication. The central claim is that trustworthy enterprise autonomy is not a model-only property; it is a socio-technical outcome produced by capability, authority boundaries, human oversight design, and auditable governance infrastructure.
+We provide a CHI-ready measurement and certification blueprint for autonomy in agent systems. The combination of A2T and L0--L5 enables both operational diagnosis and executive communication across personal, public, and organizational deployments. The central claim is that trustworthy agentic autonomy is not a model-only property; it is a socio-technical outcome produced by capability, authority boundaries, human oversight design, and auditable governance infrastructure. At the conceptual endpoint, Lawful Agent Societies motivate constraints beyond technical guardrails toward institutional accountability.
 
 \begin{acks}
 This manuscript is prepared as a submission draft. Funding acknowledgments and institutional approval statements will be finalized in the camera-ready stage.
@@ -308,7 +298,7 @@ This manuscript is prepared as a submission draft. Funding acknowledgments and i
 \scriptsize
 \begin{tabularx}{\textwidth}{p{0.18\textwidth}p{0.12\textwidth}X p{0.15\textwidth}p{0.08\textwidth}}
 \toprule
-System & Type & Evidence basis & Nominal E-A2T & L-level \\
+System & Type & Evidence basis & Nominal A2T & L-level \\
 \midrule
 OpenAI Responses API & Commercial API & Official tool and agent interface documentation. & (3,2,2,2,3,1) & L2 \\
 AWS Bedrock Agents & Commercial platform & Agent orchestration, action groups, and KB docs. & (3,3,2,2,4,2) & L2--L3 \\
@@ -332,7 +322,7 @@ Automation Anywhere A360 & Automation platform & Audit logs and fallback event h
 \scriptsize
 \begin{tabularx}{\textwidth}{p{0.18\textwidth}p{0.12\textwidth}X p{0.15\textwidth}p{0.08\textwidth}}
 \toprule
-System & Type & Evidence basis & Nominal E-A2T & L-level \\
+System & Type & Evidence basis & Nominal A2T & L-level \\
 \midrule
 LangChain & Open source framework & Tool/agent composition with HITL middleware patterns. & (3,2,3,2,4,1) & L2 \\
 LangGraph & Open source framework & Interrupts, persistence, and recovery design patterns. & (3,2,3,2,4,1) & L2 \\
@@ -418,7 +408,7 @@ Certificate ID:
 Applicant organization:
 System name + scope boundary:
 Target certified L-level:
-E-A2T vector:
+A2T vector:
 Evidence package checklist:
 - Tool inventory + allowlists
 - IAM / authorization mapping

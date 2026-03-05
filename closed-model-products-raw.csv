@@ -1,0 +1,54 @@
+company_name,company_region,product_name,product_url,product_type,product_summary,a_level,a_level_reason,evidence_urls,snapshot_date
+Cohere,CA,Cohere API,https://docs.cohere.com,model_api,Model API,,,https://cohere.com | https://docs.cohere.com | https://cohere.com/coral,2026-03-06
+Cohere,CA,Cohere Platform,https://cohere.com,enterprise_platform,Enterprise LLM platform,,,https://cohere.com | https://docs.cohere.com | https://cohere.com/coral,2026-03-06
+Cohere,CA,Coral,https://cohere.com/coral,workflow_automation,Enterprise knowledge assistant,,,https://cohere.com | https://docs.cohere.com | https://cohere.com/coral,2026-03-06
+01.AI,CN,Lingyiwanwu Platform,https://platform.lingyiwanwu.com,model_api,Model platform,,,https://platform.lingyiwanwu.com | https://www.lingyiwanwu.com,2026-03-06
+Alibaba,CN,Alibaba Cloud Model Studio,https://www.alibabacloud.com/product/model-studio,enterprise_platform,Model and agent development platform,,,https://tongyi.aliyun.com | https://www.alibabacloud.com/product/model-studio,2026-03-06
+Alibaba,CN,Tongyi Qianwen,https://tongyi.aliyun.com,chat,General assistant,,,https://tongyi.aliyun.com | https://www.alibabacloud.com/product/model-studio,2026-03-06
+Baidu,CN,ERNIE Bot,https://yiyan.baidu.com,chat,Chinese conversational assistant,,,https://yiyan.baidu.com | https://cloud.baidu.com/product/wenxinworkshop,2026-03-06
+Baidu,CN,Qianfan Model Studio,https://cloud.baidu.com/product/wenxinworkshop,enterprise_platform,Model and agent platform,,,https://yiyan.baidu.com | https://cloud.baidu.com/product/wenxinworkshop,2026-03-06
+ByteDance,CN,Doubao,https://www.doubao.com,chat,Chinese assistant,,,https://www.doubao.com | https://www.volcengine.com/product/doubao,2026-03-06
+ByteDance,CN,Doubao API,https://www.volcengine.com/product/doubao,model_api,Model API on Volcengine,,,https://www.doubao.com | https://www.volcengine.com/product/doubao,2026-03-06
+DeepSeek,CN,DeepSeek API,https://platform.deepseek.com,model_api,Model API,,,https://chat.deepseek.com | https://platform.deepseek.com,2026-03-06
+DeepSeek,CN,DeepSeek Chat,https://chat.deepseek.com,chat,Conversational assistant,,,https://chat.deepseek.com | https://platform.deepseek.com,2026-03-06
+MiniMax,CN,MiniMax API,https://api.minimax.chat,model_api,Model API,,,https://api.minimax.chat | https://www.minimax.io,2026-03-06
+MiniMax,CN,MiniMax Assistant,https://www.minimax.io,chat,Assistant products,,,https://api.minimax.chat | https://www.minimax.io,2026-03-06
+Moonshot AI,CN,Kimi,https://kimi.moonshot.cn,chat,Long-context assistant,,,https://kimi.moonshot.cn | https://platform.moonshot.cn,2026-03-06
+Moonshot AI,CN,Moonshot API,https://platform.moonshot.cn,model_api,Model API,,,https://kimi.moonshot.cn | https://platform.moonshot.cn,2026-03-06
+Tencent,CN,Hunyuan,https://hunyuan.tencent.com,model_api,Tencent foundation model,,,https://hunyuan.tencent.com | https://yuanbao.tencent.com,2026-03-06
+Tencent,CN,Yuanbao,https://yuanbao.tencent.com,chat,Consumer assistant,,,https://hunyuan.tencent.com | https://yuanbao.tencent.com,2026-03-06
+Zhipu AI,CN,AutoGLM,https://chatglm.cn,workflow_automation,Agentic automation features,,,https://open.bigmodel.cn | https://chatglm.cn,2026-03-06
+Zhipu AI,CN,GLM API,https://open.bigmodel.cn,model_api,Model API,,,https://open.bigmodel.cn | https://chatglm.cn,2026-03-06
+Aleph Alpha,EU,Aleph Alpha API,https://docs.aleph-alpha.com,model_api,Model API,,,https://aleph-alpha.com | https://docs.aleph-alpha.com,2026-03-06
+Aleph Alpha,EU,Aleph Alpha Platform,https://aleph-alpha.com,enterprise_platform,Sovereign AI platform,,,https://aleph-alpha.com | https://docs.aleph-alpha.com,2026-03-06
+Mistral,EU,La Plateforme,https://docs.mistral.ai,model_api,Model API and deployment platform,,,https://mistral.ai | https://docs.mistral.ai | https://chat.mistral.ai,2026-03-06
+Mistral,EU,Le Chat,https://chat.mistral.ai,chat,Conversational assistant,,,https://mistral.ai | https://docs.mistral.ai | https://chat.mistral.ai,2026-03-06
+Mistral,EU,Mistral Agents API,https://docs.mistral.ai,agent_builder,Agent-oriented API capabilities,,,https://mistral.ai | https://docs.mistral.ai | https://chat.mistral.ai,2026-03-06
+Amazon,US,Agents for Amazon Bedrock,https://aws.amazon.com/bedrock/agents/,agent_builder,Agent orchestration on AWS,,,https://aws.amazon.com/bedrock/ | https://aws.amazon.com/bedrock/agents/ | https://aws.amazon.com/q/,2026-03-06
+Amazon,US,Amazon Bedrock,https://aws.amazon.com/bedrock/,enterprise_platform,Managed foundation model platform,,,https://aws.amazon.com/bedrock/ | https://aws.amazon.com/bedrock/agents/ | https://aws.amazon.com/q/,2026-03-06
+Amazon,US,Amazon Q,https://aws.amazon.com/q/,workflow_automation,Work assistant and workflow automation,,,https://aws.amazon.com/bedrock/ | https://aws.amazon.com/bedrock/agents/ | https://aws.amazon.com/q/,2026-03-06
+Anthropic,US,Anthropic API,https://docs.anthropic.com,model_api,Model API,,,https://www.anthropic.com/claude | https://docs.anthropic.com,2026-03-06
+Anthropic,US,Claude,https://claude.ai,chat,Conversational assistant,,,https://www.anthropic.com/claude | https://docs.anthropic.com | https://claude.ai,2026-03-06
+Anthropic,US,Claude Code,https://www.anthropic.com/claude-code,coding,Coding assistant for developers,,,https://www.anthropic.com/claude | https://docs.anthropic.com | https://www.anthropic.com/claude-code,2026-03-06
+Google,US,Gemini,https://gemini.google.com,chat,General assistant,,,https://gemini.google.com | https://ai.google.dev | https://cloud.google.com/vertex-ai,2026-03-06
+Google,US,Gemini API,https://ai.google.dev,model_api,Model API,,,https://gemini.google.com | https://ai.google.dev | https://cloud.google.com/vertex-ai,2026-03-06
+Google,US,Vertex AI Agent Builder,https://cloud.google.com/products/agent-builder,agent_builder,Agent building platform,,,https://gemini.google.com | https://ai.google.dev | https://cloud.google.com/vertex-ai | https://cloud.google.com/products/agent-builder,2026-03-06
+IBM,US,watsonx Orchestrate,https://www.ibm.com/products/watsonx-orchestrate,workflow_automation,Enterprise automation agent,,,https://www.ibm.com/watsonx | https://www.ibm.com/products/watsonx-orchestrate,2026-03-06
+IBM,US,watsonx.ai,https://www.ibm.com/watsonx,enterprise_platform,Enterprise model platform,,,https://www.ibm.com/watsonx | https://www.ibm.com/products/watsonx-orchestrate,2026-03-06
+Meta,US,Meta AI,https://www.meta.ai,chat,Consumer assistant,,,https://www.meta.ai | https://ai.meta.com,2026-03-06
+Meta,US,Meta AI Studio,https://ai.meta.com,agent_builder,AI builder ecosystem,,,https://www.meta.ai | https://ai.meta.com,2026-03-06
+Microsoft,US,Azure OpenAI Service,https://azure.microsoft.com/products/ai-services/openai-service,enterprise_platform,Enterprise model platform,,,https://copilot.microsoft.com | https://learn.microsoft.com/copilot-studio | https://azure.microsoft.com/products/ai-services/openai-service,2026-03-06
+Microsoft,US,Copilot Studio,https://learn.microsoft.com/microsoft-copilot-studio,agent_builder,Agent workflow studio,,,https://copilot.microsoft.com | https://learn.microsoft.com/copilot-studio | https://azure.microsoft.com/products/ai-services/openai-service | https://learn.microsoft.com/microsoft-copilot-studio,2026-03-06
+Microsoft,US,Microsoft Copilot,https://copilot.microsoft.com,chat,Assistant in Microsoft ecosystem,,,https://copilot.microsoft.com | https://learn.microsoft.com/copilot-studio | https://azure.microsoft.com/products/ai-services/openai-service,2026-03-06
+NVIDIA,US,NVIDIA AI Foundry,https://www.nvidia.com/en-us/ai/,agent_builder,Agent and model development platform,,,https://build.nvidia.com | https://www.nvidia.com/en-us/ai/,2026-03-06
+NVIDIA,US,NVIDIA NIM,https://build.nvidia.com,enterprise_platform,Model serving platform,,,https://build.nvidia.com | https://www.nvidia.com/en-us/ai/,2026-03-06
+OpenAI,US,ChatGPT,https://chatgpt.com,chat,General chat assistant,,,https://openai.com/chatgpt | https://platform.openai.com/docs | https://openai.com/index/introducing-operator/ | https://chatgpt.com,2026-03-06
+OpenAI,US,Codex,https://openai.com/codex,coding,Coding assistant,,,https://openai.com/chatgpt | https://platform.openai.com/docs | https://openai.com/index/introducing-operator/ | https://openai.com/codex,2026-03-06
+OpenAI,US,Deep Research,https://openai.com/index/introducing-deep-research/,workflow_automation,Multi-step research workflow,,,https://openai.com/chatgpt | https://platform.openai.com/docs | https://openai.com/index/introducing-operator/ | https://openai.com/index/introducing-deep-research/,2026-03-06
+OpenAI,US,OpenAI API,https://platform.openai.com/docs,model_api,Model API platform,,,https://openai.com/chatgpt | https://platform.openai.com/docs | https://openai.com/index/introducing-operator/,2026-03-06
+OpenAI,US,Operator,https://openai.com/index/introducing-operator/,autonomous_system,Autonomous web task execution,,,https://openai.com/chatgpt | https://platform.openai.com/docs | https://openai.com/index/introducing-operator/,2026-03-06
+Perplexity,US,Perplexity Assistant,https://www.perplexity.ai/pro,chat,Interactive assistant,,,https://www.perplexity.ai | https://www.perplexity.ai/pro,2026-03-06
+Perplexity,US,Perplexity Deep Research,https://www.perplexity.ai,workflow_automation,Research workflow,,,https://www.perplexity.ai | https://www.perplexity.ai/pro,2026-03-06
+Perplexity,US,Perplexity Search,https://www.perplexity.ai,search,Answer engine,,,https://www.perplexity.ai | https://www.perplexity.ai/pro,2026-03-06
+xAI,US,Grok,https://grok.com,chat,General-purpose assistant,,,https://x.ai | https://grok.com,2026-03-06
+xAI,US,xAI API,https://x.ai/api,model_api,Model API,,,https://x.ai | https://grok.com | https://x.ai/api,2026-03-06

@@ -12,44 +12,44 @@ Reallocated global_strs (elt_size=200001) to 20 items from 10.
 Reallocated glb_str_end (elt_size=4) to 20 items from 10.
 Reallocated singl_function (elt_size=4) to 100 items from 50.
 Reallocated wiz_functions (elt_size=4) to 9000 items from 6000.
-You've used 20 entries,
+You've used 19 entries,
             6056 wiz_defined-function locations,
-            1606 strings with 22034 characters,
-and the built_in function-call counts, 18962 in all, are:
-= -- 2380
-> -- 682
+            1600 strings with 21838 characters,
+and the built_in function-call counts, 18236 in all, are:
+= -- 2297
+> -- 665
 < -- 0
-+ -- 220
-- -- 242
-* -- 1330
-:= -- 1996
-add.period$ -- 105
-call.type$ -- 20
-change.case$ -- 142
-chr.to.int$ -- 19
-cite$ -- 20
-duplicate$ -- 1584
-empty$ -- 1128
-format.name$ -- 274
-if$ -- 4377
++ -- 216
+- -- 235
+* -- 1291
+:= -- 1918
+add.period$ -- 100
+call.type$ -- 19
+change.case$ -- 137
+chr.to.int$ -- 18
+cite$ -- 19
+duplicate$ -- 1514
+empty$ -- 1078
+format.name$ -- 267
+if$ -- 4218
 int.to.chr$ -- 3
 int.to.str$ -- 1
 missing$ -- 25
-newline$ -- 266
-num.names$ -- 139
-pop$ -- 531
+newline$ -- 254
+num.names$ -- 132
+pop$ -- 510
 preamble$ -- 1
-purify$ -- 300
+purify$ -- 287
 quote$ -- 0
-skip$ -- 611
+skip$ -- 582
 stack$ -- 0
-substring$ -- 1325
-swap$ -- 121
+substring$ -- 1271
+swap$ -- 117
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 524
+type$ -- 494
 warning$ -- 0
-while$ -- 123
+while$ -- 116
 width$ -- 0
-write$ -- 473
+write$ -- 451
