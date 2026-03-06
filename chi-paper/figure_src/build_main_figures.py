@@ -1,3 +1,4 @@
+import csv
 from pathlib import Path
 import textwrap
 
@@ -209,6 +210,55 @@ def build_compass():
 
 
 def build_corpus_dashboard():
+    oss_path = ROOT.parent / "agent-oss-projects-rated.csv"
+    closed_path = ROOT.parent / "closed-model-products-rated.csv"
+    with oss_path.open() as f:
+        oss_rows = list(csv.DictReader(f))
+    with closed_path.open() as f:
+        closed_rows = list(csv.DictReader(f))
+
+    oss_total = len(oss_rows)
+    closed_total = len(closed_rows)
+    provider_total = len({r["company_name"] for r in closed_rows})
+    app_count = sum(r["project_kind"] == "application" for r in oss_rows)
+    framework_count = sum(r["project_kind"] == "framework" for r in oss_rows)
+
+    l_counts = {"L0": 0, "L1": 0, "L2": 0, "L3-L5": 0}
+    for row in oss_rows:
+        lvl = row["l_level"]
+        if lvl in {"L0", "L1", "L2"}:
+            l_counts[lvl] += 1
+        else:
+            l_counts["L3-L5"] += 1
+    nominal_summary = (
+        f"L0 {l_counts['L0'] / oss_total * 100:.1f}%  |  "
+        f"L1 {l_counts['L1'] / oss_total * 100:.1f}%  |  "
+        f"L2 {l_counts['L2'] / oss_total * 100:.1f}%  |  "
+        f"L3+ {l_counts['L3-L5'] / oss_total * 100:.1f}%"
+    )
+
+    oss_labels = ["Applications", "Frameworks"]
+    oss_vals = [
+        round(app_count / oss_total * 100, 1),
+        round(framework_count / oss_total * 100, 1),
+    ]
+
+    subtype_order = [
+        ("chat", "S0 Chat / info"),
+        ("search", "S1 Search"),
+        ("coding", "S2 Coding"),
+        ("model_api", "S3 Model / API"),
+        ("workflow_automation", "S4 Workflow"),
+        ("agent_builder", "S5 Agent builder"),
+        ("enterprise_platform", "S6 Enterprise platform"),
+        ("autonomous_system", "S7 Boundary probe"),
+    ]
+    subtype_counts = {code: 0 for code, _ in subtype_order}
+    for row in closed_rows:
+        subtype_counts[row["product_type"]] += 1
+    closed_labels = [label for _, label in subtype_order]
+    closed_vals = [round(subtype_counts[code] / closed_total * 100, 1) for code, _ in subtype_order]
+
     fig = plt.figure(figsize=(14.8, 7.0))
     gs = fig.add_gridspec(
         2,
@@ -233,8 +283,8 @@ def build_corpus_dashboard():
 
     ax0.axis("off")
     for i, (title, value, note, color1, color2) in enumerate([
-        ("Open-source corpus", "1,704", "GitHub projects with stars ≥ 500", BLUE_DARK, BLUE_LIGHT),
-        ("Closed-source corpus", "53", "Named products from 22 companies", GREEN_DARK, GREEN_LIGHT),
+        ("Open-source corpus", f"{oss_total:,}", "GitHub projects with stars ≥ 500", BLUE_DARK, BLUE_LIGHT),
+        ("Closed-source corpus", f"{closed_total:,}", f"Named products from {provider_total} providers", GREEN_DARK, GREEN_LIGHT),
     ]):
         y = 0.54 - i * 0.40
         ax0.add_patch(FancyBboxPatch((0.02, y), 0.92, 0.30, boxstyle="round,pad=0.015,rounding_size=0.02", facecolor=color2, edgecolor=GRID, linewidth=1.2))
@@ -244,33 +294,38 @@ def build_corpus_dashboard():
     ax0.text(
         0.02,
         0.02,
-        "\n".join(textwrap.wrap("Closed products are read as public archetypes rather than responsibility-certified levels.", width=46)),
+        "\n".join(
+            textwrap.wrap(
+                "Released files serialize stable top-level object tags and public surface subtypes; the broader A/S/D/E taxonomy lives in the codebook.",
+                width=46,
+            )
+        ),
         ha="left",
         va="bottom",
         fontsize=9.6,
         color=INK_SOFT,
     )
 
-    oss_labels = ["L0", "L1", "L2", "L3-L5"]
-    oss_vals = [7.5, 38.7, 50.4, 3.4]
-    oss_colors = [BLUE_LIGHT, "#C7DBEA", BLUE, "#8FB9D8"]
+    oss_colors = [BLUE_LIGHT, BLUE]
     ax1.bar(oss_labels, oss_vals, color=oss_colors, edgecolor="white")
-    ax1.set_title("Released OSS legacy labels", loc="left", fontsize=13, color=INK, fontweight="bold")
-    ax1.set_ylim(0, 60)
+    ax1.set_title("Released OSS object tags", loc="left", fontsize=13, color=INK, fontweight="bold")
+    ax1.set_ylim(0, 75)
     ax1.set_ylabel("Share of OSS corpus (%)")
     ax1.grid(axis="y", color="#E7EEF4")
     ax1.spines[["top", "right"]].set_visible(False)
     for x, v in enumerate(oss_vals):
         ax1.text(x, v + 1.3, f"{v:.1f}%", ha="center", va="bottom", fontsize=9.5, color=INK)
 
-    closed_labels = ["Info copilots", "Search", "Execution", "Workflow", "Platforms", "Boundary probe"]
-    closed_vals = [28.3, 1.9, 30.2, 22.6, 15.1, 1.9]
     ypos = np.arange(len(closed_labels))
-    ax2.barh(ypos, closed_vals, color=[GREEN_DARK, "#8DBFA7", GREEN, "#63A884", "#4C9A74", "#A9D2BA"])
+    ax2.barh(
+        ypos,
+        closed_vals,
+        color=[GREEN_DARK, "#2F8C67", "#54A07B", "#6CB08D", "#84BFA0", "#9CCEB2", "#B3DCC3", "#CAE8D5"],
+    )
     ax2.set_yticks(ypos, closed_labels)
     ax2.invert_yaxis()
-    ax2.set_xlim(0, 35)
-    ax2.set_title("Closed-product public archetypes", loc="left", fontsize=13, color=INK, fontweight="bold")
+    ax2.set_xlim(0, 30)
+    ax2.set_title("Closed-source public surface subtypes", loc="left", fontsize=13, color=INK, fontweight="bold")
     ax2.set_xlabel("Share of closed corpus (%)")
     ax2.grid(axis="x", color="#E8F0EB")
     ax2.spines[["top", "right"]].set_visible(False)
@@ -278,19 +333,89 @@ def build_corpus_dashboard():
         ax2.text(v + 0.6, y, f"{v:.1f}%", va="center", fontsize=9.5, color=INK)
 
     ax3.axis("off")
-    ax3.add_patch(FancyBboxPatch((0.01, 0.18), 0.98, 0.64, boxstyle="round,pad=0.015,rounding_size=0.02", facecolor=PAPER, edgecolor=GRID))
-    ax3.text(0.03, 0.53, "Main empirical reading", ha="left", va="center", fontsize=11.5, fontweight="bold", color=INK)
+    ax3.add_patch(FancyBboxPatch((0.01, 0.18), 0.47, 0.64, boxstyle="round,pad=0.015,rounding_size=0.02", facecolor=PAPER, edgecolor=GRID))
+    ax3.add_patch(FancyBboxPatch((0.52, 0.18), 0.47, 0.64, boxstyle="round,pad=0.015,rounding_size=0.02", facecolor=PAPER, edgecolor=GRID))
+    ax3.text(0.03, 0.60, "Levelability rule", ha="left", va="center", fontsize=11.5, fontweight="bold", color=INK)
     ax3.text(
-        0.23,
-        0.53,
-        "Authority and spillover scale faster than watch and governance. Most public systems remain concentrated in human-led or weakly governed regions of the design space.",
+        0.03,
+        0.40,
+        "Nominal L0-L5 is assigned only to D2/D3 items with E2/E3 public evidence. Upstream assets and thinly evidenced surfaces remain not levelable or unrated.",
         ha="left",
         va="center",
-        fontsize=11,
+        fontsize=10.6,
+        color=INK_SOFT,
+        wrap=True,
+    )
+    ax3.text(0.54, 0.60, "Current open-source nominal outcome", ha="left", va="center", fontsize=11.5, fontweight="bold", color=INK)
+    ax3.text(
+        0.54,
+        0.40,
+        nominal_summary + "\nNo public-evidence L3+ cases in the current frozen OSS corpus.",
+        ha="left",
+        va="center",
+        fontsize=10.6,
         color=INK_SOFT,
     )
 
     save(fig, "corpus-overview-dashboard")
+
+
+def build_authority_governance_density():
+    matrix = np.zeros((6, 6), dtype=int)
+    csv_path = ROOT.parent / "agent-oss-projects-rated.csv"
+    with csv_path.open() as f:
+        for row in csv.DictReader(f):
+            authority = int(row["a"])
+            governance = int(row["g"])
+            matrix[governance, authority] += 1
+
+    display = matrix[::-1, :]
+    fig = plt.figure(figsize=(6.9, 5.8))
+    ax = fig.add_axes([0.12, 0.12, 0.74, 0.78])
+    cmap = colors.LinearSegmentedColormap.from_list(
+        "govgap", ["#F7F9FB", "#D7E5F1", "#8EB8D7", BLUE_DARK, GREEN_DARK]
+    )
+    im = ax.imshow(display, cmap=cmap, aspect="auto")
+    ax.set_xticks(np.arange(6), [str(i) for i in range(6)])
+    ax.set_yticks(np.arange(6), [str(i) for i in range(5, -1, -1)])
+    ax.set_xlabel("Authority score")
+    ax.set_ylabel("Governance score")
+    ax.set_title("Open-source authority vs. governance density", loc="left", fontsize=12.5, color=INK, fontweight="bold")
+    for y in range(display.shape[0]):
+        for x in range(display.shape[1]):
+            val = int(display[y, x])
+            ax.text(
+                x,
+                y,
+                str(val),
+                ha="center",
+                va="center",
+                fontsize=8.8,
+                color="white" if val >= 80 else INK,
+            )
+    ax.set_xticks(np.arange(-0.5, 6, 1), minor=True)
+    ax.set_yticks(np.arange(-0.5, 6, 1), minor=True)
+    ax.grid(which="minor", color="white", linewidth=1.5)
+    ax.tick_params(which="minor", bottom=False, left=False)
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+
+    cax = fig.add_axes([0.88, 0.18, 0.03, 0.64])
+    cbar = fig.colorbar(im, cax=cax)
+    cbar.set_label("Project count")
+
+    ax.text(
+        0.01,
+        -0.18,
+        "Dark concentration at low governance and low authority indicates a public-evidence and readiness gap.",
+        transform=ax.transAxes,
+        ha="left",
+        va="top",
+        fontsize=9.4,
+        color=INK_SOFT,
+    )
+
+    save(fig, "authority-governance-density")
 
 
 def build_oss_profiles():
@@ -448,6 +573,7 @@ def main():
     build_ladder()
     build_compass()
     build_corpus_dashboard()
+    build_authority_governance_density()
     build_oss_profiles()
     build_commercial_archetypes()
     build_workflow()

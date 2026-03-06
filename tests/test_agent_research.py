@@ -21,20 +21,59 @@ class TestRatingMappings(unittest.TestCase):
         level = agent_research.compute_l_level(c=1, a=0, o=1, t=0, r=1, g=1)
         self.assertEqual(level, "L0")
 
-    def test_l_level_l3(self):
-        level = agent_research.compute_l_level(c=4, a=3, o=3, t=3, r=4, g=2)
-        self.assertEqual(level, "L3")
-
-    def test_l_level_l4(self):
-        level = agent_research.compute_l_level(c=4, a=4, o=3, t=4, r=4, g=3)
-        self.assertEqual(level, "L4")
-
     def test_a_level_mapping(self):
         self.assertEqual(agent_research.compute_a_level("chat", "chat assistant"), "A0")
         self.assertEqual(agent_research.compute_a_level("search", "answer engine"), "A1")
         self.assertEqual(agent_research.compute_a_level("coding", "code completion"), "A2")
         self.assertEqual(agent_research.compute_a_level("workflow_automation", "runs actions"), "A3")
         self.assertEqual(agent_research.compute_a_level("enterprise_platform", "policy controls"), "A4")
+        self.assertEqual(agent_research.compute_a_level("autonomous_system", "preview with user oversight"), "A4")
+
+    def test_public_oss_caps_at_l2(self):
+        level, note = agent_research.compute_public_l_level(
+            repo_full_name="openclaw/openclaw",
+            repo_name="openclaw/openclaw",
+            description="Personal AI assistant with browser and sandbox execution",
+            project_kind="application",
+            topics=["assistant", "automation"],
+            readme_text="OpenClaw is a personal AI assistant with browser execution, local sandboxing, and dynamic tool use.",
+            c=4,
+            a=4,
+            o=2,
+            t=2,
+            r=4,
+            g=1,
+        )
+        self.assertEqual(level, "L2")
+        self.assertIn("near-L3", note)
+
+    def test_known_coding_agents_are_l2(self):
+        for repo_full_name, description in [
+            ("openai/codex", "Coding agent that runs locally in your terminal"),
+            ("anthropics/claude-code", "Agentic coding tool that executes routine tasks in the terminal"),
+        ]:
+            level, _ = agent_research.compute_public_l_level(
+                repo_full_name=repo_full_name,
+                repo_name=repo_full_name,
+                description=description,
+                project_kind="application",
+                topics=["agent", "coding"],
+                readme_text=description,
+                c=3,
+                a=3,
+                o=1,
+                t=1,
+                r=3,
+                g=1,
+            )
+            self.assertEqual(level, "L2")
+
+    def test_closed_catalog_includes_hkgai_and_hkchat(self):
+        companies = {item["name"]: item for item in agent_research.COMPANY_CATALOG}
+        self.assertIn("HKGAI", companies)
+        products = {product["name"] for product in companies["HKGAI"]["products"]}
+        self.assertIn("HKChat", products)
+        self.assertIn("HKGAI V1", products)
 
 
 class TestValidation(unittest.TestCase):

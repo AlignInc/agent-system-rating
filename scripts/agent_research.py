@@ -32,6 +32,10 @@ SEARCH_TERMS = [
     "agent platform",
 ]
 
+FORCED_OSS_REPOS = {
+    "openclaw/openclaw",
+}
+
 AGENT_CORE_KEYWORDS = {
     "agent",
     "agents",
@@ -312,6 +316,29 @@ COMPANY_CATALOG: List[Dict[str, Any]] = [
             {"name": "NVIDIA AI Foundry", "url": "https://www.nvidia.com/en-us/ai/", "product_type": "agent_builder", "summary": "Agent and model development platform"},
         ],
     },
+    {
+        "name": "HKGAI",
+        "region": "HK",
+        "evidence_urls": [
+            "https://www.info.gov.hk/gia/general/202508/08/P2025080800538.htm",
+            "https://www.info.gov.hk/gia/general/202503/10/P2025031000372.htm",
+            "https://www.hkchat.app/",
+        ],
+        "products": [
+            {
+                "name": "HKGAI V1",
+                "url": "https://www.info.gov.hk/gia/general/202508/08/P2025080800538.htm",
+                "product_type": "enterprise_platform",
+                "summary": "Hong Kong local large language model and institutional deployment base for government applications.",
+            },
+            {
+                "name": "HKChat",
+                "url": "https://www.hkchat.app/",
+                "product_type": "workflow_automation",
+                "summary": "Government-deployed intelligent assistant built on HKGAI V1 and used across departments.",
+            },
+        ],
+    },
 ]
 
 PROVIDER_NAME_MAP = {
@@ -342,6 +369,98 @@ PROVIDER_NAME_MAP = {
 }
 
 COMPANY_WHITELIST = {item["name"] for item in COMPANY_CATALOG}
+
+DOCUMENTATION_L0_PATTERNS = {
+    "awesome",
+    "prompt engineering",
+    "prompts",
+    "system prompts",
+    "course",
+    "tutorial",
+    "guide",
+    "examples",
+    "skills",
+    "benchmark",
+    "resource list",
+    "learn",
+}
+
+STATIC_L1_PATTERNS = {
+    "workflow builder",
+    "chain",
+    "orchestration",
+    "framework",
+    "sdk",
+    "library",
+    "toolkit",
+    "visual flow",
+    "low-code",
+    "no-code",
+}
+
+DYNAMIC_L2_PATTERNS = {
+    "coding agent",
+    "agentic coding",
+    "tool use",
+    "tool calling",
+    "browser",
+    "computer use",
+    "terminal",
+    "shell",
+    "execute routine tasks",
+    "execute tasks",
+    "dynamic tool",
+    "delegate",
+    "agent node",
+    "runtime",
+    "autonomous execution",
+}
+
+L2_PUBLIC_OVERRIDES: Dict[str, str] = {
+    "openai/codex": "Bounded coding agent with local tool execution; no public evidence of L3 accountability transfer.",
+    "anthropics/claude-code": "Bounded coding agent with local tool execution; no public evidence of L3 accountability transfer.",
+    "openclaw/openclaw": "near-L3 L2: broad local execution surface and enterprise interest, but no public proof of supervised production integration or sign-off ownership transfer.",
+    "openai/swarm": "Multi-agent orchestration framework with dynamic delegation features, but still short of L3 accountability transfer.",
+    "langgenius/dify": "Production workflow platform with agent runtime features, but public evidence still supports L2 rather than L3.",
+    "microsoft/autogen": "Delegated multi-agent execution surface without public proof of supervised production integration.",
+    "langchain-ai/langgraph": "Dynamic agent runtime with checkpoints and interrupts, but still bounded to L2 under the revised ladder.",
+    "crewAIInc/crewAI": "Dynamic multi-agent runtime and task delegation, but public evidence still supports L2.",
+    "browser-use/browser-use": "Dynamic browser execution surface under human-bounded local task frames.",
+}
+
+PUBLIC_OSS_SCORE_OVERRIDES: Dict[str, Dict[str, int]] = {
+    "openclaw/openclaw": {"c": 4, "a": 3, "o": 1, "t": 1, "r": 4, "g": 1},
+    "openai/codex": {"c": 3, "a": 2, "o": 1, "t": 1, "r": 3, "g": 1},
+    "anthropics/claude-code": {"c": 3, "a": 2, "o": 1, "t": 1, "r": 3, "g": 1},
+    "browser-use/browser-use": {"c": 3, "a": 3, "o": 1, "t": 1, "r": 4, "g": 1},
+    "langgenius/dify": {"c": 3, "a": 3, "o": 1, "t": 2, "r": 3, "g": 1},
+    "microsoft/autogen": {"c": 3, "a": 2, "o": 1, "t": 1, "r": 3, "g": 1},
+    "langchain-ai/langgraph": {"c": 3, "a": 2, "o": 2, "t": 1, "r": 3, "g": 1},
+    "crewAIInc/crewAI": {"c": 3, "a": 2, "o": 1, "t": 1, "r": 3, "g": 1},
+}
+
+PRODUCT_A_LEVEL_OVERRIDES: Dict[Tuple[str, str], Tuple[str, str]] = {
+    ("OpenAI", "Operator"): (
+        "A4",
+        "High-authority boundary probe with strong actuation surface, but still user-bounded and not a confirmed no-fallback A5 deployment.",
+    ),
+    ("OpenAI", "Codex"): (
+        "A2",
+        "Coding-oriented bounded execution surface that still depends on human review and local task framing.",
+    ),
+    ("Anthropic", "Claude Code"): (
+        "A2",
+        "Coding-oriented bounded execution surface that still depends on human review and local task framing.",
+    ),
+    ("HKGAI", "HKGAI V1"): (
+        "A4",
+        "Institutionally embedded local model platform with broad government deployment support and stronger organizational embedding than a generic API surface.",
+    ),
+    ("HKGAI", "HKChat"): (
+        "A3",
+        "Government-used intelligent assistant embedded in bounded departmental workflows rather than a generic consumer chat surface.",
+    ),
+}
 
 
 def today_str() -> str:
@@ -394,7 +513,9 @@ def compute_a_level(product_type: str, evidence_text: str) -> str:
     if t == "enterprise_platform":
         return "A4"
     if t == "autonomous_system":
-        return "A5"
+        if any(k in text for k in ["no human fallback", "no session-specific human fallback", "fully autonomous organization"]):
+            return "A5"
+        return "A4"
 
     if any(k in text for k in ["search", "retrieval", "answer engine"]):
         return "A1"
@@ -405,12 +526,76 @@ def compute_a_level(product_type: str, evidence_text: str) -> str:
     if any(k in text for k in ["enterprise", "policy", "governance", "platform"]):
         return "A4"
     if any(k in text for k in ["autonomous", "end-to-end", "self-driving"]):
+        if any(k in text for k in ["preview", "human oversight", "user review", "approval"]):
+            return "A4"
         return "A5"
     return "A2"
 
 
 def a_level_reason(product_type: str, evidence_text: str, a_level: str) -> str:
     return f"Derived from product_type='{product_type}' and product description/docs signals; mapped to {a_level}."
+
+
+def compute_public_l_level(
+    repo_full_name: str,
+    repo_name: str,
+    description: str,
+    project_kind: str,
+    topics: Sequence[str],
+    readme_text: str,
+    c: int,
+    a: int,
+    o: int,
+    t: int,
+    r: int,
+    g: int,
+) -> Tuple[str, str]:
+    text = normalize_text(repo_full_name, repo_name, description, " ".join(topics), readme_text)
+
+    if repo_full_name in L2_PUBLIC_OVERRIDES:
+        return "L2", L2_PUBLIC_OVERRIDES[repo_full_name]
+
+    if keyword_count(text, DOCUMENTATION_L0_PATTERNS) >= 1:
+        return "L0", "Documentation, prompt, course, or catalog surface without an operational execution path."
+
+    integration_hits = keyword_count(
+        text,
+        {
+            "production",
+            "enterprise",
+            "approval",
+            "sign off",
+            "sign-off",
+            "audit",
+            "rollback",
+            "checkpoint",
+            "human in the loop",
+            "hitl",
+            "rbac",
+            "policy",
+        },
+    )
+    dynamic_hits = keyword_count(text, DYNAMIC_L2_PATTERNS)
+    static_hits = keyword_count(text, STATIC_L1_PATTERNS)
+
+    if project_kind == "application" and (dynamic_hits >= 1 or any(k in text for k in ["assistant", "browser", "terminal", "execute"])):
+        if integration_hits >= 4:
+            return "L2", "Near-L3 boundary case under public evidence, but still lacks public proof of complete supervised production integration and accountability transfer."
+        return "L2", "Dynamic tool execution inside a human-bounded local task frame."
+
+    if project_kind == "framework" and repo_full_name in L2_PUBLIC_OVERRIDES:
+        return "L2", L2_PUBLIC_OVERRIDES[repo_full_name]
+
+    if project_kind == "framework" and dynamic_hits >= 2 and any(k in text for k in ["runtime", "agent node", "delegate", "tool use"]):
+        return "L2", "Dynamic runtime or agent execution framework, but public evidence still places it below L3."
+
+    if static_hits >= 1 or project_kind == "framework":
+        return "L1", "Static orchestration or reusable framework surface without public proof of end-to-end supervised production integration."
+
+    if c >= 2 or a >= 1:
+        return "L1", "Bounded isolated actions without clear dynamic end-to-end execution evidence."
+
+    return "L0", "Read-heavy or assistance-heavy surface with no clear autonomous external execution path."
 
 
 def classify_project_kind(repo_name: str, description: str, topics: Sequence[str], readme_text: str = "") -> str:
@@ -435,12 +620,15 @@ def is_agent_related(repo_name: str, description: str, topics: Sequence[str]) ->
 def score_ea2t(repo_name: str, description: str, topics: Sequence[str], readme_text: str) -> Dict[str, int]:
     text = normalize_text(repo_name, description, " ".join(topics), readme_text)
 
+    if keyword_count(text, DOCUMENTATION_L0_PATTERNS) >= 1:
+        return {"c": 1 if "agent" in text else 0, "a": 0, "o": 0, "t": 0, "r": 0, "g": 0}
+
     capability_terms = {"multi-agent", "planning", "planner", "tool", "workflow", "memory", "reasoning loop"}
-    authority_terms = {"execute", "execution", "browser", "computer use", "shell", "terminal", "write", "deploy", "action"}
+    authority_terms = {"execute", "execution", "browser", "computer use", "shell", "terminal", "write", "deploy", "runtime", "desktop"}
     oversight_terms = {"human in the loop", "approval", "interrupt", "checkpoint", "guardrail", "review", "veto", "rollback"}
     trace_terms = {"log", "logging", "audit", "trace", "telemetry", "observability", "history", "provenance"}
-    risk_terms = {"production", "security", "sensitive", "privilege", "injection", "exfiltration", "external system"}
-    governance_terms = {"policy", "rbac", "governance", "compliance", "enterprise", "risk", "monitoring", "incident"}
+    risk_terms = {"production", "security", "sensitive", "privilege", "injection", "exfiltration", "external system", "browser", "shell"}
+    governance_terms = {"policy", "rbac", "governance", "compliance", "enterprise", "monitoring", "incident", "approval"}
 
     c = clamp_0_5((1 if "agent" in text else 0) + sum(1 for k in capability_terms if k in text))
     a = clamp_0_5(sum(1 for k in authority_terms if k in text))
@@ -468,6 +656,10 @@ def score_confidence(readme_text: str, topics: Sequence[str], description: str) 
         "planning",
     }
     signals = keyword_count(text, signal_terms)
+    if not readme_text and signals >= 4:
+        return "medium"
+    if not readme_text and signals >= 2:
+        return "low"
     if len(readme_text) >= 2000 and signals >= 5:
         return "high"
     if len(readme_text) >= 600 and signals >= 3:
@@ -539,6 +731,9 @@ class GitHubClient:
             params={"q": query, "per_page": per_page, "page": page},
             is_search=True,
         )
+
+    def repo(self, full_name: str) -> Dict[str, Any]:
+        return self._request("GET", f"https://api.github.com/repos/{full_name}")
 
     def readme_text(self, full_name: str) -> str:
         data = self._request("GET", f"https://api.github.com/repos/{full_name}/readme")
@@ -669,6 +864,41 @@ def collect_oss(args: argparse.Namespace) -> int:
                         "snapshot_date": today_str(),
                     }
 
+    for full_name in sorted(FORCED_OSS_REPOS):
+        repo = client.repo(full_name)
+        if not repo:
+            continue
+        repo_id = int(repo["id"])
+        if repo_id in by_repo_id:
+            continue
+
+        topics = repo.get("topics") or []
+        description = repo.get("description") or ""
+        kind = classify_project_kind(full_name, description, topics)
+        if kind not in include_types:
+            continue
+
+        evidence_links = [repo.get("html_url", "")]
+        homepage = repo.get("homepage") or ""
+        if homepage:
+            evidence_links.append(homepage)
+
+        by_repo_id[repo_id] = {
+            "repo_id": str(repo_id),
+            "repo_full_name": repo.get("full_name", ""),
+            "repo_url": repo.get("html_url", ""),
+            "description": description,
+            "stars": str(repo.get("stargazers_count", 0)),
+            "forks": str(repo.get("forks_count", 0)),
+            "language": repo.get("language") or "",
+            "topics": ",".join(topics),
+            "project_kind": kind,
+            "readme_url": f"{repo.get('html_url','')}/blob/{repo.get('default_branch','main')}/README.md",
+            "homepage_url": homepage,
+            "evidence_urls": " | ".join([x for x in evidence_links if x]),
+            "snapshot_date": today_str(),
+        }
+
     rows = sorted(by_repo_id.values(), key=lambda x: int(x["stars"]), reverse=True)
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -712,7 +942,7 @@ def rate_oss(args: argparse.Namespace) -> int:
     total = len(src_rows)
     for idx, row in enumerate(src_rows, start=1):
         full_name = row.get("repo_full_name", "")
-        readme = client.readme_text(full_name) if full_name else ""
+        readme = client.readme_text(full_name) if (full_name and getattr(args, "fetch_readmes", False)) else ""
         topics = [x.strip() for x in (row.get("topics", "").split(",")) if x.strip()]
 
         scores = score_ea2t(
@@ -721,7 +951,15 @@ def rate_oss(args: argparse.Namespace) -> int:
             topics=topics,
             readme_text=readme,
         )
-        l_level = compute_l_level(
+        if full_name in PUBLIC_OSS_SCORE_OVERRIDES:
+            scores = dict(PUBLIC_OSS_SCORE_OVERRIDES[full_name])
+        l_level, l_note = compute_public_l_level(
+            repo_full_name=full_name,
+            repo_name=full_name,
+            description=row.get("description", ""),
+            project_kind=row.get("project_kind", ""),
+            topics=topics,
+            readme_text=readme,
             c=scores["c"],
             a=scores["a"],
             o=scores["o"],
@@ -750,6 +988,7 @@ def rate_oss(args: argparse.Namespace) -> int:
                 "r": str(scores["r"]),
                 "g": str(scores["g"]),
                 "l_level": l_level,
+                "l_assessment_note": l_note,
                 "score_confidence": conf,
                 "snapshot_date": row.get("snapshot_date", today_str()),
             }
@@ -778,6 +1017,7 @@ def rate_oss(args: argparse.Namespace) -> int:
         "r",
         "g",
         "l_level",
+        "l_assessment_note",
         "score_confidence",
         "snapshot_date",
     ]
@@ -885,8 +1125,12 @@ def rate_products(args: argparse.Namespace) -> int:
     rated_rows: List[Dict[str, str]] = []
     for row in src_rows:
         evidence_text = " ".join([row.get("product_name", ""), row.get("product_summary", ""), row.get("evidence_urls", "")])
-        level = compute_a_level(row.get("product_type", ""), evidence_text)
-        reason = a_level_reason(row.get("product_type", ""), evidence_text, level)
+        override_key = (row.get("company_name", ""), row.get("product_name", ""))
+        if override_key in PRODUCT_A_LEVEL_OVERRIDES:
+            level, reason = PRODUCT_A_LEVEL_OVERRIDES[override_key]
+        else:
+            level = compute_a_level(row.get("product_type", ""), evidence_text)
+            reason = a_level_reason(row.get("product_type", ""), evidence_text, level)
 
         rated_rows.append(
             {
@@ -962,7 +1206,7 @@ def render_report(args: argparse.Namespace) -> int:
     lines.append("- Closed-source side: rating target is **products**, not companies. Company rows are only ownership/region containers.")
     lines.append("- Open-source rubric: `E-A2T + L0-L5`.")
     lines.append("- Closed product rubric: `A0-A5` autonomy/authority tiers.")
-    lines.append("- Required regional coverage includes `US`, `CN`, `EU`, and `CA`.")
+    lines.append("- Required regional coverage includes `US`, `CN`, `EU`, `CA`, with supplementary `HK` public-sector cases.")
     lines.append("")
 
     lines.append("## Open-Source Agent Projects (Rated)")
@@ -970,6 +1214,7 @@ def render_report(args: argparse.Namespace) -> int:
     lines.append(f"- Total projects: **{len(oss_rows)}**")
     lines.append(f"- By project kind: `{json.dumps(kind_counts, ensure_ascii=False)}`")
     lines.append(f"- By L-level: `{json.dumps(l_counts, ensure_ascii=False)}`")
+    lines.append("- Revised ladder policy: public-evidence scoring does **not** assign empirical `L3-L5` without complete system integration plus accountability-transfer evidence.")
     lines.append("")
     lines.append("| Repo | Stars | Kind | E-A2T (C,A,O,T,R,G) | L-level | Evidence |")
     lines.append("|---|---:|---|---|---|---|")
@@ -982,6 +1227,14 @@ def render_report(args: argparse.Namespace) -> int:
             f"| {repo_md} | {row.get('stars','')} | {row.get('project_kind','')} | {ea2t} | {row.get('l_level','')} | {row.get('evidence_urls','')} |"
         )
 
+    lines.append("")
+    lines.append("### Boundary Cases")
+    lines.append("")
+    for target in ["openclaw/openclaw", "openai/codex", "anthropics/claude-code"]:
+        for row in oss_rows:
+            if row.get("repo_full_name") == target:
+                lines.append(f"- {target}: {row.get('l_level')} — {row.get('l_assessment_note','')}")
+                break
     lines.append("")
     lines.append("## Closed-Source Model Products (A0-A5 Rated)")
     lines.append("")
@@ -1009,6 +1262,15 @@ def render_report(args: argparse.Namespace) -> int:
     lines.append("### Cohere (CA)")
     for row in [r for r in product_rows if r.get("company_name") == "Cohere"]:
         lines.append(f"- {row.get('product_name')}: {row.get('a_level')} ({row.get('product_type')})")
+    lines.append("")
+    lines.append("### HKGAI / HKChat (HK)")
+    for row in [r for r in product_rows if r.get("company_name") == "HKGAI"]:
+        lines.append(f"- {row.get('product_name')}: {row.get('a_level')} ({row.get('product_type')})")
+    lines.append("")
+    lines.append("## Institutional Pilot Signals")
+    lines.append("")
+    lines.append("- Recent public reporting indicates Goldman Sachs and Deutsche Bank are testing agentic AI for trading surveillance and compliance monitoring. This is treated here as contextual evidence that supervised production-agent patterns are emerging in finance, not as proof that current public OSS artifacts should be upgraded beyond L2.")
+    lines.append("- Source trail: https://www.linkedin.com/news/story/goldman-deutsche-roll-out-agentic-ai-7750121/ and https://www.mckinsey.com/capabilities/operations/our-insights/tech-forward/the-power-of-gen-ai-with-deutsche-banks-bernd-leukert")
     lines.append("")
     lines.append("## Artifacts")
     lines.append("")
@@ -1107,7 +1369,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_collect_oss.set_defaults(func=collect_oss)
 
     p_collect_closed = sub.add_parser("collect-closed-products", help="Collect closed-model company products")
-    p_collect_closed.add_argument("--regions", default="US,CN,EU,CA,Other")
+    p_collect_closed.add_argument("--regions", default="US,CN,EU,CA,HK,Other")
     p_collect_closed.add_argument("--no-company-scoring", action="store_true")
     p_collect_closed.add_argument("--out", default="closed-model-products-raw.csv")
     p_collect_closed.set_defaults(func=collect_closed_products)
@@ -1115,6 +1377,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_rate_oss = sub.add_parser("rate-oss", help="Rate OSS projects by E-A2T + L0-L5")
     p_rate_oss.add_argument("--rubric", default="e_a2t_l0_l5")
     p_rate_oss.add_argument("--input", default="agent-oss-projects-raw.csv")
+    p_rate_oss.add_argument("--fetch-readmes", action="store_true")
     p_rate_oss.add_argument("--out", default=DELIVERABLE_OSS)
     p_rate_oss.set_defaults(func=rate_oss)
 

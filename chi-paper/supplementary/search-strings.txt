@@ -1,0 +1,23 @@
+S1 (Core autonomy levels):
+("levels of automation" OR "levels of autonomy" OR "adjustable autonomy" OR "autonomy levels")
+AND (agent* OR "agentic system*" OR "intelligent agent*" OR "LLM agent*")
+
+S2 (HITL / oversight):
+("human-in-the-loop" OR HITL OR oversight OR approval OR "human oversight" OR "sign-off" OR "human approval")
+AND (agent* OR automation OR "tool use" OR "tool-using")
+
+S3 (Governance + auditability):
+(governance OR auditability OR traceability OR provenance OR "audit log*" OR "record-keeping")
+AND (enterprise OR "production" OR deployment OR "workflow automation")
+
+S4 (Commercial maturity / certification):
+(maturity OR "maturity model" OR certification OR rating OR "autonomy level")
+AND (agent* OR enterprise OR organization OR "business process")
+
+S5 (Agent security / prompt injection):
+("prompt injection" OR "indirect prompt injection" OR "tool-integrated" OR "excessive agency")
+AND (agent* OR autonomy OR tool*)
+
+S6 (Standards / regulation alignment):
+("AI risk management" OR "AI management system" OR "assurance audit" OR "record-keeping")
+AND (NIST OR "AI RMF" OR ISO OR "EU AI Act" OR accountability)

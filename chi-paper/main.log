@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.10.26)  6 MAR 2026 18:40
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.10.26)  7 MAR 2026 01:34
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -41,7 +41,10 @@ Package acmart Info: Explicitly selecting natbib mode on input line 137.
 Package acmart Info: Not using anonymous mode on input line 145.
 Package acmart Info: Not using timestamp mode on input line 153.
 Package acmart Info: Not using authordraft mode on input line 163.
-Class acmart Info: Using format sigconf, number 4 on input line 178.
+Package acmart Info: Using review mode on input line 178.
+Package acmart Info: Using anonymous mode on input line 178.
+Package acmart Info: Using nonacm mode on input line 178.
+Class acmart Info: Using format manuscript, number 0 on input line 178.
 Class acmart Info: Using fontsize 9pt on input line 280.
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/amscls/amsart.cls
@@ -230,6 +233,9 @@ Package: environ 2014/05/04 v0.3 A new way to define environments
 (/usr/local/texlive/2025/texmf-dist/tex/latex/trimspaces/trimspaces.sty
 Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
 ))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/setspace/setspace.sty
+Package: setspace 2022/12/04 v6.7b set line spacing
+)
 \@ACM@acmcp@delta=\dimen167
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/natbib/natbib.sty
@@ -665,7 +671,7 @@ Package: float 2001/11/08 v1.3d Float enhancements (AL)
 \@ACM@badge@skip=\skip66
 Class acmart Info: Printing CCS on input line 1806.
 Class acmart Info: Printing bibformat on input line 1806.
-Class acmart Info: Suppressing folios on input line 1813.
+Class acmart Info: Printing folios on input line 1808.
 Class acmart Info: Setting authorsperrow to 0 on input line 1816.
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/comment/comment.sty
@@ -699,6 +705,10 @@ Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
 \f@nch@widthR=\skip81
 \@temptokenb=\toks40
 )
+\ACM@linecount@bx=\box62
+\ACM@linecount@bxht=\skip82
+\ACM@linecount=\count321
+
 Special comment 'acks'
 LaTeX Font Info:    Trying to load font information for T1+LinuxLibertineT-TLF 
 on input line 3588.
@@ -712,49 +722,50 @@ LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
 (Font)              scaled to size 9.0pt on input line 3588.
 )
 Class acmart Info: Suppressing bibformat on input line 4.
+Class acmart Info: Printing folios on input line 4.
  (/usr/local/texlive/2025/texmf-dist/tex/latex/tools/tabularx.sty
 Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/tools/array.sty
 Package: array 2024/10/17 v2.6g Tabular extension package (FMi)
 \col@sep=\dimen194
-\ar@mcellbox=\box62
+\ar@mcellbox=\box63
 \extrarowheight=\dimen195
 \NC@list=\toks41
-\extratabsurround=\skip82
-\backup@length=\skip83
-\ar@cellbox=\box63
+\extratabsurround=\skip83
+\backup@length=\skip84
+\ar@cellbox=\box64
 )
 \TX@col@width=\dimen196
 \TX@old@table=\dimen197
 \TX@old@col=\dimen198
 \TX@target=\dimen199
 \TX@delta=\dimen256
-\TX@cols=\count321
+\TX@cols=\count322
 \TX@ftn=\toks42
 )
 (/usr/local/texlive/2025/texmf-dist/tex/latex/enumitem/enumitem.sty
 Package: enumitem 2025/02/06 v3.11 Customized lists
 \enitkv@toks@=\toks43
-\labelindent=\skip84
+\labelindent=\skip85
 \enit@outerparindent=\dimen257
 \enit@toks=\toks44
-\enit@inbox=\box64
-\enit@count@id=\count322
-\enitdp@description=\count323
+\enit@inbox=\box65
+\enit@count@id=\count323
+\enitdp@description=\count324
 )
 (/usr/local/texlive/2025/texmf-dist/tex/latex/listings/listings.sty
-\lst@mode=\count324
-\lst@gtempboxa=\box65
+\lst@mode=\count325
+\lst@gtempboxa=\box66
 \lst@token=\toks45
-\lst@length=\count325
+\lst@length=\count326
 \lst@currlwidth=\dimen258
-\lst@column=\count326
-\lst@pos=\count327
+\lst@column=\count327
+\lst@pos=\count328
 \lst@lostspace=\dimen259
 \lst@width=\dimen260
-\lst@newlines=\count328
-\lst@lineno=\count329
+\lst@newlines=\count329
+\lst@lineno=\count330
 \lst@maxwidth=\dimen261
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstpatch.sty
@@ -762,81 +773,77 @@ File: lstpatch.sty 2024/09/23 1.10c (Carsten Heinz)
 )
 (/usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstmisc.sty
 File: lstmisc.sty 2024/09/23 1.10c (Carsten Heinz)
-\c@lstnumber=\count330
-\lst@skipnumbers=\count331
-\lst@framebox=\box66
+\c@lstnumber=\count331
+\lst@skipnumbers=\count332
+\lst@framebox=\box67
 )
 (/usr/local/texlive/2025/texmf-dist/tex/latex/listings/listings.cfg
 File: listings.cfg 2024/09/23 1.10c listings configuration
 ))
 Package: listings 2024/09/23 1.10c (Carsten Heinz)
-Package hyperref Info: Option `pdfdisplaydoctitle' set `true' on input line 35.
+Package hyperref Info: Option `pdfdisplaydoctitle' set `true' on input line 36.
 
-\c@theorem=\count332
+\c@theorem=\count333
 
-(/usr/local/texlive/2025/texmf-dist/tex/latex/preprint/balance.sty
-Package: balance 1999/02/23 4.3 (PWD)
-\oldvsize=\dimen262
-)
 Excluding comment 'screenonly' Include comment 'printonly'
-Include comment 'anonsuppress'
+Excluding comment 'anonsuppress' Excluding comment 'acks'
 (/usr/local/texlive/2025/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2024-05-08 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count333
-\l__pdf_internal_box=\box67
+\l__color_backend_stack_int=\count334
+\l__pdf_internal_box=\box68
 )
 (./main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/nxlmi/m/it on input line 35.
+LaTeX Font Info:    Checking defaults for OML/nxlmi/m/it on input line 36.
 LaTeX Font Info:    Trying to load font information for OML+nxlmi on input line
- 35.
+ 36.
  (/usr/local/texlive/2025/texmf-dist/tex/latex/newtx/omlnxlmi.fd
 File: omlnxlmi.fd 2013/11/19 Fontinst v1.933 font definitions for OML/nxlmi.
 )
-LaTeX Font Info:    ... okay on input line 35.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 35.
-LaTeX Font Info:    ... okay on input line 35.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 35.
-LaTeX Font Info:    ... okay on input line 35.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 35.
-LaTeX Font Info:    ... okay on input line 35.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 35.
-LaTeX Font Info:    ... okay on input line 35.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 35.
-LaTeX Font Info:    ... okay on input line 35.
-LaTeX Font Info:    Checking defaults for U/ntxexa/m/n on input line 35.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for U/ntxexa/m/n on input line 36.
 LaTeX Font Info:    Trying to load font information for U+ntxexa on input line 
-35.
+36.
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/newtx/untxexa.fd
 File: untxexa.fd 2012/04/16 Fontinst v1.933 font definitions for U/ntxexa.
 )
-LaTeX Font Info:    ... okay on input line 35.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 35.
-LaTeX Font Info:    ... okay on input line 35.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 35.
-LaTeX Font Info:    ... okay on input line 35.
-LaTeX Font Info:    Checking defaults for LMS/ntxsy/m/n on input line 35.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for LMS/ntxsy/m/n on input line 36.
 LaTeX Font Info:    Trying to load font information for LMS+ntxsy on input line
- 35.
+ 36.
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/newtx/lmsntxsy.fd
 File: lmsntxsy.fd 2016/07/02 Fontinst v1.933 font definitions for LMS/ntxsy.
 )
-LaTeX Font Info:    ... okay on input line 35.
-LaTeX Font Info:    Checking defaults for LMX/ntxexx/m/n on input line 35.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for LMX/ntxexx/m/n on input line 36.
 LaTeX Font Info:    Trying to load font information for LMX+ntxexx on input lin
-e 35.
+e 36.
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/newtx/lmxntxexx.fd
 File: lmxntxexx.fd 2016/07/03 Fontinst v1.933 font definitions for LMX/ntxexx.
 )
-LaTeX Font Info:    ... okay on input line 35.
+LaTeX Font Info:    ... okay on input line 36.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 7.0pt on input line 35.
+(Font)              scaled to size 7.0pt on input line 36.
 LaTeX Font Info:    Trying to load font information for OT1+LinuxLibertineT-TLF
- on input line 35.
+ on input line 36.
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/libertine/OT1LinuxLibertineT-TLF.
 fd
@@ -844,85 +851,85 @@ File: OT1LinuxLibertineT-TLF.fd 2017/03/20 (autoinst) Font definitions for OT1/
 LinuxLibertineT-TLF.
 )
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 7.3pt on input line 35.
+(Font)              scaled to size 7.3pt on input line 36.
 <<ot1.cmap>>
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 5.5pt on input line 35.
+(Font)              scaled to size 5.5pt on input line 36.
 LaTeX Font Info:    Font shape `OML/nxlmi/m/it' will be
-(Font)              scaled to size 7.3pt on input line 35.
+(Font)              scaled to size 7.3pt on input line 36.
 <<oml.cmap>>
 LaTeX Font Info:    Font shape `OML/nxlmi/m/it' will be
-(Font)              scaled to size 5.5pt on input line 35.
+(Font)              scaled to size 5.5pt on input line 36.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 7.3pt on input line 35.
+(Font)              scaled to size 7.3pt on input line 36.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 5.5pt on input line 35.
+(Font)              scaled to size 5.5pt on input line 36.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 7.3pt on input line 35.
+(Font)              scaled to size 7.3pt on input line 36.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 5.5pt on input line 35.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 35.
+(Font)              scaled to size 5.5pt on input line 36.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 36.
 
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 35.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 36.
 
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 LaTeX Font Info:    Trying to load font information for U+ntxmia on input line 
-35.
+36.
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/newtx/untxmia.fd
 File: untxmia.fd 2024/04/09 Fontinst v1.933 font definitions for U/ntxmia.
 )
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 7.3pt on input line 35.
+(Font)              scaled to size 7.3pt on input line 36.
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 5.5pt on input line 35.
+(Font)              scaled to size 5.5pt on input line 36.
 LaTeX Font Info:    Trying to load font information for U+ntxsym on input line 
-35.
+36.
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/newtx/untxsym.fd
 File: untxsym.fd 2023/08/16 Fontinst v1.933 font definitions for U/ntxsym.
 )
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 7.3pt on input line 35.
+(Font)              scaled to size 7.3pt on input line 36.
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 5.5pt on input line 35.
+(Font)              scaled to size 5.5pt on input line 36.
 LaTeX Font Info:    Trying to load font information for U+ntxsyc on input line 
-35.
+36.
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/newtx/untxsyc.fd
 File: untxsyc.fd 2012/04/12 Fontinst v1.933 font definitions for U/ntxsyc.
 )
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 7.3pt on input line 35.
+(Font)              scaled to size 7.3pt on input line 36.
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 5.5pt on input line 35.
+(Font)              scaled to size 5.5pt on input line 36.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 7.3pt on input line 35.
+(Font)              scaled to size 7.3pt on input line 36.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 5.5pt on input line 35.
-LaTeX Info: Command `\dddot' is already robust on input line 35.
-LaTeX Info: Command `\ddddot' is already robust on input line 35.
-LaTeX Info: Redefining \microtypecontext on input line 35.
-Package microtype Info: Applying patch `item' on input line 35.
-Package microtype Info: Applying patch `toc' on input line 35.
-Package microtype Info: Applying patch `eqnum' on input line 35.
-Package microtype Info: Applying patch `footnote' on input line 35.
-Package microtype Info: Applying patch `verbatim' on input line 35.
-LaTeX Info: Redefining \microtypesetup on input line 35.
+(Font)              scaled to size 5.5pt on input line 36.
+LaTeX Info: Command `\dddot' is already robust on input line 36.
+LaTeX Info: Command `\ddddot' is already robust on input line 36.
+LaTeX Info: Redefining \microtypecontext on input line 36.
+Package microtype Info: Applying patch `item' on input line 36.
+Package microtype Info: Applying patch `toc' on input line 36.
+Package microtype Info: Applying patch `eqnum' on input line 36.
+Package microtype Info: Applying patch `footnote' on input line 36.
+Package microtype Info: Applying patch `verbatim' on input line 36.
+LaTeX Info: Redefining \microtypesetup on input line 36.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
 Package microtype Info: Automatic font expansion enabled (level 2),
 (microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
 Package microtype Info: Using default expansion set `alltext-nott'.
-LaTeX Info: Redefining \showhyphens on input line 35.
+LaTeX Info: Redefining \showhyphens on input line 36.
 Package microtype Info: No adjustment of tracking.
 Package microtype Info: No adjustment of interword spacing.
 Package microtype Info: No adjustment of character kerning.
@@ -930,7 +937,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `LinuxLibertineT-TLF' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-Package hyperref Info: Link coloring OFF on input line 35.
+Package hyperref Info: Link coloring OFF on input line 36.
  (./main.out)
 (./main.out)
 \@outlinefile=\write4
@@ -939,16 +946,16 @@ Package hyperref Info: Link coloring OFF on input line 35.
 
 (/usr/local/texlive/2025/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count334
-\scratchdimen=\dimen263
-\scratchbox=\box68
-\nofMPsegments=\count335
-\nofMParguments=\count336
+\scratchcounter=\count335
+\scratchdimen=\dimen262
+\scratchbox=\box69
+\nofMPsegments=\count336
+\nofMParguments=\count337
 \everyMPshowfont=\toks46
-\MPscratchCnt=\count337
-\MPscratchDim=\dimen264
-\MPnumerator=\count338
-\makeMPintoPDFobject=\count339
+\MPscratchCnt=\count338
+\MPscratchDim=\dimen263
+\MPnumerator=\count339
+\makeMPintoPDFobject=\count340
 \everyMPtoPDFconversion=\toks47
 ) (/usr/local/texlive/2025/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
@@ -963,26 +970,26 @@ e
 *geometry* detected driver: pdftex
 *geometry* verbose mode - [ preamble ] result:
 * driver: pdftex
-* paper: custom
+* paper: letterpaper
 * layout: <same size as paper>
 * layoutoffset:(h,v)=(0.0pt,0.0pt)
-* modes: includehead includefoot twoside heightrounded 
-* h-part:(L,W,R)=(54.0pt, 506.295pt, 54.0pt)
-* v-part:(T,H,B)=(57.0pt, 664.96999pt, 73.0pt)
+* modes: twoside heightrounded 
+* h-part:(L,W,R)=(73.71613pt, 430.00462pt, 110.57425pt)
+* v-part:(T,H,B)=(95.39737pt, 556.47656pt, 143.09605pt)
 * \paperwidth=614.295pt
 * \paperheight=794.96999pt
-* \textwidth=506.295pt
-* \textheight=626.0pt
-* \oddsidemargin=-18.26999pt
-* \evensidemargin=-18.26999pt
-* \topmargin=-15.26999pt
-* \headheight=13.0pt
+* \textwidth=430.00462pt
+* \textheight=560.0pt
+* \oddsidemargin=1.44614pt
+* \evensidemargin=38.30426pt
+* \topmargin=-3.87262pt
+* \headheight=21.0pt
 * \headsep=14.0pt
 * \topskip=10.0pt
 * \footskip=12.0pt
-* \marginparwidth=24.0pt
+* \marginparwidth=72.0pt
 * \marginparsep=11.0pt
-* \columnsep=24.0pt
+* \columnsep=10.0pt
 * \skip\footins=7.0pt plus 11.0pt
 * \hoffset=0.0pt
 * \voffset=0.0pt
@@ -993,8 +1000,8 @@ e
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-\c@mv@tabular=\count340
-\c@mv@boldtabular=\count341
+\c@mv@tabular=\count341
+\c@mv@boldtabular=\count342
 (/usr/local/texlive/2025/texmf-dist/tex/latex/upquote/upquote.sty
 Package: upquote 2012/04/19 v1.3 upright-quote and grave-accent glyphs in verba
 tim
@@ -1003,54 +1010,54 @@ Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: float package is loaded.
 Package caption Info: listings package is loaded.
 Package caption Info: End \AtBeginDocument code.
-\c@lstlisting=\count342
+\c@lstlisting=\count343
 
 Excluding 'CCSXML' comment.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 17.28pt on input line 63.
+(Font)              scaled to size 12.0pt on input line 64.
 LaTeX Font Info:    Trying to load font information for T1+LinuxBiolinumT-TLF o
-n input line 63.
+n input line 64.
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/libertine/T1LinuxBiolinumT-TLF.fd
 File: T1LinuxBiolinumT-TLF.fd 2017/03/20 (autoinst) Font definitions for T1/Lin
 uxBiolinumT-TLF.
 )
 LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
-(Font)              scaled to size 17.28pt on input line 63.
+(Font)              scaled to size 12.0pt on input line 64.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `LinuxBiolinumT-TLF' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/b/n' will be
-(Font)              scaled to size 17.28pt on input line 63.
+(Font)              scaled to size 12.0pt on input line 64.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 12.0pt on input line 63.
+(Font)              scaled to size 10.95pt on input line 64.
+LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
+(Font)              scaled to size 10.95pt on input line 64.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 10.0pt on input line 63.
+(Font)              scaled to size 8.0pt on input line 64.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/n' will be
-(Font)              scaled to size 9.0pt on input line 63.
-LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/n' will be
-(Font)              scaled to size 10.95pt on input line 63.
+(Font)              scaled to size 8.0pt on input line 64.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 9.0pt on input line 63.
+(Font)              scaled to size 8.0pt on input line 64.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `LinuxLibertineT-TLF' (encoding: OT1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 6.6pt on input line 63.
+(Font)              scaled to size 6.0pt on input line 64.
 LaTeX Font Info:    Font shape `OML/nxlmi/m/it' will be
-(Font)              scaled to size 9.0pt on input line 63.
+(Font)              scaled to size 8.0pt on input line 64.
 LaTeX Font Info:    Font shape `OML/nxlmi/m/it' will be
-(Font)              scaled to size 6.6pt on input line 63.
+(Font)              scaled to size 6.0pt on input line 64.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 9.0pt on input line 63.
+(Font)              scaled to size 8.0pt on input line 64.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 6.6pt on input line 63.
+(Font)              scaled to size 6.0pt on input line 64.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 9.0pt on input line 63.
+(Font)              scaled to size 8.0pt on input line 64.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 6.6pt on input line 63.
+(Font)              scaled to size 6.0pt on input line 64.
  (/usr/local/texlive/2025/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
@@ -1058,23 +1065,23 @@ File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 9.0pt on input line 63.
+(Font)              scaled to size 8.0pt on input line 64.
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 6.6pt on input line 63.
+(Font)              scaled to size 6.0pt on input line 64.
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 9.0pt on input line 63.
+(Font)              scaled to size 8.0pt on input line 64.
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 6.6pt on input line 63.
+(Font)              scaled to size 6.0pt on input line 64.
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 9.0pt on input line 63.
+(Font)              scaled to size 8.0pt on input line 64.
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 6.6pt on input line 63.
+(Font)              scaled to size 6.0pt on input line 64.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 9.0pt on input line 63.
+(Font)              scaled to size 8.0pt on input line 64.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 6.6pt on input line 63.
+(Font)              scaled to size 6.0pt on input line 64.
 LaTeX Font Info:    Trying to load font information for TS1+LinuxLibertineT-TLF
- on input line 63.
+ on input line 64.
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/libertine/TS1LinuxLibertineT-TLF.
 fd
@@ -1082,324 +1089,485 @@ File: TS1LinuxLibertineT-TLF.fd 2017/03/20 (autoinst) Font definitions for TS1/
 LinuxLibertineT-TLF.
 )
 LaTeX Font Info:    Font shape `TS1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 9.0pt on input line 63.
+(Font)              scaled to size 8.0pt on input line 64.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `LinuxLibertineT-TLF' (encoding: TS1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/it' will be
-(Font)              scaled to size 9.0pt on input line 63.
+(Font)              scaled to size 8.0pt on input line 64.
+LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
+(Font)              scaled to size 9.0pt on input line 66.
+LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/b/n' will be
+(Font)              scaled to size 9.0pt on input line 66.
+LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/it' will be
+(Font)              scaled to size 9.0pt on input line 67.
+LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/n' will be
+(Font)              scaled to size 9.0pt on input line 71.
 
 
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-
+LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
+(Font)              scaled to size 6.0pt on input line 72.
 [1.1{/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr
-/local/texlive/2025/texmf-dist/fonts/enc/dvips/libertine/lbtn_25tcsq.enc}{/usr/
-local/texlive/2025/texmf-dist/fonts/enc/dvips/libertine/lbtn_76gpa5.enc}
+/local/texlive/2025/texmf-dist/fonts/enc/dvips/libertine/lbtn_76gpa5.enc}{/usr/
+local/texlive/2025/texmf-dist/fonts/enc/dvips/libertine/lbtn_25tcsq.enc}{/usr/l
+ocal/texlive/2025/texmf-dist/fonts/enc/dvips/libertine/lbtn_nh77jq.enc}{/usr/lo
+cal/texlive/2025/texmf-dist/fonts/enc/dvips/libertine/lbtn_oexx6f.enc}{/usr/loc
+al/texlive/2025/texmf-dist/fonts/enc/dvips/libertine/lbtn_naooyc.enc}{/usr/loca
+l/texlive/2025/texmf-dist/fonts/enc/dvips/libertine/lbtn_7grukw.enc}]
 
-{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/libertine/lbtn_nh77jq.enc}{
-/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/libertine/lbtn_oexx6f.enc}{/
-usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/libertine/lbtn_naooyc.enc}{/u
-sr/local/texlive/2025/texmf-dist/fonts/enc/dvips/libertine/lbtn_7grukw.enc}]
-Underfull \hbox (badness 1005) in paragraph at lines 96--97
-\T1/LinuxLibertineT-TLF/m/n/9 (+20) Agency-specific harms scale with di-rect-ne
-ss of im-pact, goal-
+[2.2]
+LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
+(Font)              scaled to size 8.0pt on input line 100.
+LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/it' will be
+(Font)              scaled to size 8.0pt on input line 100.
+
+Underfull \hbox (badness 6047) in paragraph at lines 118--118
+[]|\T1/LinuxLibertineT-TLF/m/n/6 (+20) Capability-centric CIO
+ []
+
+
+Underfull \hbox (badness 5667) in paragraph at lines 118--118
+[]|\T1/LinuxLibertineT-TLF/m/n/6 (+20) Investor and use-case
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 118--118
+\T1/LinuxLibertineT-TLF/m/n/6 (+20) than a responsibility-
+ []
+
+
+Underfull \hbox (badness 1721) in paragraph at lines 118--118
+\T1/LinuxLibertineT-TLF/m/n/6 (+20) lap, but user-role cen-
+ []
+
+
+Underfull \hbox (badness 5741) in paragraph at lines 118--118
+\T1/LinuxLibertineT-TLF/m/n/6 (+20) tered rather than de-
+ []
+
+
+Underfull \hbox (badness 4193) in paragraph at lines 118--118
+[]|\T1/LinuxLibertineT-TLF/m/n/6 (+20) Product in-dex over a
+ []
+
+
+Underfull \hbox (badness 3039) in paragraph at lines 118--118
+\T1/LinuxLibertineT-TLF/m/n/6 (+20) not a cross-ecosystem
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 118--118
+[]|\T1/LinuxLibertineT-TLF/m/n/6 (+20) Risk-scoring frame-
+ []
+
+
+Underfull \hbox (badness 7362) in paragraph at lines 118--118
+\T1/LinuxLibertineT-TLF/m/n/6 (+20) work rather than an
+ []
+
+
+Underfull \hbox (badness 1852) in paragraph at lines 118--118
+\T1/LinuxLibertineT-TLF/m/n/6 (+20) au-ton-omy lad-der with
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 118--118
+\T1/LinuxLibertineT-TLF/m/n/6 (+20) nominal-level ver-sus
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 118--118
+\T1/LinuxLibertineT-TLF/m/n/6 (+20) deployment-eligibility
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 118--118
+\T1/LinuxLibertineT-TLF/m/n/6 (+20) than a cross-domain
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 118--118
+\T1/LinuxLibertineT-TLF/m/n/6 (+20) responsibility-transfer
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 118--118
+\T1/LinuxLibertineT-TLF/m/n/6 (+20) stan-dard or public-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 118--118
+\T1/LinuxLibertineT-TLF/m/n/6 (+20) evidence ecosys-tem
  []
 
 
 
-<figures/agent-autonomy-ladder.pdf, id=212, 1133.19356pt x 381.5856pt>
+[3.3]
+
+[4.4]
+<figures/agent-autonomy-ladder.pdf, id=273, 1133.19356pt x 381.5856pt>
 File: figures/agent-autonomy-ladder.pdf Graphic file (type pdf)
 <use figures/agent-autonomy-ladder.pdf>
 Package pdftex.def Info: figures/agent-autonomy-ladder.pdf  used on input line 
-107.
-(pdftex.def)             Requested size: 506.295pt x 170.48337pt.
-LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 8.0pt on input line 118.
+134.
+(pdftex.def)             Requested size: 430.00462pt x 144.79442pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 132--132
-[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Institution-level gov-er-
+Underfull \hbox (badness 3058) in paragraph at lines 159--159
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Bounded but of-ten
  []
 
 
-Underfull \hbox (badness 2253) in paragraph at lines 132--132
-\T1/LinuxLibertineT-TLF/m/n/8 (+20) nance and ac-count-abil-ity
+Underfull \hbox (badness 10000) in paragraph at lines 159--159
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Explicit, bounded
+ []
+
+
+Underfull \hbox (badness 6808) in paragraph at lines 159--159
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) op-er-at-ing en-ve-lope
  []
 
 
 
-LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
-(Font)              scaled to size 9.0pt on input line 139.
-LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
-(Font)              scaled to size 7.0pt on input line 139.
-[2.2]
-Underfull \vbox (badness 4927) has occurred while \output is active []
+[5.5 <./figures/agent-autonomy-ladder.pdf>]
+LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/n' will be
+(Font)              scaled to size 9.0pt on input line 164.
+LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/n' will be
+(Font)              scaled to size 6.6pt on input line 164.
+LaTeX Font Info:    Font shape `OML/nxlmi/m/it' will be
+(Font)              scaled to size 9.0pt on input line 164.
+LaTeX Font Info:    Font shape `OML/nxlmi/m/it' will be
+(Font)              scaled to size 6.6pt on input line 164.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 9.0pt on input line 164.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 6.6pt on input line 164.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 9.0pt on input line 164.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 6.6pt on input line 164.
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 9.0pt on input line 164.
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 6.6pt on input line 164.
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 9.0pt on input line 164.
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 6.6pt on input line 164.
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 9.0pt on input line 164.
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 6.6pt on input line 164.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 9.0pt on input line 164.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 6.6pt on input line 164.
+
+Underfull \vbox (badness 2495) has occurred while \output is active []
 
 
 
-
-Underfull \vbox (badness 5696) has occurred while \output is active []
-
-
-
-[3.3 <./figures/agent-autonomy-ladder.pdf>]
+[6.6]
+LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/it' will be
+(Font)              scaled to size 9.0pt on input line 167.
 
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
+[7.7]
+Underfull \vbox (badness 5787) has occurred while \output is active []
 
 
 
-[4.4]
-<figures/corpus-overview-dashboard.pdf, id=330, 1170.42616pt x 461.84042pt>
-File: figures/corpus-overview-dashboard.pdf Graphic file (type pdf)
-<use figures/corpus-overview-dashboard.pdf>
-Package pdftex.def Info: figures/corpus-overview-dashboard.pdf  used on input l
-ine 199.
-(pdftex.def)             Requested size: 506.295pt x 199.77847pt.
-
-
-<figures/evidence-to-rating-workflow.pdf, id=335, 1060.92355pt x 182.84311pt>
-File: figures/evidence-to-rating-workflow.pdf Graphic file (type pdf)
-<use figures/evidence-to-rating-workflow.pdf>
-Package pdftex.def Info: figures/evidence-to-rating-workflow.pdf  used on input
- line 250.
-(pdftex.def)             Requested size: 506.295pt x 87.2559pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-
-[5.5]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-
-[6.6 <./figures/corpus-overview-dashboard.pdf>]
-<figures/risk-bounded-governance.pdf, id=452, 399.88057pt x 381.3112pt>
-File: figures/risk-bounded-governance.pdf Graphic file (type pdf)
-<use figures/risk-bounded-governance.pdf>
-Package pdftex.def Info: figures/risk-bounded-governance.pdf  used on input lin
-e 272.
-(pdftex.def)             Requested size: 241.14749pt x 229.94632pt.
-
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-
-[7.7 <./figures/evidence-to-rating-workflow.pdf> <./figures/risk-bounded-govern
-ance.pdf>] Processing 'acks' comment.
-\openout3 = `comment.cut'.
-
- Comment 'acks' writing to comment.cut.
-Straight input of comment.cut. (./comment.cut)
-
-
-
-[8.8
-
-]
-LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 6.0pt on input line 313.
-
-Underfull \hbox (badness 10000) in alignment at lines 371--371
-[][][][][] 
- []
-
-LaTeX Font Info:    Trying to load font information for T1+zi4 on input line 45
-6.
-(/usr/local/texlive/2025/texmf-dist/tex/latex/inconsolata/t1zi4.fd
+[8.8]
+LaTeX Font Info:    Trying to load font information for T1+zi4 on input line 22
+9.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/inconsolata/t1zi4.fd
 File: t1zi4.fd 2018/01/14 T1/zi4 (Inconsolata)
 )
 LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
-(Font)              scaled to size 9.0pt on input line 456.
+(Font)              scaled to size 9.0pt on input line 229.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `zi4' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
-(Font)              scaled to size 7.0pt on input line 456.
+
+Underfull \vbox (badness 1199) has occurred while \output is active []
 
 
-(./main.bbl
+
+[9.9{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/inconsolata/i4-t1-4.enc
+}]
+Underfull \hbox (badness 1173) in paragraph at lines 251--251
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Relationship to nom-i-
+ []
+
+
+Underfull \hbox (badness 1226) in paragraph at lines 251--251
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Does not it-self de-ter-
+ []
+
+
+Underfull \hbox (badness 7981) in paragraph at lines 251--251
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) mine level. Pre-vents
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 251--251
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) ap-pli-ca-tions, frame-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 251--251
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) works, tools, as-sets,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 251--251
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) and pub-lic prod-uct
+ []
+
+
+Underfull \hbox (badness 1226) in paragraph at lines 251--251
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Does not it-self de-ter-
+ []
+
+
+Underfull \hbox (badness 6910) in paragraph at lines 251--251
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) mine level. Used to
+ []
+
+
+Underfull \hbox (badness 1178) in paragraph at lines 251--251
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) L5 as-sign-ment. E0/E1
+ []
+
+
+Underfull \hbox (badness 3646) in paragraph at lines 251--251
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) than forced into un-
+ []
+
+
+
+[10.10]
+
+[11.11]
+Underfull \hbox (badness 10000) in paragraph at lines 297--297
+[]|\T1/zi4/m/n/6 [artifact_group x authority_band x
+ []
+
+
+
+[12.12]
+<figures/corpus-overview-dashboard.pdf, id=408, 999.9205pt x 461.84042pt>
+File: figures/corpus-overview-dashboard.pdf Graphic file (type pdf)
+<use figures/corpus-overview-dashboard.pdf>
+Package pdftex.def Info: figures/corpus-overview-dashboard.pdf  used on input l
+ine 311.
+(pdftex.def)             Requested size: 430.00462pt x 198.60864pt.
+<figures/authority-governance-density.pdf, id=410, 526.54413pt x 416.26797pt>
+File: figures/authority-governance-density.pdf Graphic file (type pdf)
+<use figures/authority-governance-density.pdf>
+Package pdftex.def Info: figures/authority-governance-density.pdf  used on inpu
+t line 321.
+(pdftex.def)             Requested size: 430.00462pt x 339.95091pt.
+
+
+[13.13 <./figures/corpus-overview-dashboard.pdf>]
+
+[14.14 <./figures/authority-governance-density.pdf>]
+
+[15.15]
+<figures/evidence-to-rating-workflow.pdf, id=607, 1060.92355pt x 182.84311pt>
+File: figures/evidence-to-rating-workflow.pdf Graphic file (type pdf)
+<use figures/evidence-to-rating-workflow.pdf>
+Package pdftex.def Info: figures/evidence-to-rating-workflow.pdf  used on input
+ line 391.
+(pdftex.def)             Requested size: 430.00462pt x 74.10684pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+[16.16]
+<figures/risk-bounded-governance.pdf, id=616, 399.88057pt x 381.3112pt>
+File: figures/risk-bounded-governance.pdf Graphic file (type pdf)
+<use figures/risk-bounded-governance.pdf>
+Package pdftex.def Info: figures/risk-bounded-governance.pdf  used on input lin
+e 415.
+(pdftex.def)             Requested size: 430.00462pt x 410.03535pt.
+
+Underfull \vbox (badness 5787) has occurred while \output is active []
+
+
+
+[17.17 <./figures/evidence-to-rating-workflow.pdf>]
+Underfull \vbox (badness 1226) has occurred while \output is active []
+
+
+
+[18.18 <./figures/risk-bounded-governance.pdf>]
+Underfull \hbox (badness 5985) in paragraph at lines 443--443
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Named own-ers, re-view cy-cles, es-ca-la
+-tion paths, and
+ []
+
+
+
+[19.19]
+Underfull \vbox (badness 2073) has occurred while \output is active []
+
+
+
+[20.20] (./main.bbl
 LaTeX Info: Redefining \tempurl on input line 59.
 LaTeX Info: Redefining \tempurl on input line 74.
-
-
-[9.9
-
-{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/inconsolata/i4-t1-4.enc}]
 LaTeX Info: Redefining \tempurl on input line 89.
 LaTeX Info: Redefining \tempurl on input line 104.
 LaTeX Info: Redefining \tempurl on input line 119.
 LaTeX Info: Redefining \tempurl on input line 134.
 LaTeX Info: Redefining \tempurl on input line 149.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-
 LaTeX Info: Redefining \tempurl on input line 164.
-LaTeX Info: Redefining \tempurl on input line 179.
-LaTeX Info: Redefining \tempurl on input line 194.
-LaTeX Info: Redefining \tempurl on input line 209.
-LaTeX Info: Redefining \tempurl on input line 224.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
+LaTeX Info: Redefining \tempurl on input line 180.
 
 
-
-[10.10]
-LaTeX Info: Redefining \tempurl on input line 238.
-LaTeX Info: Redefining \tempurl on input line 252.
-LaTeX Info: Redefining \tempurl on input line 269.
-LaTeX Info: Redefining \tempurl on input line 281.
-LaTeX Info: Redefining \tempurl on input line 296.
-LaTeX Info: Redefining \tempurl on input line 311.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-
-LaTeX Info: Redefining \tempurl on input line 328.
-LaTeX Info: Redefining \tempurl on input line 342.
-LaTeX Info: Redefining \tempurl on input line 357.
-LaTeX Info: Redefining \tempurl on input line 372.
-LaTeX Info: Redefining \tempurl on input line 387.
-LaTeX Info: Redefining \tempurl on input line 402.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-
-[11.11]
-LaTeX Info: Redefining \tempurl on input line 417.
-LaTeX Info: Redefining \tempurl on input line 432.
+[21.21]
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/it' will be
-(Font)              scaled to size 7.0pt on input line 446.
-LaTeX Info: Redefining \tempurl on input line 461.
-LaTeX Info: Redefining \tempurl on input line 473.
-LaTeX Info: Redefining \tempurl on input line 488.
-LaTeX Info: Redefining \tempurl on input line 503.
-LaTeX Info: Redefining \tempurl on input line 518.
+(Font)              scaled to size 7.0pt on input line 192.
+LaTeX Info: Redefining \tempurl on input line 205.
+LaTeX Info: Redefining \tempurl on input line 220.
+LaTeX Info: Redefining \tempurl on input line 235.
+LaTeX Info: Redefining \tempurl on input line 261.
+LaTeX Info: Redefining \tempurl on input line 275.
+LaTeX Info: Redefining \tempurl on input line 289.
+LaTeX Info: Redefining \tempurl on input line 306.
+LaTeX Info: Redefining \tempurl on input line 320.
+LaTeX Info: Redefining \tempurl on input line 335.
+LaTeX Info: Redefining \tempurl on input line 350.
+LaTeX Info: Redefining \tempurl on input line 367.
+LaTeX Info: Redefining \tempurl on input line 382.
+LaTeX Info: Redefining \tempurl on input line 399.
+LaTeX Info: Redefining \tempurl on input line 413.
+LaTeX Info: Redefining \tempurl on input line 428.
+LaTeX Info: Redefining \tempurl on input line 443.
+LaTeX Info: Redefining \tempurl on input line 474.
+LaTeX Info: Redefining \tempurl on input line 489.
+LaTeX Info: Redefining \tempurl on input line 504.
 LaTeX Info: Redefining \tempurl on input line 533.
-LaTeX Info: Redefining \tempurl on input line 547.
-LaTeX Info: Redefining \tempurl on input line 561.
-LaTeX Info: Redefining \tempurl on input line 575.
-LaTeX Info: Redefining \tempurl on input line 592.
-LaTeX Info: Redefining \tempurl on input line 606.
+LaTeX Info: Redefining \tempurl on input line 562.
+LaTeX Info: Redefining \tempurl on input line 576.
+LaTeX Info: Redefining \tempurl on input line 603.
 LaTeX Info: Redefining \tempurl on input line 618.
-LaTeX Info: Redefining \tempurl on input line 635.
-LaTeX Info: Redefining \tempurl on input line 649.
-LaTeX Info: Redefining \tempurl on input line 664.
-LaTeX Info: Redefining \tempurl on input line 679.
-LaTeX Info: Redefining \tempurl on input line 694.
-LaTeX Info: Redefining \tempurl on input line 708.
-LaTeX Info: Redefining \tempurl on input line 722.
-LaTeX Info: Redefining \tempurl on input line 737.
-LaTeX Info: Redefining \tempurl on input line 752.
-LaTeX Info: Redefining \tempurl on input line 767.
-LaTeX Info: Redefining \tempurl on input line 782.
-LaTeX Info: Redefining \tempurl on input line 797.
-LaTeX Info: Redefining \tempurl on input line 812.
-LaTeX Info: Redefining \tempurl on input line 827.
+LaTeX Info: Redefining \tempurl on input line 633.
+LaTeX Info: Redefining \tempurl on input line 648.
+LaTeX Info: Redefining \tempurl on input line 662.
+LaTeX Info: Redefining \tempurl on input line 676.
+LaTeX Info: Redefining \tempurl on input line 691.
+LaTeX Info: Redefining \tempurl on input line 705.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+[22.22]
+LaTeX Info: Redefining \tempurl on input line 719.
+LaTeX Info: Redefining \tempurl on input line 733.
+LaTeX Info: Redefining \tempurl on input line 750.
+LaTeX Info: Redefining \tempurl on input line 764.
+LaTeX Info: Redefining \tempurl on input line 776.
+LaTeX Info: Redefining \tempurl on input line 796.
+LaTeX Info: Redefining \tempurl on input line 810.
+LaTeX Info: Redefining \tempurl on input line 828.
 LaTeX Info: Redefining \tempurl on input line 842.
 LaTeX Info: Redefining \tempurl on input line 857.
-LaTeX Info: Redefining \tempurl on input line 888.
-LaTeX Info: Redefining \tempurl on input line 903.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-
+LaTeX Info: Redefining \tempurl on input line 872.
+LaTeX Info: Redefining \tempurl on input line 908.
 LaTeX Info: Redefining \tempurl on input line 920.
-LaTeX Info: Redefining \tempurl on input line 932.
-LaTeX Info: Redefining \tempurl on input line 947.
-LaTeX Info: Redefining \tempurl on input line 962.
-LaTeX Info: Redefining \tempurl on input line 974.
-LaTeX Info: Redefining \tempurl on input line 989.
-LaTeX Info: Redefining \tempurl on input line 1004.
-LaTeX Info: Redefining \tempurl on input line 1019.
-LaTeX Info: Redefining \tempurl on input line 1034.
-LaTeX Info: Redefining \tempurl on input line 1049.
-LaTeX Info: Redefining \tempurl on input line 1064.
-LaTeX Info: Redefining \tempurl on input line 1080.
-LaTeX Info: Redefining \tempurl on input line 1130.
-LaTeX Info: Redefining \tempurl on input line 1145.
-LaTeX Info: Redefining \tempurl on input line 1160.
-LaTeX Info: Redefining \tempurl on input line 1189.
-LaTeX Info: Redefining \tempurl on input line 1206.
-LaTeX Info: Redefining \tempurl on input line 1219.
-LaTeX Info: Redefining \tempurl on input line 1231.
-LaTeX Info: Redefining \tempurl on input line 1246.
-LaTeX Info: Redefining \tempurl on input line 1261.
-LaTeX Info: Redefining \tempurl on input line 1276.
-LaTeX Info: Redefining \tempurl on input line 1291.
+LaTeX Info: Redefining \tempurl on input line 934.
+LaTeX Info: Redefining \tempurl on input line 948.
+LaTeX Info: Redefining \tempurl on input line 963.
+LaTeX Info: Redefining \tempurl on input line 978.
+LaTeX Info: Redefining \tempurl on input line 993.
+LaTeX Info: Redefining \tempurl on input line 1008.
+LaTeX Info: Redefining \tempurl on input line 1023.
+LaTeX Info: Redefining \tempurl on input line 1038.
+LaTeX Info: Redefining \tempurl on input line 1053.
+LaTeX Info: Redefining \tempurl on input line 1068.
+LaTeX Info: Redefining \tempurl on input line 1083.
+LaTeX Info: Redefining \tempurl on input line 1127.
+LaTeX Info: Redefining \tempurl on input line 1142.
+LaTeX Info: Redefining \tempurl on input line 1159.
+LaTeX Info: Redefining \tempurl on input line 1171.
+LaTeX Info: Redefining \tempurl on input line 1186.
+LaTeX Info: Redefining \tempurl on input line 1201.
+LaTeX Info: Redefining \tempurl on input line 1213.
+LaTeX Info: Redefining \tempurl on input line 1228.
+LaTeX Info: Redefining \tempurl on input line 1243.
+
+
+[23.23]
+LaTeX Info: Redefining \tempurl on input line 1258.
+LaTeX Info: Redefining \tempurl on input line 1273.
+LaTeX Info: Redefining \tempurl on input line 1288.
 LaTeX Info: Redefining \tempurl on input line 1303.
-LaTeX Info: Redefining \tempurl on input line 1317.
-LaTeX Info: Redefining \tempurl on input line 1331.
-LaTeX Info: Redefining \tempurl on input line 1349.
+LaTeX Info: Redefining \tempurl on input line 1319.
+LaTeX Info: Redefining \tempurl on input line 1369.
+LaTeX Info: Redefining \tempurl on input line 1384.
+LaTeX Info: Redefining \tempurl on input line 1399.
+LaTeX Info: Redefining \tempurl on input line 1475.
+LaTeX Info: Redefining \tempurl on input line 1507.
+LaTeX Info: Redefining \tempurl on input line 1521.
+LaTeX Info: Redefining \tempurl on input line 1549.
+LaTeX Info: Redefining \tempurl on input line 1580.
+LaTeX Info: Redefining \tempurl on input line 1595.
+LaTeX Info: Redefining \tempurl on input line 1610.
+LaTeX Info: Redefining \tempurl on input line 1625.
+LaTeX Info: Redefining \tempurl on input line 1651.
 
 
-[12.12]
-LaTeX Info: Redefining \tempurl on input line 1363.
-LaTeX Info: Redefining \tempurl on input line 1378.
+[24.24]
+LaTeX Info: Redefining \tempurl on input line 1665.
+LaTeX Info: Redefining \tempurl on input line 1679.
+LaTeX Info: Redefining \tempurl on input line 1697.
+LaTeX Info: Redefining \tempurl on input line 1711.
+LaTeX Info: Redefining \tempurl on input line 1726.
 )
-
-Class acmart Warning: ACM reference format is mandatory 
-(acmart)              for papers over one page. 
-(acmart)              Please add printacmref=true to the 
-(acmart)              \settopmatter command..
-
-
-
-
 
 (/usr/local/texlive/2025/texmf-dist/tex/generic/stringenc/se-pdfdoc.def
 File: se-pdfdoc.def 2019/11/29 v1.12 stringenc: PDFDocEncoding
 )
 (/usr/local/texlive/2025/texmf-dist/tex/generic/stringenc/se-utf8.def
 File: se-utf8.def 2019/11/29 v1.12 stringenc: UTF-8
-) [13.13]
+) [25.25]
 (./main.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 8295451FF0F8FA7BE20C5EF15E900043;8205.
+(rerunfilecheck)             Checksum: 97AA5B14864F5DDDE4454102FB3F1A2A;8853.
  ) 
 Here is how much of TeX's memory you used:
- 24074 strings out of 473190
- 392923 string characters out of 5715799
- 1341553 words of memory out of 5000000
- 45947 multiletter control sequences out of 15000+600000
- 729837 words of font info for 495 fonts, out of 8000000 for 9000
+ 24007 strings out of 473190
+ 396562 string characters out of 5715799
+ 867226 words of memory out of 5000000
+ 45775 multiletter control sequences out of 15000+600000
+ 767347 words of font info for 604 fonts, out of 8000000 for 9000
  1302 hyphenation exceptions out of 8191
- 90i,12n,131p,1303b,1565s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,17n,131p,1802b,917s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/inconsolata/Inconsolat
 a-zi4r.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/libertine/Lin
 BiolinumT.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/libertine/
 LinBiolinumTB.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/libert
-ine/LinLibertineT.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/li
-bertine/LinLibertineTB.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/publ
-ic/libertine/LinLibertineTI.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1
-/public/newtx/NewTXMI.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/publi
-c/newtx/txmiaX.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/newtx
-/txsys.pfb>
-Output written on main.pdf (13 pages, 555209 bytes).
+ine/LinBiolinumTI.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/li
+bertine/LinLibertineT.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/publi
+c/libertine/LinLibertineTB.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/
+public/libertine/LinLibertineTI.pfb></usr/local/texlive/2025/texmf-dist/fonts/t
+ype1/public/newtx/NewTXMI.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/p
+ublic/newtx/txmiaX.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/n
+ewtx/txsys.pfb>
+Output written on main.pdf (25 pages, 681704 bytes).
 PDF statistics:
- 1215 PDF objects out of 1440 (max. 8388607)
- 764 compressed objects within 8 object streams
- 262 named destinations out of 1000 (max. 500000)
- 79173 words of extra memory for PDF output out of 89155 (max. 10000000)
+ 1114 PDF objects out of 1200 (max. 8388607)
+ 693 compressed objects within 7 object streams
+ 204 named destinations out of 1000 (max. 500000)
+ 97586 words of extra memory for PDF output out of 106986 (max. 10000000)
 

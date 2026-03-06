@@ -2,7 +2,7 @@
 %%% Do NOT edit. File created by BibTeX with style
 %%% ACM-Reference-Format-Journals [18-Jan-2012].
 
-\begin{thebibliography}{91}
+\begin{thebibliography}{114}
 
 %%% ====================================================================
 %%% NOTE TO THE USER: you can override these defaults by providing
@@ -169,6 +169,32 @@
   2026-03-06}.
 
 
+\bibitem[{American Automobile Association}(2020)]%
+        {aaa2020ada}
+\bibfield{author}{\bibinfo{person}{{American Automobile Association}}.}
+  \bibinfo{year}{2020}\natexlab{}.
+\newblock \bibinfo{title}{Evaluating Active Driving Assistance Systems}.
+\newblock \bibinfo{howpublished}{Fact sheet}.
+\newblock
+\urldef\tempurl%
+\url{https://newsroom.aaa.com/wp-content/uploads/2020/11/Evaulating-ADA-Fact-Sheet-FINAL-7-30-20.pdf}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Amershi et~al\mbox{.}(2019)]%
+        {amershi2019}
+\bibfield{author}{\bibinfo{person}{Saleema Amershi}, \bibinfo{person}{Daniel
+  Weld}, \bibinfo{person}{Mihaela Vorvoreanu}, {et~al\mbox{.}}}
+  \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Guidelines for Human-AI Interaction}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 2019 CHI Conference on Human
+  Factors in Computing Systems}}. \bibinfo{publisher}{Association for Computing
+  Machinery}, \bibinfo{address}{New York, NY, USA}, \bibinfo{pages}{1--13}.
+\newblock
+\href{https://doi.org/10.1145/3290605.3300233}{doi:\nolinkurl{10.1145/3290605.3300233}}
+
+
 \bibitem[{Anthropic}(2026a)]%
         {prodAnthropicAnthropicAPI2026}
 \bibfield{author}{\bibinfo{person}{{Anthropic}}.}
@@ -212,6 +238,17 @@
 \newblock
 \shownote{Product page used in public-evidence survey snapshot dated
   2026-03-06}.
+
+
+\bibitem[{Anthropic}(2026d)]%
+        {anthropic2026autonomy}
+\bibfield{author}{\bibinfo{person}{{Anthropic}}.}
+  \bibinfo{year}{2026}\natexlab{d}.
+\newblock \bibinfo{title}{Measuring Agentic Autonomy in Practice}.
+\newblock \bibinfo{howpublished}{Technical report}.
+\newblock
+\newblock
+\shownote{Public report referenced in draft}.
 
 
 \bibitem[{anthropics}(2026)]%
@@ -261,14 +298,16 @@
         {bessemer2025autonomy}
 \bibfield{author}{\bibinfo{person}{{Bessemer Venture Partners}}.}
   \bibinfo{year}{2025}\natexlab{}.
-\newblock \bibinfo{title}{The AI Agent Maturity Model: From Copilots to Fully
-  Autonomous Agents}.
-\newblock \bibinfo{howpublished}{Investor publication}.
+\newblock \bibinfo{title}{Bessemer's AI Agent Autonomy Scale: A New Way to
+  Understand Use Case Maturity}.
+\newblock \bibinfo{howpublished}{Bessemer Atlas article}.
 \newblock
 \urldef\tempurl%
-\url{https://www.bvp.com/atlas/the-ai-agent-maturity-model-from-copilots-to-fully-autonomous-agents}
+\url{https://www.bvp.com/atlas/bessemers-ai-agent-autonomy-scale}
 \showURL{%
 \tempurl}
+\newblock
+\shownote{Published April 2025}.
 
 
 \bibitem[{browser-use}(2026)]%
@@ -332,6 +371,38 @@
 \shownote{arXiv:2302.10329}.
 
 
+\bibitem[Chiris and Mishra(2025)]%
+        {chiris2025aura}
+\bibfield{author}{\bibinfo{person}{Lorenzo~Satta Chiris} {and}
+  \bibinfo{person}{Ayush Mishra}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{AURA: An Agent Autonomy Risk Assessment Framework}.
+\newblock \bibinfo{howpublished}{arXiv preprint}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2510.15739}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{arXiv:2510.15739}.
+
+
+\bibitem[Cihon et~al\mbox{.}(2025)]%
+        {cihon2025autonomy}
+\bibfield{author}{\bibinfo{person}{Peter Cihon}, \bibinfo{person}{Mark Stein},
+  \bibinfo{person}{Gagan Bansal}, \bibinfo{person}{Sam Manning}, {and}
+  \bibinfo{person}{Kevin Xu}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{Measuring AI Agent Autonomy: Towards a Scalable
+  Approach with Code Inspection}.
+\newblock \bibinfo{howpublished}{arXiv preprint}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2502.15212}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{arXiv:2502.15212}.
+
+
 \bibitem[{Cohere}(2026a)]%
         {prodCohereCohereAPI2026}
 \bibfield{author}{\bibinfo{person}{{Cohere}}.}
@@ -375,6 +446,22 @@
 \newblock
 \shownote{Product page used in public-evidence survey snapshot dated
   2026-03-06}.
+
+
+\bibitem[Costanza-Chock et~al\mbox{.}(2022)]%
+        {costanzachock2022auditors}
+\bibfield{author}{\bibinfo{person}{Sasha Costanza-Chock}, \bibinfo{person}{Emma
+  Harvey}, \bibinfo{person}{Inioluwa~Deborah Raji}, \bibinfo{person}{Martha
+  Czernuszenko}, {and} \bibinfo{person}{Joy Buolamwini}.}
+  \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Who Audits the Auditors? Recommendations from a
+  Field Scan of the Algorithmic Auditing Ecosystem}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 2022 ACM Conference on Fairness,
+  Accountability, and Transparency}}. \bibinfo{publisher}{Association for
+  Computing Machinery}, \bibinfo{address}{New York, NY, USA},
+  \bibinfo{pages}{1571--1583}.
+\newblock
+\href{https://doi.org/10.1145/3531146.3533213}{doi:\nolinkurl{10.1145/3531146.3533213}}
 
 
 \bibitem[{crewAIInc}(2026)]%
@@ -422,6 +509,20 @@
   2026-03-06}.
 
 
+\bibitem[Diamond et~al\mbox{.}(2014)]%
+        {diamond2014delphi}
+\bibfield{author}{\bibinfo{person}{Ivan~R. Diamond}, \bibinfo{person}{Robert~C.
+  Grant}, \bibinfo{person}{Brian~M. Feldman}, {et~al\mbox{.}}}
+  \bibinfo{year}{2014}\natexlab{}.
+\newblock \showarticletitle{Defining Consensus: A Systematic Review Recommends
+  Methodologic Criteria for Reporting of Delphi Studies}.
+\newblock \bibinfo{journal}{\emph{Journal of Clinical Epidemiology}}
+  \bibinfo{volume}{67}, \bibinfo{number}{4} (\bibinfo{year}{2014}),
+  \bibinfo{pages}{401--409}.
+\newblock
+\href{https://doi.org/10.1016/j.jclinepi.2013.12.002}{doi:\nolinkurl{10.1016/j.jclinepi.2013.12.002}}
+
+
 \bibitem[{embabel}(2026)]%
         {repoEmbabelEmbabelAgent2026}
 \bibfield{author}{\bibinfo{person}{{embabel}}.}
@@ -461,6 +562,35 @@
 \url{https://data.europa.eu/eli/reg/2024/1689/oj}
 \showURL{%
 \tempurl}
+
+
+\bibitem[Feng et~al\mbox{.}(2025)]%
+        {feng2025levels}
+\bibfield{author}{\bibinfo{person}{K.~J.~Kevin Feng}, \bibinfo{person}{David~W.
+  McDonald}, {and} \bibinfo{person}{Amy~X. Zhang}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{Levels of Autonomy for AI Agents}.
+\newblock \bibinfo{howpublished}{arXiv preprint}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2506.12469}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{arXiv:2506.12469}.
+
+
+\bibitem[Fleiss(1971)]%
+        {fleiss1971}
+\bibfield{author}{\bibinfo{person}{Joseph~L. Fleiss}.}
+  \bibinfo{year}{1971}\natexlab{}.
+\newblock \showarticletitle{Measuring Nominal Scale Agreement Among Many
+  Raters}.
+\newblock \bibinfo{journal}{\emph{Psychological Bulletin}}
+  \bibinfo{volume}{76}, \bibinfo{number}{5} (\bibinfo{year}{1971}),
+  \bibinfo{pages}{378--382}.
+\newblock
+\href{https://doi.org/10.1037/h0031619}{doi:\nolinkurl{10.1037/h0031619}}
 
 
 \bibitem[{FlowiseAI}(2026)]%
@@ -521,6 +651,34 @@
 \newblock
 \shownote{Product page used in public-evidence survey snapshot dated
   2026-03-06}.
+
+
+\bibitem[{HKGAI}(2026a)]%
+        {prodHKGAIHKChat2026}
+\bibfield{author}{\bibinfo{person}{{HKGAI}}.} \bibinfo{year}{2026}\natexlab{a}.
+\newblock \bibinfo{title}{HKChat}.
+\newblock
+\urldef\tempurl%
+\url{https://www.hkchat.app/}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{Product page used in public-evidence survey snapshot dated
+  2026-03-06}.
+
+
+\bibitem[{HKGAI}(2026b)]%
+        {prodHKGAIHKGAIV12026}
+\bibfield{author}{\bibinfo{person}{{HKGAI}}.} \bibinfo{year}{2026}\natexlab{b}.
+\newblock \bibinfo{title}{HKGAI V1}.
+\newblock
+\urldef\tempurl%
+\url{https://www.info.gov.hk/gia/general/202508/08/P2025080800538.htm}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{Public rollout materials used in public-evidence survey snapshot
+  dated 2026-03-06}.
 
 
 \bibitem[{humanlayer}(2026)]%
@@ -623,6 +781,23 @@
   2026-03-06}.
 
 
+\bibitem[Kroll et~al\mbox{.}(2017)]%
+        {kroll2017accountable}
+\bibfield{author}{\bibinfo{person}{Joshua~A. Kroll}, \bibinfo{person}{Joanna
+  Huey}, \bibinfo{person}{Solon Barocas}, \bibinfo{person}{Edward~W. Felten},
+  \bibinfo{person}{Joel~R. Reidenberg}, \bibinfo{person}{David~G. Robinson},
+  {and} \bibinfo{person}{Harlan Yu}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Accountable Algorithms}.
+\newblock \bibinfo{journal}{\emph{University of Pennsylvania Law Review}}
+  \bibinfo{volume}{165}, \bibinfo{number}{3} (\bibinfo{year}{2017}),
+  \bibinfo{pages}{633--705}.
+\newblock
+\urldef\tempurl%
+\url{https://scholarship.law.upenn.edu/penn_law_review/vol165/iss3/3/}
+\showURL{%
+\tempurl}
+
+
 \bibitem[Lam et~al\mbox{.}(2024)]%
         {lam2024assurance}
 \bibfield{author}{\bibinfo{person}{Michelle~S. Lam} {et~al\mbox{.}}}
@@ -637,6 +812,24 @@
 \tempurl}
 \newblock
 \shownote{arXiv:2402.03900}.
+
+
+\bibitem[Lam et~al\mbox{.}(2023)]%
+        {lam2023sociotechnical}
+\bibfield{author}{\bibinfo{person}{Michelle~S. Lam}, \bibinfo{person}{Ayush
+  Pandit}, \bibinfo{person}{Colin~H. Kalicki}, \bibinfo{person}{Rachit Gupta},
+  \bibinfo{person}{Poonam Sahoo}, {and} \bibinfo{person}{Dana{\"e} Metaxa}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \bibinfo{title}{Sociotechnical Audits: Broadening the Algorithm
+  Auditing Lens to Investigate Targeted Advertising}.
+\newblock \bibinfo{howpublished}{arXiv preprint}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2308.15768}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{arXiv:2308.15768}.
 
 
 \bibitem[{langchain-ai}(2026)]%
@@ -682,6 +875,39 @@
 \newblock
 \shownote{GitHub repository snapshot used in public-evidence survey dated
   2026-03-06}.
+
+
+\bibitem[Lee and See(2004)]%
+        {lee2004trust}
+\bibfield{author}{\bibinfo{person}{John~D. Lee} {and}
+  \bibinfo{person}{Katrina~A. See}.} \bibinfo{year}{2004}\natexlab{}.
+\newblock \showarticletitle{Trust in Automation: Designing for Appropriate
+  Reliance}.
+\newblock \bibinfo{journal}{\emph{Human Factors}} \bibinfo{volume}{46},
+  \bibinfo{number}{1} (\bibinfo{year}{2004}), \bibinfo{pages}{50--80}.
+\newblock
+\href{https://doi.org/10.1518/hfes.46.1.50_30392}{doi:\nolinkurl{10.1518/hfes.46.1.50_30392}}
+
+
+\bibitem[Lewis et~al\mbox{.}(2020)]%
+        {lewis2020rag}
+\bibfield{author}{\bibinfo{person}{Patrick Lewis}, \bibinfo{person}{Ethan
+  Perez}, \bibinfo{person}{Aleksandra Piktus}, \bibinfo{person}{Fabio Petroni},
+  \bibinfo{person}{Vladimir Karpukhin}, \bibinfo{person}{Naman Goyal},
+  \bibinfo{person}{Heinrich K{\"u}ttler}, \bibinfo{person}{Mike Lewis},
+  \bibinfo{person}{Wen-tau Yih}, \bibinfo{person}{Tim Rockt{\"a}schel},
+  \bibinfo{person}{Sebastian Riedel}, {and} \bibinfo{person}{Douwe Kiela}.}
+  \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Retrieval-Augmented Generation for
+  Knowledge-Intensive {NLP} Tasks}. In \bibinfo{booktitle}{\emph{Advances in
+  Neural Information Processing Systems 33 ({NeurIPS} 2020)}}.
+  \bibinfo{publisher}{Curran Associates, Inc.}, \bibinfo{address}{Red Hook, NY,
+  USA}, \bibinfo{pages}{9459--9474}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2005.11401}
+\showURL{%
+\tempurl}
 
 
 \bibitem[{MervinPraison}(2026)]%
@@ -876,6 +1102,19 @@
   \bibinfo{pages}{220--229}.
 \newblock
 \href{https://doi.org/10.1145/3287560.3287596}{doi:\nolinkurl{10.1145/3287560.3287596}}
+
+
+\bibitem[M{\"o}kander et~al\mbox{.}(2024)]%
+        {mokander2024auditing}
+\bibfield{author}{\bibinfo{person}{Jakob M{\"o}kander}, \bibinfo{person}{Jonas
+  Schuett}, \bibinfo{person}{Hannah~Rose Kirk}, {and} \bibinfo{person}{Luciano
+  Floridi}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Auditing Large Language Models: A Three-Layered
+  Approach}.
+\newblock \bibinfo{journal}{\emph{AI and Ethics}}  \bibinfo{volume}{4}
+  (\bibinfo{year}{2024}), \bibinfo{pages}{1085--1115}.
+\newblock
+\href{https://doi.org/10.1007/s43681-023-00289-2}{doi:\nolinkurl{10.1007/s43681-023-00289-2}}
 
 
 \bibitem[{Moonshot AI}(2026a)]%
@@ -1165,11 +1404,58 @@
   2026-03-06}.
 
 
-\bibitem[Raji et~al\mbox{.}(2022)]%
+\bibitem[Prakash et~al\mbox{.}(2026)]%
+        {jiang2025ualm}
+\bibfield{author}{\bibinfo{person}{Chandra Prakash}, \bibinfo{person}{Mary
+  Lind}, {and} \bibinfo{person}{Avneesh Sisodia}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Agentic AI Governance and Lifecycle Management in
+  Healthcare}.
+\newblock \bibinfo{howpublished}{arXiv preprint}.
+\newblock
+\href{https://doi.org/10.48550/arXiv.2601.15630}{doi:\nolinkurl{10.48550/arXiv.2601.15630}}
+\newblock
+\shownote{Introduces the Unified Agent Lifecycle Management (UALM) blueprint;
+  arXiv:2601.15630}.
+
+
+\bibitem[Raji et~al\mbox{.}(2022a)]%
+        {raji2022fallacy}
+\bibfield{author}{\bibinfo{person}{Inioluwa~Deborah Raji},
+  \bibinfo{person}{I.~Elizabeth Kumar}, \bibinfo{person}{Aaron Horowitz}, {and}
+  \bibinfo{person}{Andrew~D. Selbst}.} \bibinfo{year}{2022}\natexlab{a}.
+\newblock \showarticletitle{The Fallacy of {AI} Functionality}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 2022 ACM Conference on Fairness,
+  Accountability, and Transparency}}. \bibinfo{publisher}{Association for
+  Computing Machinery}, \bibinfo{address}{New York, NY, USA},
+  \bibinfo{pages}{959--972}.
+\newblock
+\href{https://doi.org/10.1145/3531146.3533158}{doi:\nolinkurl{10.1145/3531146.3533158}}
+
+
+\bibitem[Raji et~al\mbox{.}(2020)]%
+        {raji2020gap}
+\bibfield{author}{\bibinfo{person}{Inioluwa~Deborah Raji},
+  \bibinfo{person}{Andrew Smart}, \bibinfo{person}{Rebecca~N. White},
+  \bibinfo{person}{Margaret Mitchell}, \bibinfo{person}{Timnit Gebru},
+  \bibinfo{person}{Ben Hutchinson}, \bibinfo{person}{Jamila Smith-Loud},
+  \bibinfo{person}{Daniel Theron}, {and} \bibinfo{person}{Parker Barnes}.}
+  \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Closing the {AI} Accountability Gap: Defining an
+  End-to-End Framework for Internal Algorithmic Auditing}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 2020 Conference on Fairness,
+  Accountability, and Transparency}}. \bibinfo{publisher}{Association for
+  Computing Machinery}, \bibinfo{address}{New York, NY, USA},
+  \bibinfo{pages}{33--44}.
+\newblock
+\href{https://doi.org/10.1145/3351095.3372873}{doi:\nolinkurl{10.1145/3351095.3372873}}
+
+
+\bibitem[Raji et~al\mbox{.}(2022b)]%
         {raji2022outsider}
 \bibfield{author}{\bibinfo{person}{Inioluwa~Deborah Raji},
   \bibinfo{person}{Peggy Xu}, \bibinfo{person}{Colleen Honigsberg}, {and}
-  \bibinfo{person}{Daniel~E. Ho}.} \bibinfo{year}{2022}\natexlab{}.
+  \bibinfo{person}{Daniel~E. Ho}.} \bibinfo{year}{2022}\natexlab{b}.
 \newblock \showarticletitle{Outsider Oversight: Designing a Third Party Audit
   Ecosystem for AI Governance}. In \bibinfo{booktitle}{\emph{Proceedings of the
   2022 ACM Conference on Fairness, Accountability, and Transparency}}.
@@ -1194,6 +1480,21 @@
   2026-03-06}.
 
 
+\bibitem[Rismani et~al\mbox{.}(2022)]%
+        {rismani2022plane}
+\bibfield{author}{\bibinfo{person}{Shalaleh Rismani}, \bibinfo{person}{Renee
+  Shelby}, \bibinfo{person}{Andrew Smart}, \bibinfo{person}{Edgar Jatho},
+  \bibinfo{person}{Joshua Kroll}, \bibinfo{person}{AJung Moon}, {and}
+  \bibinfo{person}{Negar Rostamzadeh}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \bibinfo{title}{From Plane Crashes to Algorithmic Harm: Applicability
+  of Safety Engineering Frameworks for Responsible {ML}}.
+\newblock \bibinfo{howpublished}{arXiv preprint}.
+\newblock
+\href{https://doi.org/10.48550/arXiv.2210.03535}{doi:\nolinkurl{10.48550/arXiv.2210.03535}}
+\newblock
+\shownote{arXiv:2210.03535}.
+
+
 \bibitem[{SAE International}(2021)]%
         {sae2021j3016}
 \bibfield{author}{\bibinfo{person}{{SAE International}}.}
@@ -1212,13 +1513,30 @@
         {salesforce2025maturity}
 \bibfield{author}{\bibinfo{person}{{Salesforce}}.}
   \bibinfo{year}{2025}\natexlab{}.
-\newblock \bibinfo{title}{The AI Agent Maturity Model}.
-\newblock \bibinfo{howpublished}{Company publication}.
+\newblock \bibinfo{title}{The Agentic Maturity Model: A 4-Step Roadmap for CIOs
+  to Succeed in the Agentic Era}.
+\newblock \bibinfo{howpublished}{Salesforce news article}.
 \newblock
 \urldef\tempurl%
-\url{https://www.salesforce.com/blog/ai-agent-maturity-model/}
+\url{https://www.salesforce.com/news/stories/agentic-maturity-model/}
 \showURL{%
 \tempurl}
+\newblock
+\shownote{Published April 10, 2025}.
+
+
+\bibitem[Shen et~al\mbox{.}(2021)]%
+        {shen2021everyday}
+\bibfield{author}{\bibinfo{person}{Hong Shen}, \bibinfo{person}{Alicia DeVos},
+  \bibinfo{person}{Motahhare Eslami}, {and} \bibinfo{person}{Kenneth
+  Holstein}.} \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Everyday Algorithm Auditing: Understanding the
+  Power of Everyday Users in Surfacing Harmful Algorithmic Behaviors}.
+\newblock \bibinfo{journal}{\emph{Proceedings of the ACM on Human-Computer
+  Interaction}} \bibinfo{volume}{5}, \bibinfo{number}{CSCW2}
+  (\bibinfo{year}{2021}), \bibinfo{pages}{433:1--433:29}.
+\newblock
+\href{https://doi.org/10.1145/3479577}{doi:\nolinkurl{10.1145/3479577}}
 
 
 \bibitem[{Significant-Gravitas}(2026)]%
@@ -1234,6 +1552,22 @@
 \newblock
 \shownote{GitHub repository snapshot used in public-evidence survey dated
   2026-03-06}.
+
+
+\bibitem[Staufer et~al\mbox{.}(2026)]%
+        {aiagentindex2025}
+\bibfield{author}{\bibinfo{person}{Leon Staufer}, \bibinfo{person}{Kevin Feng},
+  \bibinfo{person}{Kevin Wei}, \bibinfo{person}{Luke Bailey},
+  \bibinfo{person}{Yawen Duan}, \bibinfo{person}{Mick Yang},
+  \bibinfo{person}{A.~Pinar Ozisik}, \bibinfo{person}{Stephen Casper}, {and}
+  \bibinfo{person}{Noam Kolt}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{The 2025 AI Agent Index: Documenting Technical and
+  Safety Features of Deployed Agentic AI Systems}.
+\newblock \bibinfo{howpublished}{arXiv preprint and companion website}.
+\newblock
+\href{https://doi.org/10.48550/arXiv.2602.17753}{doi:\nolinkurl{10.48550/arXiv.2602.17753}}
+\newblock
+\shownote{arXiv:2602.17753}.
 
 
 \bibitem[{Tencent}(2026a)]%
@@ -1291,6 +1625,20 @@
 \url{https://www.w3.org/TR/prov-dm/}
 \showURL{%
 \tempurl}
+
+
+\bibitem[Wieringa(2020)]%
+        {wieringa2020accounting}
+\bibfield{author}{\bibinfo{person}{Maranke Wieringa}.}
+  \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{What to Account for When Accounting for Algorithms:
+  A Systematic Literature Review on Algorithmic Accountability}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 2020 Conference on Fairness,
+  Accountability, and Transparency}}. \bibinfo{publisher}{Association for
+  Computing Machinery}, \bibinfo{address}{New York, NY, USA},
+  \bibinfo{pages}{1--18}.
+\newblock
+\href{https://doi.org/10.1145/3351095.3372833}{doi:\nolinkurl{10.1145/3351095.3372833}}
 
 
 \bibitem[{wonderwhy-er}(2026)]%
