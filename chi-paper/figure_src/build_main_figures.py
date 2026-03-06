@@ -223,18 +223,27 @@ def build_corpus_dashboard():
     app_count = sum(r["project_kind"] == "application" for r in oss_rows)
     framework_count = sum(r["project_kind"] == "framework" for r in oss_rows)
 
-    l_counts = {"L0": 0, "L1": 0, "L2": 0, "L3-L5": 0}
+    nl_count = framework_count
+    app_level_counts = {"L0": 0, "L1": 0, "L2": 0, "L3-L5": 0}
     for row in oss_rows:
+        if row["project_kind"] == "framework":
+            continue
         lvl = row["l_level"]
         if lvl in {"L0", "L1", "L2"}:
-            l_counts[lvl] += 1
+            app_level_counts[lvl] += 1
         else:
-            l_counts["L3-L5"] += 1
-    nominal_summary = (
-        f"L0 {l_counts['L0'] / oss_total * 100:.1f}%  |  "
-        f"L1 {l_counts['L1'] / oss_total * 100:.1f}%  |  "
-        f"L2 {l_counts['L2'] / oss_total * 100:.1f}%  |  "
-        f"L3+ {l_counts['L3-L5'] / oss_total * 100:.1f}%"
+            app_level_counts["L3-L5"] += 1
+    overall_levelability = (
+        f"NL {nl_count / oss_total * 100:.1f}%  |  "
+        f"L0 {app_level_counts['L0'] / oss_total * 100:.1f}%  |  "
+        f"L1 {app_level_counts['L1'] / oss_total * 100:.1f}%  |  "
+        f"L2 {app_level_counts['L2'] / oss_total * 100:.1f}%  |  "
+        f"L3+ {app_level_counts['L3-L5'] / oss_total * 100:.1f}%"
+    )
+    app_level_summary = (
+        f"Within applications: L0 {app_level_counts['L0'] / app_count * 100:.1f}%  |  "
+        f"L1 {app_level_counts['L1'] / app_count * 100:.1f}%  |  "
+        f"L2 {app_level_counts['L2'] / app_count * 100:.1f}%"
     )
 
     oss_labels = ["Applications", "Frameworks"]
@@ -296,7 +305,7 @@ def build_corpus_dashboard():
         0.02,
         "\n".join(
             textwrap.wrap(
-                "Released files serialize stable top-level object tags and public surface subtypes; the broader A/S/D/E taxonomy lives in the codebook.",
+                "Released files serialize stable top-level object tags and public surface subtypes; frameworks are held in a coarse NL bucket for nominal ladder purposes.",
                 width=46,
             )
         ),
@@ -335,22 +344,22 @@ def build_corpus_dashboard():
     ax3.axis("off")
     ax3.add_patch(FancyBboxPatch((0.01, 0.18), 0.47, 0.64, boxstyle="round,pad=0.015,rounding_size=0.02", facecolor=PAPER, edgecolor=GRID))
     ax3.add_patch(FancyBboxPatch((0.52, 0.18), 0.47, 0.64, boxstyle="round,pad=0.015,rounding_size=0.02", facecolor=PAPER, edgecolor=GRID))
-    ax3.text(0.03, 0.60, "Levelability rule", ha="left", va="center", fontsize=11.5, fontweight="bold", color=INK)
+    ax3.text(0.03, 0.60, "Coarse levelability proxy", ha="left", va="center", fontsize=11.5, fontweight="bold", color=INK)
     ax3.text(
         0.03,
         0.40,
-        "Nominal L0-L5 is assigned only to D2/D3 items with E2/E3 public evidence. Upstream assets and thinly evidenced surfaces remain not levelable or unrated.",
+        "In the full schema, only D2/D3 items with E2/E3 public evidence are levelable. In the frozen release, frameworks are held in NL while applications remain provisionally levelable.",
         ha="left",
         va="center",
         fontsize=10.6,
         color=INK_SOFT,
         wrap=True,
     )
-    ax3.text(0.54, 0.60, "Current open-source nominal outcome", ha="left", va="center", fontsize=11.5, fontweight="bold", color=INK)
+    ax3.text(0.54, 0.60, "Open-source outcome", ha="left", va="center", fontsize=11.5, fontweight="bold", color=INK)
     ax3.text(
         0.54,
         0.40,
-        nominal_summary + "\nNo public-evidence L3+ cases in the current frozen OSS corpus.",
+        overall_levelability + "\n" + app_level_summary + "\nNo public-evidence L3+ cases in the frozen OSS corpus.",
         ha="left",
         va="center",
         fontsize=10.6,

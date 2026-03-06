@@ -1,6 +1,6 @@
 # Autonomy Compass Codebook and Taxonomy Schema
 
-This supplementary codebook provides the pre-level taxonomy, operational anchors for the 0--5 Compass scales, confidence tags, domain-risk anchors, and short worked examples.
+This supplementary codebook provides the pre-level taxonomy, operational anchors for the 0--5 Compass scales, domain-risk anchors, and short worked examples.
 
 ## Taxonomy and Levelability Schema
 
@@ -42,7 +42,7 @@ This supplementary codebook provides the pre-level taxonomy, operational anchors
 - `NA`: not levelable
 - `L0-L5`: responsibility-transfer level
 
-Nominal levels are assigned only to `D2/D3` items with `E2/E3` evidence. All other items remain `NA` and should not be forced into a nominal ladder slot.
+In the full schema, nominal levels are assigned only to `D2/D3` items with `E2/E3` evidence. All other items remain `NA` and should not be forced into a nominal ladder slot.
 
 ### Governance Status
 - `Pass`
@@ -51,6 +51,12 @@ Nominal levels are assigned only to `D2/D3` items with `E2/E3` evidence. All oth
 - `Unrated`
 
 Governance status can be recorded for any item, but `D0/D1` items will usually remain `Unrated` because they are upstream artifacts rather than directly deployable systems.
+
+## Frozen Release Proxy
+- The public CSV release serializes only coarse object tags (`application` / `framework`) for open-source items.
+- In that frozen release, frameworks are held in a coarse `NL` bucket for nominal ladder purposes.
+- Open-source applications retain provisional `L0-L2` readings under a conservative public-evidence interpretation.
+- The full `A/S/D/E` schema above is the stricter analytic taxonomy used by the paper.
 
 ## Capability
 - `0`: no meaningful multi-step execution evidence
@@ -99,11 +105,6 @@ Governance status can be recorded for any item, but `D0/D1` items will usually r
 - `3`: named ownership plus documented review or incident processes
 - `4`: formal governance integration with review cycles and recertification triggers
 - `5`: durable institution-level governance with independently inspectable assurance structures
-
-## Confidence Tags
-- `High`: explicit public evidence on authority plus at least one of trace or governance, with low ambiguity on the core operating claims.
-- `Medium`: multiple direct evidence anchors, but meaningful ambiguity remains on operating scope or control ownership.
-- `Low`: sparse, indirect, or incomplete public evidence; strong claims would overrun the record.
 
 ## Domain-Risk Anchors
 - `R0-R1`: internal, reversible, low-spillover actions.

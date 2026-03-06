@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex main"] 1772818470.50923 "main.aux" "main.bbl" "main" 1772818471.76854 0
+["bibtex main"] 1772819408.64706 "main.aux" "main.bbl" "main" 1772819409.8351 0
   "./references.bib" 1772818322.03632 33131 e2bca7f0927dab4094f67fab927ac084 ""
   "/usr/local/texlive/2025/texmf-dist/bibtex/bst/acmart/ACM-Reference-Format.bst" 1735764768 90749 48abc1cbed6fafc6fc31528e3aa606ca ""
-  "main.aux" 1772818471.47622 24379 cc3d8b4532820c2a898a964faf9ac1d8 "pdflatex"
+  "main.aux" 1772819409.5757 17210 fe968c831fb4be1daa82d4625ce193f8 "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1772818470.59769 "main.tex" "main.pdf" "main" 1772818471.76869 0
+["pdflatex"] 1772819408.7372 "main.tex" "main.pdf" "main" 1772819409.83522 0
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/inconsolata/i4-t1-4.enc" 1558214095 7693 0f2dce6d313c82989ec3a67fc24df2a0 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/libertine/lbtn_25tcsq.enc" 1490131464 2921 8ca0eb0831f9bc5da080d3697cfe67bf ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/libertine/lbtn_76gpa5.enc" 1490131464 2933 9ad527ce78d7c5fa0a642dead095f172 ""
@@ -29,8 +29,6 @@
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/libertine/LinBiolinumT-tlf-t1.tfm" 1490131464 19548 768852037f39958c435d71846b8877ea ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/libertine/LinBiolinumTB-tlf-t1--base.tfm" 1490131464 1768 23aace73e6def3193d6e0453af90487b ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/libertine/LinBiolinumTB-tlf-t1.tfm" 1490131464 19416 aedd2db224ad278ddf2c411f52d86014 ""
-  "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/libertine/LinBiolinumTI-tlf-t1--base.tfm" 1490131464 1988 34f48347175f643e8b2134cd8f7a90a3 ""
-  "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/libertine/LinBiolinumTI-tlf-t1.tfm" 1490131464 20012 beadc3a52552515981c78cd731a40afe ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/libertine/LinLibertineT-tlf-ot1--base.tfm" 1490131464 1396 948c4e08512f70c39fade285ab551221 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/libertine/LinLibertineT-tlf-ot1.tfm" 1490131464 5612 e018d44ec5e7a3b3574b3a9598e8e279 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/libertine/LinLibertineT-tlf-t1--base.tfm" 1490131464 1740 2943dd2ba1dcd3849599663c1d2693ef ""
@@ -63,7 +61,6 @@
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/inconsolata/Inconsolata-zi4r.pfb" 1558214095 55526 184de5d68af8c544d6d1653244a2b006 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/libertine/LinBiolinumT.pfb" 1354061736 548786 1e51d517556d29f2841d57da58668a69 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/libertine/LinBiolinumTB.pfb" 1354061736 687959 b99c9f5a9b28f3dba077d1c078bceb3f ""
-  "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/libertine/LinBiolinumTI.pfb" 1354061736 879384 e498f90c951041b56f91c0ffbf77a9d2 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/libertine/LinLibertineT.pfb" 1354061736 614791 ea39341e4db76f25cb20c361802d3cd5 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/libertine/LinLibertineTB.pfb" 1354061736 538965 19c5c8b7f952ac97afb8565e9c21a82d ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/libertine/LinLibertineTI.pfb" 1354061736 490980 e27f1e217a0902faea22205f197918d4 ""
@@ -72,7 +69,6 @@
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/newtx/txsys.pfb" 1724614892 45985 fd5f8adcc4f0e93e9a95469e12126723 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/vf/public/libertine/LinBiolinumT-tlf-t1.vf" 1490131464 1728 e76e04a950024a95b620698b679c9810 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/vf/public/libertine/LinBiolinumTB-tlf-t1.vf" 1354061736 1728 4ae633ddccb76ba8d0a0906a5e2e8fdf ""
-  "/usr/local/texlive/2025/texmf-dist/fonts/vf/public/libertine/LinBiolinumTI-tlf-t1.vf" 1354061736 1728 0f47a4d345513e0ad2e29d47540d4f2a ""
   "/usr/local/texlive/2025/texmf-dist/fonts/vf/public/libertine/LinLibertineT-tlf-ot1.vf" 1490131464 968 b4daf26f130460f16d670da7f3f6963f ""
   "/usr/local/texlive/2025/texmf-dist/fonts/vf/public/libertine/LinLibertineT-tlf-t1.vf" 1354061736 1728 b078a050f24d7649619baa987d7216d8 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/vf/public/libertine/LinLibertineT-tlf-ts1.vf" 1490131464 640 f2633b196ddbd644937d19e300a5024e ""
@@ -208,15 +204,15 @@
   "/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1761473137 5467155 19efa205003f9ecad95fbbaa6ff24da1 ""
   "/usr/local/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt" 1761473080 3345738 640e20fef3693d69011d21ffe1b0b11e ""
   "/usr/local/texlive/2025/texmf.cnf" 1741450484 577 418a7058ec8e006d8704f60ecd22c938 ""
-  "figures/agent-autonomy-ladder.pdf" 1772814680.85642 28946 d447fe2893ef2cf64791000a08b70433 ""
-  "figures/authority-governance-density.pdf" 1772814681.39851 25425 18a497561eeaeed96af47b255138725d ""
-  "figures/corpus-overview-dashboard.pdf" 1772814681.18925 35302 37eeb5d992c94fa4fc27cab2e7ff391d ""
-  "figures/evidence-to-rating-workflow.pdf" 1772814681.89763 21617 56fc58ef0595253af5969173962fe93e ""
-  "figures/risk-bounded-governance.pdf" 1772814681.96874 16994 5a8510d2b62f3e2d0b395d08c11c2377 ""
-  "main.aux" 1772818471.47622 24379 cc3d8b4532820c2a898a964faf9ac1d8 "pdflatex"
-  "main.bbl" 1772818470.59675 52938 15fb17592897c0e6971e93f624cfd0e4 "bibtex main"
-  "main.out" 1772818471.47744 8853 97aa5b14864f5ddde4454102fb3f1a2a "pdflatex"
-  "main.tex" 1772818443.60526 78876 bc0b8d7634e35b0b3e17769b38840ef1 ""
+  "figures/agent-autonomy-ladder.pdf" 1772819338.34584 28946 b1744b730a49ef633d9307d91635f346 ""
+  "figures/authority-governance-density.pdf" 1772819338.87974 25425 2435c54fec243072fde131c3d3f6223b ""
+  "figures/corpus-overview-dashboard.pdf" 1772819338.67049 35252 d0e052eb81dc9c61badb71507225da44 ""
+  "figures/evidence-to-rating-workflow.pdf" 1772819339.37814 21617 db51daaec10a00432e598017d487aaf7 ""
+  "figures/risk-bounded-governance.pdf" 1772819339.44476 16994 4a38c013cc9731d83a762c9a2c892763 ""
+  "main.aux" 1772819409.5757 17210 fe968c831fb4be1daa82d4625ce193f8 "pdflatex"
+  "main.bbl" 1772819408.73631 19404 c4cbb199f08a424c483d0b93ca3d70b2 "bibtex main"
+  "main.out" 1772819409.57658 8568 27dde43cd533aad2a0e9883013cfd0ea "pdflatex"
+  "main.tex" 1772819399.41113 74406 95c8d8d56deb57e920fa6ee2c72e6144 ""
   (generated)
   "main.aux"
   "main.log"
