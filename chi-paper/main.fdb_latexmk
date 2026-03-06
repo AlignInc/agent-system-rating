@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex main"] 1772791958.64432 "main.aux" "main.bbl" "main" 1772791959.96548 0
-  "./references.bib" 1772736903.51689 24272 5d53e7a38293df221bb7f41a6a89ca57 ""
+["bibtex main"] 1772793657.6527 "main.aux" "main.bbl" "main" 1772793658.94937 0
+  "./references.bib" 1772793601.63711 25969 4562d5d500b65680f9ecfa33540262b4 ""
   "/usr/local/texlive/2025/texmf-dist/bibtex/bst/acmart/ACM-Reference-Format.bst" 1735764768 90749 48abc1cbed6fafc6fc31528e3aa606ca ""
-  "main.aux" 1772791959.6618 21520 92515639180cc922143a5c052c1151cd "pdflatex"
+  "main.aux" 1772793658.66007 23720 7511c1e45c726f9ad0d45ca90fe0280a "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1772791958.74911 "main.tex" "main.pdf" "main" 1772791959.96569 0
+["pdflatex"] 1772793657.74858 "main.tex" "main.pdf" "main" 1772793658.94963 0
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/inconsolata/i4-t1-4.enc" 1558214095 7693 0f2dce6d313c82989ec3a67fc24df2a0 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/libertine/lbtn_25tcsq.enc" 1490131464 2921 8ca0eb0831f9bc5da080d3697cfe67bf ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/libertine/lbtn_76gpa5.enc" 1490131464 2933 9ad527ce78d7c5fa0a642dead095f172 ""
@@ -64,7 +64,7 @@
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/libertine/LinLibertineT.pfb" 1354061736 614791 ea39341e4db76f25cb20c361802d3cd5 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/libertine/LinLibertineTB.pfb" 1354061736 538965 19c5c8b7f952ac97afb8565e9c21a82d ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/libertine/LinLibertineTI.pfb" 1354061736 490980 e27f1e217a0902faea22205f197918d4 ""
-  "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/newtx/LibertineMathMI.pfb" 1569879884 35829 268d1d114c9114e541f92817aec4230d ""
+  "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/newtx/NewTXMI.pfb" 1724614892 32409 aee30089ce2d804d7327a2f8ccff0462 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/newtx/txmiaX.pfb" 1736550153 65081 1217ccf27de85b7db49806ee29c16745 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/newtx/txsys.pfb" 1724614892 45985 fd5f8adcc4f0e93e9a95469e12126723 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/vf/public/libertine/LinBiolinumT-tlf-t1.vf" 1490131464 1728 e76e04a950024a95b620698b679c9810 ""
@@ -203,16 +203,15 @@
   "/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1761473137 5467155 19efa205003f9ecad95fbbaa6ff24da1 ""
   "/usr/local/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt" 1761473080 3345738 640e20fef3693d69011d21ffe1b0b11e ""
   "/usr/local/texlive/2025/texmf.cnf" 1741450484 577 418a7058ec8e006d8704f60ecd22c938 ""
-  "comment.cut" 1772791959.49542 158 a27a4576114c74e8f206871fc050a560 "pdflatex"
+  "comment.cut" 1772793658.47575 158 a27a4576114c74e8f206871fc050a560 "pdflatex"
   "figures/agent-autonomy-ladder.pdf" 1772791868.52782 28946 b02818dd91a8b94e93d41cf642e4e192 ""
   "figures/corpus-overview-dashboard.pdf" 1772791868.84509 33308 52f8dfef848d03518502df5fc5405b9a ""
   "figures/evidence-to-rating-workflow.pdf" 1772791869.3677 21617 33175973b3d6f6cbae75b677337d633e ""
-  "figures/oss-empirical-profiles.pdf" 1772791869.05623 30401 b1dc162b9cbd54878f1eaf35f8edab89 ""
   "figures/risk-bounded-governance.pdf" 1772791869.45178 16994 b35196ed1095082bde28e66314d05624 ""
-  "main.aux" 1772791959.6618 21520 92515639180cc922143a5c052c1151cd "pdflatex"
-  "main.bbl" 1772791958.748 38005 2d36002a309337de804b3e5ebb5cdbaf "bibtex main"
-  "main.out" 1772791959.6631 7317 f170d2fe80ab7959408a2531711647bc "pdflatex"
-  "main.tex" 1772791834.99374 54750 2d8dab58dadb31988bc6edd96616edab ""
+  "main.aux" 1772793658.66007 23720 7511c1e45c726f9ad0d45ca90fe0280a "pdflatex"
+  "main.bbl" 1772793657.74596 38855 1bd54739d9348106a3f9d1d62e90dff1 "bibtex main"
+  "main.out" 1772793658.66145 8205 8295451ff0f8fa7be20c5ef15e900043 "pdflatex"
+  "main.tex" 1772793648.63469 57244 f8765bc61a5213e726625d7aa4e76c4c ""
   (generated)
   "comment.cut"
   "main.aux"

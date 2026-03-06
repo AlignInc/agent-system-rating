@@ -2,7 +2,7 @@
 %%% Do NOT edit. File created by BibTeX with style
 %%% ACM-Reference-Format-Journals [18-Jan-2012].
 
-\begin{thebibliography}{90}
+\begin{thebibliography}{91}
 
 %%% ====================================================================
 %%% NOTE TO THE USER: you can override these defaults by providing
@@ -169,19 +169,6 @@
   2026-03-06}.
 
 
-\bibitem[Amershi et~al\mbox{.}(2019)]%
-        {amershi2019}
-\bibfield{author}{\bibinfo{person}{Saleema Amershi}, \bibinfo{person}{Daniel
-  Weld}, \bibinfo{person}{Mihaela Vorvoreanu}, {et~al\mbox{.}}}
-  \bibinfo{year}{2019}\natexlab{}.
-\newblock \showarticletitle{Guidelines for Human-AI Interaction}. In
-  \bibinfo{booktitle}{\emph{Proceedings of the 2019 CHI Conference on Human
-  Factors in Computing Systems}}. \bibinfo{publisher}{Association for Computing
-  Machinery}, \bibinfo{address}{New York, NY, USA}, \bibinfo{pages}{1--13}.
-\newblock
-\href{https://doi.org/10.1145/3290605.3300233}{doi:\nolinkurl{10.1145/3290605.3300233}}
-
-
 \bibitem[{Anthropic}(2026a)]%
         {prodAnthropicAnthropicAPI2026}
 \bibfield{author}{\bibinfo{person}{{Anthropic}}.}
@@ -227,17 +214,6 @@
   2026-03-06}.
 
 
-\bibitem[{Anthropic}(2026d)]%
-        {anthropic2026autonomy}
-\bibfield{author}{\bibinfo{person}{{Anthropic}}.}
-  \bibinfo{year}{2026}\natexlab{d}.
-\newblock \bibinfo{title}{Measuring Agentic Autonomy in Practice}.
-\newblock \bibinfo{howpublished}{Technical report}.
-\newblock
-\newblock
-\shownote{Public report referenced in draft}.
-
-
 \bibitem[{anthropics}(2026)]%
         {repoAnthropicsSkills2026}
 \bibfield{author}{\bibinfo{person}{{anthropics}}.}
@@ -279,6 +255,20 @@
 \newblock
 \shownote{Product page used in public-evidence survey snapshot dated
   2026-03-06}.
+
+
+\bibitem[{Bessemer Venture Partners}(2025)]%
+        {bessemer2025autonomy}
+\bibfield{author}{\bibinfo{person}{{Bessemer Venture Partners}}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{The AI Agent Maturity Model: From Copilots to Fully
+  Autonomous Agents}.
+\newblock \bibinfo{howpublished}{Investor publication}.
+\newblock
+\urldef\tempurl%
+\url{https://www.bvp.com/atlas/the-ai-agent-maturity-model-from-copilots-to-fully-autonomous-agents}
+\showURL{%
+\tempurl}
 
 
 \bibitem[{browser-use}(2026)]%
@@ -340,23 +330,6 @@
 \tempurl}
 \newblock
 \shownote{arXiv:2302.10329}.
-
-
-\bibitem[Cihon et~al\mbox{.}(2025)]%
-        {cihon2025autonomy}
-\bibfield{author}{\bibinfo{person}{Peter Cihon}, \bibinfo{person}{Mark Stein},
-  \bibinfo{person}{Gagan Bansal}, \bibinfo{person}{Sam Manning}, {and}
-  \bibinfo{person}{Kevin Xu}.} \bibinfo{year}{2025}\natexlab{}.
-\newblock \bibinfo{title}{Measuring AI Agent Autonomy: Towards a Scalable
-  Approach with Code Inspection}.
-\newblock \bibinfo{howpublished}{arXiv preprint}.
-\newblock
-\urldef\tempurl%
-\url{https://arxiv.org/abs/2502.15212}
-\showURL{%
-\tempurl}
-\newblock
-\shownote{arXiv:2502.15212}.
 
 
 \bibitem[{Cohere}(2026a)]%
@@ -488,22 +461,6 @@
 \url{https://data.europa.eu/eli/reg/2024/1689/oj}
 \showURL{%
 \tempurl}
-
-
-\bibitem[Feng et~al\mbox{.}(2025)]%
-        {feng2025levels}
-\bibfield{author}{\bibinfo{person}{Katherine J.~K. Feng},
-  \bibinfo{person}{Daniel~W. McDonald}, {and} \bibinfo{person}{Amy~X. Zhang}.}
-  \bibinfo{year}{2025}\natexlab{}.
-\newblock \bibinfo{title}{Levels of Autonomy for AI Agents}.
-\newblock \bibinfo{howpublished}{arXiv preprint}.
-\newblock
-\urldef\tempurl%
-\url{https://arxiv.org/abs/2506.12469}
-\showURL{%
-\tempurl}
-\newblock
-\shownote{arXiv:2506.12469}.
 
 
 \bibitem[{FlowiseAI}(2026)]%
@@ -664,6 +621,22 @@
 \newblock
 \shownote{GitHub repository snapshot used in public-evidence survey dated
   2026-03-06}.
+
+
+\bibitem[Lam et~al\mbox{.}(2024)]%
+        {lam2024assurance}
+\bibfield{author}{\bibinfo{person}{Michelle~S. Lam} {et~al\mbox{.}}}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \bibinfo{title}{A Framework for Assurance Audits of Algorithmic
+  Systems}.
+\newblock \bibinfo{howpublished}{arXiv preprint}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2402.03900}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{arXiv:2402.03900}.
 
 
 \bibitem[{langchain-ai}(2026)]%
@@ -887,6 +860,22 @@
 \newblock
 \shownote{Product page used in public-evidence survey snapshot dated
   2026-03-06}.
+
+
+\bibitem[Mitchell et~al\mbox{.}(2019)]%
+        {mitchell2019modelcards}
+\bibfield{author}{\bibinfo{person}{Margaret Mitchell}, \bibinfo{person}{Simone
+  Wu}, \bibinfo{person}{Andrew Zaldivar}, \bibinfo{person}{Parker Barnes},
+  \bibinfo{person}{Lucy Vasserman}, \bibinfo{person}{Ben Hutchinson},
+  \bibinfo{person}{Elena Spitzer}, \bibinfo{person}{Inioluwa~Deborah Raji},
+  {and} \bibinfo{person}{Timnit Gebru}.} \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Model Cards for Model Reporting}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 2019 Conference on Fairness,
+  Accountability, and Transparency}}. \bibinfo{publisher}{Association for
+  Computing Machinery}, \bibinfo{address}{New York, NY, USA},
+  \bibinfo{pages}{220--229}.
+\newblock
+\href{https://doi.org/10.1145/3287560.3287596}{doi:\nolinkurl{10.1145/3287560.3287596}}
 
 
 \bibitem[{Moonshot AI}(2026a)]%
@@ -1176,6 +1165,20 @@
   2026-03-06}.
 
 
+\bibitem[Raji et~al\mbox{.}(2022)]%
+        {raji2022outsider}
+\bibfield{author}{\bibinfo{person}{Inioluwa~Deborah Raji},
+  \bibinfo{person}{Peggy Xu}, \bibinfo{person}{Colleen Honigsberg}, {and}
+  \bibinfo{person}{Daniel~E. Ho}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Outsider Oversight: Designing a Third Party Audit
+  Ecosystem for AI Governance}. In \bibinfo{booktitle}{\emph{Proceedings of the
+  2022 ACM Conference on Fairness, Accountability, and Transparency}}.
+  \bibinfo{publisher}{Association for Computing Machinery},
+  \bibinfo{address}{New York, NY, USA}, \bibinfo{pages}{557--571}.
+\newblock
+\href{https://doi.org/10.1145/3531146.3533215}{doi:\nolinkurl{10.1145/3531146.3533215}}
+
+
 \bibitem[{RightNow-AI}(2026)]%
         {repoRightNowAIOpenfang2026}
 \bibfield{author}{\bibinfo{person}{{RightNow-AI}}.}
@@ -1201,6 +1204,19 @@
 \newblock
 \urldef\tempurl%
 \url{https://wiki.unece.org/download/attachments/128418539/SAE%20J3016_202104.pdf?api=v2}
+\showURL{%
+\tempurl}
+
+
+\bibitem[{Salesforce}(2025)]%
+        {salesforce2025maturity}
+\bibfield{author}{\bibinfo{person}{{Salesforce}}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{The AI Agent Maturity Model}.
+\newblock \bibinfo{howpublished}{Company publication}.
+\newblock
+\urldef\tempurl%
+\url{https://www.salesforce.com/blog/ai-agent-maturity-model/}
 \showURL{%
 \tempurl}
 

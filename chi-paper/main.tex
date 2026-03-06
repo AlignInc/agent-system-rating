@@ -22,26 +22,12 @@
   columns=fullflexible
 }
 
-\title{The L0--L5 Autonomy Ladder for Working Agents: An Autonomy Compass and Review Workflow}
+\title{The Accountability Gap in AI Agents: An L0--L5 Normative Autonomy Framework and Empirical Ecosystem Audit}
 
-\author{Hua Xu}
-\authornote{Hua Xu and Chenhao Xu contributed equally to this work.}
-\authornote{Corresponding author.}
-\email{hua.xu@ust.hk}
+\author{Anonymous Author(s)}
 
-\author{Chenhao Xu}
-\authornotemark[1]
-
-\author{Yike Guo}
-
-\affiliation{%
-  \institution{Department of Computer Science and Engineering, The Hong Kong University of Science and Technology}
-  \city{Hong Kong}
-  \country{China}
-}
-
-\acmConference[CHI '27]{Proceedings of the CHI Conference on Human Factors in Computing Systems}{April 2027}{Location TBD}
-\acmBooktitle{Proceedings of the CHI Conference on Human Factors in Computing Systems (CHI '27), April 2027, Location TBD}
+\acmConference[FAccT '27]{Proceedings of the 2027 ACM Conference on Fairness, Accountability, and Transparency}{2027}{Location TBD}
+\acmBooktitle{Proceedings of the 2027 ACM Conference on Fairness, Accountability, and Transparency (FAccT '27), 2027, Location TBD}
 \acmYear{2027}
 \acmISBN{}
 \acmDOI{}
@@ -49,20 +35,15 @@
 \begin{document}
 
 \begin{abstract}
-AI systems are evolving from passive question-answering tools into working agents that plan multi-step workflows, invoke external tools, and modify real-world state across personal, organizational, and public-sector settings. Because agent actions can trigger irreversible side effects, autonomy becomes a deployment property rather than a model-only trait. We therefore present three linked artifacts: the \textbf{L0--L5 Autonomy Ladder} for public understanding, the \textbf{Autonomy Compass} for six-facet diagnosis, and an \textbf{Autonomy Review} workflow for organizational use. We analyze these ideas against a public-evidence corpus of 1,704 open-source projects and 53 closed-source products.
+AI agents are moving from information support into systems that write code, access enterprise tools, send communications, and modify organizational state. Existing public ladders for agent maturity often emphasize visible capability or orchestration complexity, but this framing under-specifies the central accountability question: when authority moves from human operators to agentic systems, who keeps watch, who catches failure, and where does the responsibility boundary move? We therefore propose, to our knowledge, the first deployment-facing \textbf{L0--L5 normative autonomy framework} for AI agents centered on \textbf{responsibility transfer} rather than capability alone.
 
-The ladder is defined conceptually, by responsibility transfer over five questions: whether a system changes external state, whether it follows a fixed route or goal-directed execution, who keeps watch during operation, who catches failure or signs off at critical moments, and whether its limits come from a bounded operating envelope or from institution-level governance. The compass then diagnoses where a deployment is strong or weak across six facets: capability, authority, watch, trace, spillover, and governance. Exploratory clustering is used only to describe recurring ecosystem profiles; it does not define the ladder. Across the corpus, the clearest empirical pattern is a governance gap: authority and spillover rise faster than watch, trace, and governance, while no observed system satisfies the institutional conditions required for an empirical L5 case.
+The framework classifies systems by who executes the work loop, who monitors operation, who owns fallback, and whether practical limits come from a bounded operating envelope or institution-level governance. We pair the ladder with the \textbf{Autonomy Compass}, a six-dimension audit instrument for capability, authority, watch, trace, spillover, and governance, and with an \textbf{Autonomy Review} workflow that uses veto-style certification gates rather than aggregate scores. We then apply the framework to a public-evidence ecosystem audit of \textbf{1,757 systems} (\textbf{1,704 open-source projects} and \textbf{53 closed-source products}). The audit reveals a persistent \textbf{accountability gap}: in the open-source corpus, \textbf{36.2\%} of projects score authority $\geq 4$, while \textbf{80.6\%} score governance $\leq 1$ and \textbf{23.5\%} combine authority $\geq 4$ with governance $\leq 1$; the same asymmetry persists in a high-confidence subset. Closed-source products cluster in approval-gated chats, APIs, workflow shells, and enterprise platforms, indicating that firms are constraining visible autonomy until stronger trust infrastructure exists. We conclude with a governance blueprint that aligns agent certification with EU AI Act record-keeping and NIST AI RMF.
 \end{abstract}
 
-\keywords{agent systems, AI systems, levels of automation, autonomy levels, human-in-the-loop, governance, auditability}
+\keywords{AI agents, accountability, transparency, governance, algorithmic auditing, autonomy levels, record-keeping}
 
 \begin{CCSXML}
 <ccs2012>
-<concept>
-<concept_id>10003120.10003121.10003122.10003334</concept_id>
-<concept_desc>Human-centered computing~User studies</concept_desc>
-<concept_significance>500</concept_significance>
-</concept>
 <concept>
 <concept_id>10010147.10010178</concept_id>
 <concept_desc>Computing methodologies~Artificial intelligence</concept_desc>
@@ -73,76 +54,91 @@ The ladder is defined conceptually, by responsibility transfer over five questio
 <concept_desc>Security and privacy~Software security engineering</concept_desc>
 <concept_significance>300</concept_significance>
 </concept>
-<concept>
-<concept_id>10003120.10003145.10003155.10003158</concept_id>
-<concept_desc>Human-centered computing~HCI theory, concepts and models</concept_desc>
-<concept_significance>300</concept_significance>
-</concept>
 </ccs2012>
 \end{CCSXML}
 
-\ccsdesc[500]{Human-centered computing~User studies}
 \ccsdesc[500]{Computing methodologies~Artificial intelligence}
 \ccsdesc[300]{Security and privacy~Software security engineering}
-\ccsdesc[300]{Human-centered computing~HCI theory, concepts and models}
 
 \maketitle
 
 \section{Introduction}
-AI systems are shifting from advisory interfaces that only generate text to agent systems that execute tool-mediated actions and modify external state. This transition broadens utility but simultaneously introduces operational risk: an incorrect plan or tool invocation can now trigger irreversible real-world consequences. Autonomy is therefore not merely a model capability; it is a deployment property jointly determined by capability, authority boundaries, oversight design, and accountability mechanisms \cite{parasuraman2000,endsley2017,openai2023governing,cihon2025autonomy}.
+Agentic AI is moving from recommendation surfaces to systems that schedule meetings, route tickets, send emails, deploy code, operate browsers, and mutate organizational data stores. Once external state can be changed, the relevant question is no longer only what the model can infer. It becomes a question of \emph{public accountability}: who is expected to supervise execution, intervene during anomalies, reconstruct incidents afterward, and answer for harm when automated action crosses legal, organizational, or social boundaries \cite{parasuraman2000,endsley2017,openai2023governing,nist2023airmf,euai2024}.
 
-We adapt the logic of driving automation levels to working agents: levels are assigned by responsibility transfer under a bounded operating envelope, not by model capability alone \cite{sae2021j3016}. In agent systems, autonomy level is the degree of responsibility transfer over task execution, running watch, fallback, and operating-envelope compliance---not a synonym for model capability, and not a proxy for governance quality. The end-to-end task itself is the \emph{work loop}: receiving work, interpreting it, calling tools, changing external state, and handing back a result.
+That question is poorly served by current public discourse around agent maturity. Recent commercial ladders from Salesforce and Bessemer offer influential roadmaps for enterprise adoption and use-case maturity, but they primarily sort systems by reasoning ability, orchestration breadth, or job coverage \cite{salesforce2025maturity,bessemer2025autonomy}. Those models are useful for product strategy. They are less useful as accountability standards because \emph{capability does not equal autonomy}. A system can exhibit sophisticated reasoning while remaining heavily approval-gated, and it can hold significant operational authority while lacking meaningful traceability, governance, or fallback design.
 
-The diagnostic layer plays a different role. We call it the \emph{Autonomy Compass}. It does not define the level. It explains why a deployment deserves that level, where its control surfaces are weak, and whether it is governable enough to be reviewed or conditionally deployed. Rather than deriving the ladder from clustering, we define the ladder conceptually and use the corpus to stress-test how current systems populate it and where governance gaps concentrate.
+This paper argues that AI-agent autonomy should instead be classified by \emph{responsibility transfer}. In agent systems, autonomy level is the degree of responsibility transfer over execution, monitoring, fallback, and operating-boundary compliance---not a synonym for model capability, and not a proxy for governance quality. We therefore define a normative L0--L5 ladder for working agents and then separate that ladder from a six-dimension audit instrument, the \emph{Autonomy Compass}, that evaluates whether a deployment at a given level is sufficiently visible, interruptible, and governable.
 
-This paper makes the following contributions:
+The timing matters. Regulatory and institutional pressure is shifting from abstract AI principles to operational controls such as record-keeping, auditability, lifecycle governance, and post-deployment monitoring \cite{euai2024,nist2023airmf,iso42001,iso23894}. FAccT has likewise pushed the field toward concrete audit, assurance, and accountability mechanisms rather than capability-only narratives \cite{mitchell2019modelcards,raji2022outsider,lam2024assurance}. Yet public agent discourse still lacks a deployment-facing language that distinguishes what an agent \emph{can do} from what an institution can \emph{responsibly authorize}.
+
+To address that gap, we audit a public-evidence corpus of 1,757 contemporary systems: 1,704 open-source GitHub projects and 53 closed-source products. We do \emph{not} use these data to discover the ladder. The ladder is normative by construction. We use the corpus instead to audit the ecosystem against the framework and to ask a different question: where is operational power expanding faster than the visibility, governance, and incident-handling infrastructure needed to keep it accountable?
+
+This paper makes five contributions:
 \begin{enumerate}[leftmargin=*,label=\arabic*)]
-  \item The \textbf{L0--L5 Autonomy Ladder}, a deployment-facing conceptual framework for working agents, defined by responsibility transfer over work execution, running watch, fallback, and operating envelope.
-  \item The \textbf{Autonomy Compass}, a six-facet diagnostic for evaluating whether a deployment is adequately controlled, visible, and governable at its assigned ladder level.
-  \item A \textbf{machine-readable public-evidence corpus} of 1,704 open-source projects and 53 named products, with evidence links, confidence tags, six-facet ratings, and released annotation artifacts intended as a research baseline for the agent ecosystem.
-  \item An \textbf{empirical analysis} of how current systems populate the contemporary design space, including recurrent compass profiles and a persistent governance gap at higher-autonomy deployments.
-  \item An \textbf{Autonomy Review} workflow that separates nominal ladder level from governance sufficiency at that level.
+  \item A \textbf{normative L0--L5 autonomy framework} for AI agents, defined by responsibility transfer over execution, monitoring, fallback, and governing boundary.
+  \item The \textbf{Autonomy Compass}, a six-dimension audit instrument for capability, authority, watch, trace, spillover, and governance that diagnoses governability \emph{within} a level.
+  \item A \textbf{public-evidence ecosystem audit} of 1,757 systems that documents a cross-ecosystem accountability gap rather than treating the corpus as a source of level discovery.
+  \item An \textbf{Autonomy Review and Certification workflow} that separates nominal autonomy level from deployment eligibility and introduces veto-style governance gates, including a traceability floor for L3+ operation.
+  \item A \textbf{policy-facing governance blueprint} connecting agent review to EU AI Act record-keeping, NIST AI RMF, ISO-style management controls, and the emerging third-party audit literature.
 \end{enumerate}
 
 \section{Related Work}
-\subsection{Levels of Automation and Oversight}
-Parasuraman et al.\ decompose automation into stages and degrees rather than treating it as a binary autonomous/non-autonomous distinction \cite{parasuraman2000}. Endsley extends this perspective by documenting out-of-the-loop risk, vigilance degradation, and the intervention-design requirements that arise in human--autonomy systems \cite{endsley2017}. Together, these results establish that autonomy measurement must be multidimensional.
+\subsection{Responsibility Transfer and Levels of Automation}
+Foundational levels-of-automation work treats automation as a problem of function allocation rather than a binary machine-versus-human distinction. Parasuraman et al.\ decompose automation into stages and degrees, while Endsley documents the vigilance, mode-confusion, and out-of-the-loop risks that arise when humans retain nominal accountability but lose practical situational awareness \cite{parasuraman2000,endsley2017}. These insights remain directly relevant for agents because tool use and external state change relocate risk from model outputs to socio-technical work loops. Our framework inherits the logic of responsibility transfer from this tradition while rejecting a simple transposition of self-driving labels onto cognitive systems \cite{sae2021j3016}.
 
-\subsection{Agentic AI Autonomy as Deployment Design}
-Recent agent-oriented frameworks reconceptualize autonomy as a deployment design decision shaped by role assignment and control boundaries, not solely by model capability \cite{feng2025levels}. Complementary measurement work demonstrates that autonomy can be estimated from orchestration structure and observed interaction behavior \cite{cihon2025autonomy,anthropic2026autonomy}.
+\subsection{Auditing, Accountability, and External Oversight}
+Recent FAccT-adjacent work increasingly treats AI accountability as an institutional design problem. Model Cards and related documentation artifacts improve visibility, but they do not by themselves allocate responsibility for intervention, incident response, or deployment approval \cite{mitchell2019modelcards}. Raji et al.\ argue that meaningful oversight requires an external audit ecosystem rather than one-off transparency claims \cite{raji2022outsider}. Lam et al.\ similarly note that assurance audits need explicit criteria, procedures, and governance hooks in order to support compliance and public accountability \cite{lam2024assurance}. These contributions motivate our emphasis on a review workflow and gating rules, not just a descriptive ladder.
 
-\subsection{Governance, Auditability, and Regulatory Alignment}
-Governance frameworks call for lifecycle accountability, embedded documentation, and operational controls that span a system's entire deployment span \cite{openai2023governing,nist2023airmf}. Emerging regulatory obligations---notably record-keeping requirements for high-risk AI systems---further elevate the importance of traceability by design \cite{euai2024}. W3C PROV-DM and ISO AI management standards provide concrete implementation anchors for provenance and management controls \cite{w3cprov2013,iso42001,iso23894}.
+\subsection{Regulatory Record-Keeping and Governance Controls}
+Policy frameworks increasingly demand operational visibility from AI deployments. NIST AI RMF frames governance as an ongoing organizational function rather than a static checklist \cite{nist2023airmf}. The EU AI Act elevates logging and record-keeping for high-risk systems, making traceability part of legal compliance rather than a product nicety \cite{euai2024}. W3C PROV-DM and ISO AI management standards provide implementation anchors for provenance, control ownership, and risk management \cite{w3cprov2013,iso42001,iso23894}. These sources collectively imply that higher autonomy without auditability is not merely unsafe; it is increasingly non-compliant.
 
-\subsection{Agentic Harms and Security}
-Agency-specific harms---goal-directedness, direct environmental impact, and long-horizon behavior---impose distinct governance burdens that scale with autonomy \cite{chan2023harms}. Security research and benchmarks further reveal practical exploitation paths in tool-integrated agents, particularly indirect prompt injection and data exfiltration \cite{owasp2025,injecagent2024}.
+\subsection{Agentic Harms, Security, and Commercial Maturity Narratives}
+Agency-specific harms scale with directness of impact, goal-directedness, and the breadth of action space \cite{chan2023harms}. Tool-integrated systems are also vulnerable to prompt injection, data exfiltration, and permission misuse, which means that authority and spillover must be evaluated jointly with oversight and traceability \cite{owasp2025,injecagent2024}. Commercial maturity ladders acknowledge some of these concerns, but primarily organize the field by capability progression, orchestration scope, or use-case maturity \cite{salesforce2025maturity,bessemer2025autonomy}. Our departure point is that these models under-specify accountability transfer. A governance-facing autonomy standard must ask not just what agents can do, but who is expected to answer when they do it.
 
-Taken together, these strands motivate a paper structure that keeps public language and review language separate. The ladder classifies responsibility transfer; the compass diagnoses whether a deployment at that level remains visible, interruptible, and governable; the review workflow translates both into a deployment-facing process.
+\section{Normative Framework}
+\subsection{From Capability Maturity to Responsibility Transfer}
+The central distinction in this paper is between \emph{capability} and \emph{autonomy}. Capability describes what a system appears able to do: reason, plan, call tools, collaborate, or complete jobs. Autonomy describes how much operational responsibility has actually moved away from human operators and into the socio-technical system. Capability-centric ladders can therefore overstate mature autonomy in one direction and understate governance risk in the other. A highly capable system may still be L2 if a human must continuously keep watch and authorize consequential actions. Conversely, a system with modest reasoning ability may create significant autonomy risk if it holds production authority without adequate traceability, interruptibility, or institutional governance.
 
-\section{Methods}
-\subsection{Systematic Review Protocol}
-We follow a PRISMA 2020-aligned protocol \cite{prisma2020}, with searches executed as of 2026-03-06. Target databases are arXiv, ACM Digital Library, IEEE Xplore, Scopus, and Web of Science. Inclusion criteria require that a work address at least one of the following: autonomy levels, governance or oversight mechanisms, measurable autonomy indicators, or deployment-relevant risk controls.
+We define autonomy as \textbf{responsibility transfer over the work loop}. The work loop is the end-to-end process of receiving work, interpreting it, invoking tools, changing external state, and returning a result. The framework then asks four operational questions: how much of the work loop has been delegated; who keeps watch during execution; who owns fallback when conditions become unsafe or uncertain; and whether the system's effective limit is an explicit operating envelope or a broader institution-level governance shell.
 
-Because several databases require institutional access, we separate reproducibility into two layers: (1)~fully reproducible query templates, and (2)~per-database count recording at execution time. arXiv counts are reproducible through API-reported total results. For access-restricted databases, we record the query string, execution date, applied filters, and exported result count.
+\subsection{The Normative L0--L5 Ladder}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{agent-autonomy-ladder.pdf}
+\caption{Normative L0--L5 ladder for AI agents. The ladder classifies responsibility transfer over execution, running watch, fallback, and governing boundary; it does not reward capability alone. Under the revised standard, L3--L5 are governance thresholds rather than empirical market tiers already populated by public evidence.}
+\Description{A six-column ladder for AI agents from L0 information assistance through L5 institutionally governed autonomy.}
+\label{fig:ladder}
+\end{figure*}
 
-\subsection{Public-Evidence Survey Corpus}
-In parallel with the literature review, we constructed two public-evidence survey corpora (snapshot date: 2026-03-06) to ground the taxonomy in contemporary systems. The open-source corpus contains 1,704 GitHub projects with at least 500 stars whose repository metadata and public materials identify them as agent-related frameworks or applications. The closed-source corpus contains 53 named products from 22 companies spanning the United States, China, the European Union, and Canada. The unit of analysis for closed-source entries is the product rather than the firm, because a single vendor may simultaneously offer an information copilot, an execution surface, a delegated workflow product, and an organizational platform.
-
-Open-source items were rated on the full six-facet Autonomy Compass. Closed-source products were retained as public market surfaces because external documentation reveals product form more reliably than it reveals responsibility transfer, running watch, or fallback design. We therefore use closed products cautiously in the main text: as public-facing exemplars of how the market packages agentic capability, not as a second public ladder. Across both corpora, evidence was restricted to official product pages, documentation, governance and security pages, and repository materials available at snapshot time.
-
-\subsection{Coding, Ladder Logic, and Synthesis}
-We separate two judgments in the revised framework. First, the ladder level is defined conceptually by responsibility transfer over the work loop, running watch, fallback ownership, and operating envelope. Second, the Autonomy Compass diagnoses whether a deployment at that level is adequately controlled, visible, and governable. The same nominal level can therefore contain both well-governed and poorly governed systems.
-
-The released survey artifacts preserve one consensus score per item, evidence URLs, an item-level confidence tag, and previously released raw labels or surface tiers. They do not preserve parallel pre-consensus rating sheets or intermediate adjudication worksheets. We therefore do not report inter-rater reliability statistics and avoid overstating the present corpus as a fully calibrated benchmark. Instead, we make the corpus auditable through explicit evidence links and use confidence filtering plus unsupervised profile analysis to characterize recurring patterns and robustness.
-
-\subsection{Empirical Profile Analysis}
-After defining the ladder conceptually, we use unsupervised analysis for a narrower purpose: to describe recurring compass profiles in the contemporary ecosystem. We conduct this analysis on the 1,704 open-source six-facet ratings because the closed-source corpus does not expose comparably rich evidence. Because the facets are ordinal and because the ladder is not intended to emerge from clustering, we treat this step as descriptive rather than definitional. We compare coarse and fine-grained partitions over $k=2$ to $k=7$ with standard compactness metrics, and we use agglomerative clustering with Manhattan distance as a sensitivity check. The paper reports a five-profile view only because it gives a readable ecological picture beyond the coarser two-block split; stability is estimated through repeated 80\% subsampling and agreement with the base partition via the adjusted Rand index (ARI).
-
-\subsection{The Autonomy Compass}
-The Autonomy Compass is a six-facet diagnostic for locating a deployment after its ladder level has been assigned. The six facets are \textbf{capability}, \textbf{authority}, \textbf{watch}, \textbf{trace}, \textbf{spillover}, and \textbf{governance}. Each facet is scored on an ordinal 0--5 scale. The compass does not define the ladder level. It shows where a deployment is strong, where it is fragile, and what would have to change before a deployment could credibly pass review at that level.
+Figure~\ref{fig:ladder} summarizes the paper's public-facing claim. L0--L2 are still human-monitored regimes. L3 begins only when the system itself keeps watch inside an explicit operating envelope and escalates to a human takeover receiver when needed. L4 requires the system to reach a minimal-risk or safe-hold state without immediate human intervention. L5 is reserved for institutionally governed autonomy in which practical accountability rests on durable organizational process rather than a session-level human fallback.
 
 \begin{table*}[t]
-\caption{The Autonomy Compass. The six facets are review-oriented diagnostics rather than a second ladder: capability and authority describe what the system can do, watch and trace describe whether operation stays interruptible and reconstructable, and spillover and governance describe consequence size and institutional embedding.}
+\caption{Normative L0--L5 ladder defined by responsibility transfer. Levels are assigned by execution, watch, fallback, and governing boundary rather than by aggregate scores or raw model competence.}
+\label{tab:ladder}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash\bfseries}p{0.08\textwidth} >{\raggedright\arraybackslash}p{0.18\textwidth} >{\raggedright\arraybackslash}p{0.17\textwidth} >{\raggedright\arraybackslash}p{0.15\textwidth} >{\raggedright\arraybackslash}p{0.15\textwidth} X}
+\toprule
+Level & Canonical reading & Work-loop coverage & Who keeps watch? & Who owns fallback? & Governing boundary \\
+\midrule
+L0 & Information support & No autonomous external state change & Human & Human & Not applicable \\
+L1 & Assistance automation & Isolated bounded actions or deterministic macros & Human & Human immediately & Narrow tool or action scope \\
+L2 & Partial task automation & Multi-step bounded workflow or partial work-loop delegation & Human continuously & Human immediately & Bounded but often product-defined \\
+L3 & Conditional agent automation & Entire task instance can execute within an explicit operating envelope & System in-domain & Human takeover receiver on request & Explicit, bounded operating envelope \\
+L4 & High automation within an envelope & Entire task instance plus in-domain anomaly handling & System in-domain & System reaches safe-hold state without immediate human response & Explicit, bounded operating envelope with formal controls \\
+L5 & Institutionally governed autonomy & Cross-domain or open-ended delegation & System plus institution & No session-specific human fallback dependency in normal operation & Institution-level governance and accountability process \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+The ladder boundaries are intentionally sharp. L0 versus L1 asks whether a system can autonomously change external state at all. L1 versus L2 asks whether it automates only isolated actions or a multi-step portion of the work loop. L2 versus L3 turns on \emph{who keeps watch}: if a human must continuously decide whether execution remains safe, the system remains L2. L3 versus L4 turns on fallback ownership: if the human does not respond, can the system itself retreat to a minimal-risk condition? L4 versus L5 turns on governing boundary: are practical constraints still local and envelope-bound, or has accountability shifted to a durable institutional governance layer?
+
+\subsection{The Autonomy Compass}
+The ladder answers how much responsibility has moved. The \emph{Autonomy Compass} answers whether a deployment at that level is governable enough to operate, certify, or scale. The six facets are \textbf{capability}, \textbf{authority}, \textbf{watch}, \textbf{trace}, \textbf{spillover}, and \textbf{governance}. Each facet is scored on an ordinal 0--5 scale. The compass is therefore an audit instrument, not a second ladder.
+
+\begin{table*}[t]
+\caption{The Autonomy Compass. Capability and authority describe what a system can do; watch and trace describe whether operation remains interruptible and reconstructable; spillover and governance describe consequence size and institutional embedding. The instrument diagnoses governability within a nominal level rather than redefining the level itself.}
 \label{tab:autonomy-compass}
 \small
 \setlength{\tabcolsep}{5pt}
@@ -162,7 +158,7 @@ Governance & How deeply the system is embedded in accountable organizational pra
 \end{table*}
 
 \subsection{The Five-Question Leveling Rule}
-The ladder level is assigned from responsibility transfer rather than from an aggregate compass score. We use four simple organizing ideas. The end-to-end task is the \textbf{work loop}: receiving work, interpreting it, calling tools, changing external state, and returning a result. The bounded setting in which a system is allowed to operate is its \textbf{operating envelope}: tools, permissions, data domains, policies, and conditions. The act of noticing abnormal conditions during execution is \textbf{running watch}. The safe degraded state a system can enter without causing further harm is a \textbf{safe-hold state}, for example by pausing execution, freezing credentials, preserving rollback artifacts, reverting drafts, switching to read-only mode, or escalating to a human owner.
+Level assignment does not come from an aggregate compass score. It comes from five operational questions. The \textbf{work loop} is the end-to-end process of receiving work, interpreting it, calling tools, changing external state, and returning a result. The \textbf{operating envelope} is the bounded set of tools, permissions, data domains, policies, and conditions under which the system is permitted to act. \textbf{Running watch} refers to real-time detection of abnormal conditions during execution. A \textbf{safe-hold state} is a minimal-risk degraded condition that prevents further business, legal, security, or social harm.
 
 We then level a system with five questions:
 \begin{enumerate}[leftmargin=*,label=\arabic*)]
@@ -173,53 +169,56 @@ We then level a system with five questions:
   \item \textbf{Do its real limits come from a bounded operating envelope, or from institution-level governance?}
 \end{enumerate}
 
-These five questions define the ladder. The compass comes afterward. In other words, the ladder answers ``how much responsibility has moved,'' while the compass answers ``how governable is this deployment at that level.'' We reserve \textbf{L5} for institutionally governed autonomy and use \emph{Lawful Agent Society} as a discussion-level name for the social condition represented by that endpoint, not as the level label itself.
+These five questions define the ladder. The compass comes afterward. This separation is essential. A poorly governed high-authority deployment should not be relabeled as lower autonomy; it should be recognized as a higher-autonomy deployment that fails certification or only conditionally passes review. That distinction is what allows the framework to expose a \emph{responsibility gap} and a \emph{governance gap} rather than hiding them inside a blended maturity score.
 
-\section{Results}
-\subsection{The L0--L5 Autonomy Ladder}
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{agent-autonomy-ladder.pdf}
-\caption{The L0--L5 Autonomy Ladder for working agents. The figure borrows the readability logic of automation-level charts while redefining the levels for agent systems through responsibility transfer, supervisory watch, fallback ownership, and operating envelope.}
-\Description{A six-column SAE-style ladder for working agents from L0 Information Copilot through L5 Autonomous Intelligent Organization, with rows for human role, system function, and a plain-language public reading.}
-\label{fig:ladder}
-\end{figure*}
+\section{Methods}
+\subsection{Systematic Review Protocol}
+We follow a PRISMA 2020-aligned review protocol \cite{prisma2020}, with searches executed as of 2026-03-06. The target databases are arXiv, ACM Digital Library, IEEE Xplore, Scopus, and Web of Science. Inclusion criteria require a work to address at least one of the following: levels of automation or autonomy, governance or oversight mechanisms, auditability or record-keeping, measurable autonomy indicators, or deployment-relevant agent risk controls. Search strings and coding templates are reproduced in the appendix.
 
-We adapt the logic of automation levels to working agents by classifying deployments according to responsibility transfer rather than raw model capability. Figure~\ref{fig:ladder} provides the public-facing visual summary. The key question is not only what the model can do, but who is responsible during operation for carrying the work loop, keeping running watch, and recovering the system when abnormal conditions appear. This mirrors the role that monitoring responsibility, fallback, and operating envelope play in established automation taxonomies.
+Because some databases require institutional access, we separate reproducibility into two layers: fully reproducible query templates and per-database count recording at execution time. arXiv counts can be reproduced directly from API-reported totals; access-restricted databases can still be reproduced procedurally by reporting the query string, execution date, filters, and exported result count.
 
-In this framework, L0--L2 are still human-led regimes. The system may assist or automate bounded task segments, but the human remains responsible for deciding whether it is still safe and sensible to continue. L3 introduces supervised production autonomy: the system can carry a full task instance inside its envelope, but critical sign-off or takeover remains human. L4 denotes unattended operation inside an explicit envelope: the system not only executes, but can also retreat into a safe-hold state if the human does not immediately respond. L5 remains the conceptual endpoint of institutionally governed autonomy.
+\subsection{Public-Evidence Audit Corpora}
+In parallel with the literature review, we constructed two public-evidence survey corpora (snapshot date: 2026-03-06). The open-source corpus contains 1,704 GitHub projects with at least 500 stars whose repository metadata and public materials identify them as agent-related frameworks or applications. The closed-source corpus contains 53 named products from 22 companies across the United States, China, the European Union, and Canada. The unit of analysis for closed-source entries is the product rather than the firm because a single vendor may simultaneously offer a chatbot, a coding surface, a workflow product, and an enterprise deployment platform.
 
-The boundary rules are intentionally sharp. L0 versus L1 asks whether the system can autonomously change external state at all. L1 versus L2 distinguishes fixed-route automation from goal-directed execution. L2 versus L3 distinguishes who keeps watch during execution: if the human must continuously monitor the system and decide whether it remains safe to continue, the deployment remains L2. L3 versus L4 turns on fallback ownership: if the human does not respond, can the system itself enter a safe-hold state inside its operating envelope? L4 versus L5 asks whether practical limits still come from a bounded operating envelope, or whether accountability has shifted upward to institution-level governance.
+Across both corpora, evidence was restricted to public materials available at snapshot time: official product pages, documentation, governance or security pages, release notes, and repository materials. This is intentionally conservative. We treat the dataset as an \emph{ecosystem audit of public accountability surfaces}, not as a complete representation of vendors' undisclosed internal controls.
 
+\subsection{Coding Procedure and Evidence Constraints}
+Open-source items were scored on the full Autonomy Compass, with one released consensus score per item, evidence URLs, and a confidence tag. Closed-source items were retained because they expose the market's public packaging of autonomy more reliably than the underlying allocation of running watch, fallback ownership, or operating-envelope enforcement. We therefore do not assign closed products a second public L0--L5 ladder in the main text. Instead, we analyze them as public-facing surfaces that reveal how firms package, gate, and constrain agentic functionality.
+
+The released artifacts do not preserve parallel pre-consensus rating sheets or intermediate adjudication worksheets. We therefore do not report inter-rater reliability statistics here and do not overstate the corpus as a fully calibrated benchmark. Instead, we make the audit externally inspectable through evidence links, confidence tags, and conservative interpretation. We treat legacy raw labels and surface tags as audit trails retained for reproducibility, not as normative truth under the revised framework.
+
+\subsection{Descriptive Audit Strategy and Robustness Checks}
+The empirical strategy is deliberately descriptive. We do not use unsupervised clustering or distance-based methods to generate, validate, or discover the L0--L5 ladder. The ladder is normative by construction, and the Autonomy Compass uses ordinal variables for audit diagnosis. The main empirical analyses therefore rely on distributions, cross-tabulations, and risk-oriented comparisons across dimensions and corpus slices.
+
+Robustness is evaluated through confidence filtering rather than latent-profile discovery. In addition to the full open-source audit, we report a high-confidence subset to test whether the core governance-gap pattern depends on lower-confidence public evidence. This is a stronger match to the paper's claim: the question is whether the accountability asymmetry persists under conservative reading, not whether a clustering algorithm reproduces a visually satisfying ecology.
+
+\section{Empirical Ecosystem Audit}
 \subsection{Corpus Overview}
-The survey corpus is substantially larger than the illustrative inventories typically used in autonomy taxonomies. Figure~\ref{fig:corpus-overview} summarizes both corpora in the compact form ordinary readers need. The revised ladder is conceptual and deployment-facing, while the released open-source labels and closed-source surface tags remain audit artifacts from the current corpus. The open-source corpus is dominated by applications (65.3\%) and is heavily concentrated in the lower region of the released rubric: 1,646 of 1,704 items (96.6\%) fall within the legacy L0--L2 band. On the closed-source side, the most visible market surfaces are information copilots, execution surfaces, delegated workflow products, and organizational platforms.
-
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{corpus-overview-dashboard.pdf}
-\caption{Corpus overview dashboard. The figure combines corpus size, legacy open-source label distribution, and closed-product public archetypes to show the scale and asymmetry of the evidence base.}
-\Description{A three-panel corpus overview figure showing counts for the open-source and closed-source corpora, a bar chart of released OSS legacy labels, and a horizontal bar chart of closed-product public archetypes, followed by a short takeaway statement.}
+\caption{Corpus overview dashboard. The figure summarizes the scale of the audit, the concentration of open-source projects in legacy lower bands, and the concentration of closed-source products in public packaging tiers such as information copilots, execution surfaces, workflow shells, and enterprise platforms.}
+\Description{A three-panel dashboard showing counts for the open-source and closed-source corpora, a bar chart of legacy open-source labels, and a horizontal bar chart of closed-product public archetypes.}
 \label{fig:corpus-overview}
 \end{figure*}
 
-\subsection{Empirical Profiles in the Contemporary Ecosystem}
-The unsupervised analysis serves a different purpose from the ladder itself. After specifying the ladder conceptually, we use clustering to characterize recurrent compass profiles that appear in contemporary open-source systems. Across $k=2$ to $k=7$, silhouette score peaks at $k=2$ ($0.373$), indicating that the ecology has a strong coarse split between low-authority, low-governance systems and higher-authority systems. We nevertheless report a five-profile view because it exposes the more policy-relevant internal differences within the higher-autonomy region, and that finer partition remains highly stable under repeated 80\% subsampling (mean ARI $=0.978$, SD $=0.011$, min $=0.958$). Figure~\ref{fig:oss-profiles} makes this tension visually legible: authority and spillover rise earlier and more sharply than mature watch or governance. In other words, the clustering provides an ecological cross-section, not a source of level definitions.
+Figure~\ref{fig:corpus-overview} shows the scale and asymmetry of the evidence base. The open-source corpus is dominated by applications (1,112 of 1,704; 65.3\%) and the released legacy rubric places 1,646 of 1,704 items (96.6\%) in the old L0--L2 band. The closed-source corpus is dominated by information copilots, execution surfaces, workflow shells, and enterprise platforms rather than openly unattended autonomous systems. This asymmetry is analytically useful: the public ecosystem reveals a wide gap between what developers expose as action surfaces and what institutions publicly disclose as governance infrastructure.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{oss-empirical-profiles.pdf}
-\caption{Empirical profiles in the open-source ecosystem. The heatmap visualizes the mean six-facet profile for each cluster, while the side bars show profile share. The key reading is that high authority and high spillover appear more readily than strong watch or governance.}
-\Description{A heatmap with five open-source profiles P0 through P4 and six compass facets across the columns, annotated with mean scores, alongside horizontal share bars for each profile.}
-\label{fig:oss-profiles}
-\end{figure*}
+\subsection{Open-Source Governance Gap}
+The clearest result from the open-source audit is a \textbf{governance gap}. Across all 1,704 projects, mean capability is 3.19 and mean authority is 2.79, but mean watch is only 0.67, mean trace is 1.80, and mean governance is 0.82. In other words, contemporary open-source agents accumulate power faster than they accumulate oversight, reconstructability, and institutional control.
 
-These profiles do not mechanically reproduce a scalar ladder, and they are not meant to. Instead, they expose the central tension in the ecosystem: capability and authority differentiate across profiles earlier and more sharply than watch and governance. The modal high-risk profile is P3, not P4---meaning that contemporary agent ecosystems more commonly produce powerful systems without commensurate governance than they produce mature governed autonomy. Even the most autonomous profile, P4, averages only $2.05$ on watch and $3.04$ on governance, well below what institution-level governance would require. This is precisely why the compass must remain separate from level assignment: high-autonomy systems with weak governance should be recognized as poorly governed high-autonomy deployments, not hidden by relabeling them as lower-autonomy systems.
+The tail behavior is more policy-relevant than the averages. Fully 617 projects (36.2\%) score authority $\geq 4$. Yet 1,374 projects (80.6\%) score governance $\leq 1$, 893 (52.4\%) score watch $=0$, and 814 (47.8\%) score trace $\leq 1$. Most importantly, 401 projects (23.5\%) combine authority $\geq 4$ with governance $\leq 1$, 436 (25.6\%) combine authority $\geq 4$ with watch $\leq 1$, and 132 (7.7\%) combine authority $\geq 4$, trace $\leq 1$, and governance $\leq 1$. These are precisely the combinations that create responsibility gaps: systems are granted consequential power without corresponding mechanisms for supervision, audit reconstruction, or institutional accountability.
 
-\subsection{Commercial Archetypes and Public Examples}
-Closed-source products are not treated as a second public ladder. Public product materials reveal visible surfaces more reliably than they reveal who really keeps watch, who really owns fallback, or where the operating envelope is enforced. We therefore use the closed-source corpus mainly as a set of public examples that ordinary readers already recognize: information copilots such as ChatGPT, Claude, and Gemini; execution surfaces such as model APIs and coding tools; delegated workflow products such as Deep Research and Amazon Q; and organizational platforms such as Bedrock and Azure OpenAI Service \cite{prodOpenAIChatGPT2026,prodAnthropicClaude2026,prodGoogleGemini2026,prodOpenAIOpenAIAPI2026,prodOpenAICodex2026,prodOpenAIDeepResearch2026,prodAmazonAmazonQ2026,prodAmazonAmazonBedrock2026,prodMicrosoftAzureOpenAIService2026}. Table~\ref{tab:commercial-archetypes} keeps these public surfaces legible for ordinary readers, but it does not replace responsibility-based level assignment.
+This finding changes how the corpus should be read. The goal is not to prove that a ladder exists by mining the data. The goal is to show that the current ecosystem routinely exposes authority before it provides the accountability substrate needed to justify higher-autonomy deployment. In FAccT terms, the empirical contribution is therefore an ecosystem-wide audit of a deployment externality, not a taxonomy discovery exercise.
+
+\subsection{High-Confidence Robustness}
+The same asymmetry holds under conservative filtering. In the 374-item high-confidence open-source subset, mean authority rises to 3.94 while mean governance remains only 2.03. Within that subset, 259 projects (69.3\%) still score authority $\geq 4$, 87 (23.3\%) combine authority $\geq 4$ with governance $\leq 1$, and 134 (35.8\%) combine authority $\geq 4$ with watch $\leq 1$. Restricting the analysis to higher-confidence cases therefore changes the magnitude of some summaries but not the core direction of the result: higher visible authority still outpaces stronger accountability infrastructure.
+
+\subsection{Closed-Source Defensive Packaging}
+Closed-source products are not treated as a second public L0--L5 ladder because public materials rarely reveal who truly owns running watch or fallback. They are instead audited as \emph{market surfaces}. Table~\ref{tab:commercial-archetypes} shows a clear pattern. Of the 53 closed-source products, 16 are execution surfaces, 16 are information copilots, 12 are delegated workflow products, 8 are organizational platforms, and only 1 is a public boundary probe.
 
 \begin{table*}[t]
-\caption{Commercial archetypes and public examples. Closed-source products are shown as recognizable market surfaces, not as a second autonomy ladder.}
+\caption{Closed-source commercial archetypes. These are public packaging categories rather than responsibility-based L-level assignments. The pattern is consistent with defensive product design: visible autonomy is usually mediated by explicit approval, bounded workflow shells, or enterprise control planes.}
 \label{tab:commercial-archetypes}
 \small
 \setlength{\tabcolsep}{5pt}
@@ -228,83 +227,75 @@ Closed-source products are not treated as a second public ladder. Public product
 \toprule
 Archetype & Count & Representative products & Public reading \\
 \midrule
-Information copilots & 16 & ChatGPT, Claude, Gemini, Kimi & Smart assistants that answer, search, summarize, and draft without clearly exposed production-grade fallback or governance layers. \\
-Execution surfaces & 16 & OpenAI API, Gemini API, Codex & Tooling and model surfaces for building execution, rather than finished autonomous business systems. \\
-Delegated workflow products & 12 & Deep Research, Amazon Q, Copilot Studio, AutoRAG & Task-taking products that expose visible delegation or managed execution inside bounded product workflows. \\
-Organizational platforms & 8 & Bedrock, Azure OpenAI Service, Qdrant, NVIDIA NIM & Deployment shells that package runtime, policy, and administrative control layers for organizations. \\
-Boundary probe & 1 & Operator & Broad actuation surface that is rhetorically close to autonomy, but still lacks documented institution-level governance. \\
+Information copilots & 16 & ChatGPT, Claude, Gemini, Kimi & Public-facing chat, search, and assistance surfaces that keep visible responsibility concentrated on the human operator. \\
+Execution surfaces & 16 & OpenAI API, Gemini API, Codex & Tools for building or invoking agentic behavior, not public claims of unattended deployment. \\
+Delegated workflow products & 12 & Deep Research, Amazon Q, Copilot Studio, AutoGLM & Task-taking products that keep autonomy inside bounded product workflows with explicit user or platform mediation. \\
+Organizational platforms & 8 & Bedrock, Azure OpenAI Service, watsonx.ai, NVIDIA NIM & Enterprise control planes that package runtime, policy, administration, and governance layers around lower-level agent capabilities. \\
+Boundary probe & 1 & Operator & A broad actuation surface that rhetorically approaches autonomy but still lacks public evidence of institution-level governance. \\
 \bottomrule
 \end{tabularx}
 \end{table*}
 
-\subsection{Why L5 Remains a Theoretical Endpoint}
-L5 is retained not as a rhetorical flourish but as the logical endpoint of the ladder. In the present formulation, L5 is not simply ``more capable L4.'' It denotes a regime in which open-ended or cross-domain work loops are no longer bounded by a narrow operating envelope and no longer depend on a task-level human fallback receiver in normal operation. At that point, accountability can no longer be represented only by local tool gating, logs, or UI checkpoints. It must be expressed through institutional role allocation, auditable governance processes, and durable normative constraints.
+The commercial distribution points to a different kind of gap. Public product surfaces heavily concentrate in chat, API, workflow, and platform categories because firms appear to constrain visible autonomy through approval-gated interfaces, bounded workflow shells, and enterprise mediation layers. This is not evidence that the underlying systems lack higher-autonomy potential. It is evidence that the market lacks trusted governance infrastructure for exposing that potential as unattended deployment. Salesforce's and Bessemer's maturity ladders both imagine higher-capability, multi-agent progression \cite{salesforce2025maturity,bessemer2025autonomy}; the current product distribution shows how cautiously firms package those capabilities when accountability transfer remains under-specified.
 
-Our corpus does not provide a public-evidence case that satisfies this standard. Some systems expose unusually broad actuation surfaces, but public documentation still describes productized execution surfaces rather than institutionally governed, open-ended automation. The open-source items with the most extreme raw scores are also frequently meta-artifacts---guides, skill collections, and showcase repositories---rather than deployed socio-technical systems. Retaining L5 is therefore theoretically necessary for framework completeness while remaining empirically conservative about current deployments. In this sense, a \emph{Lawful Agent Society} names the accountability regime required by the endpoint, not an empirical market category that already exists.
+\subsection{Why Empirical L3--L5 Remain Publicly Sparse}
+Under the revised standard, public evidence for L3+ must show more than powerful tools or multi-agent orchestration. It must show system-owned watch, explicit fallback design, and a governing boundary strong enough to support accountability transfer. Our corpus does not provide a public-evidence case that clearly satisfies this bar. Some systems expose broad actuation surfaces, but public documentation usually stops at productized workflows, approval-mediated delegation, or platform controls rather than demonstrating operational transfer of watch and fallback. Legacy raw labels that reached L3, L4, or L5 in earlier scoring artifacts therefore remain historical audit trails, not proof that the revised normative ladder is empirically populated.
 
-\subsection{Risk-Bounded Governance Interpretation}
+L5 is retained not as a rhetorical flourish but as the logical endpoint of the framework. It denotes a regime in which open-ended or cross-domain delegation no longer depends on a session-specific human fallback receiver in normal operation. At that point, accountability can no longer be represented only by local tool gating, logs, or UI checkpoints. It must be expressed through institutional role allocation, auditable governance process, and durable normative constraints.
+
+\section{Autonomy Review, Certification, and Policy Implications}
+\subsection{Autonomy Review and Certification Workflow}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{evidence-to-rating-workflow.pdf}
+\caption{Autonomy Review workflow. Public evidence is collected into a structured package, used to assign a nominal L0--L5 level, then scored on the Autonomy Compass to determine whether the deployment passes, conditionally passes, fails, or remains unrated. The workflow is designed as a certification blueprint rather than a one-off labeling exercise.}
+\Description{A workflow from evidence collection to ladder assignment, compass scoring, confidence handling, and deployment review.}
+\label{fig:validation-flow}
+\end{figure*}
+
+Figure~\ref{fig:validation-flow} shows the paper's governance blueprint. The workflow separates \textbf{nominal autonomy level} from \textbf{deployment eligibility}. That separation is the paper's core normative claim. A high-authority system with weak logging or ownership should not be relabeled as lower autonomy; it should fail or conditionally fail certification at its true autonomy level.
+
+We define Autonomy Review as a five-stage certification process:
+\begin{enumerate}[leftmargin=*]
+  \item Scope the target system and its operating envelope, including tools, permissions, data domains, user populations, and failure-sensitive actions.
+  \item Collect an evidence package: tool inventory, IAM or authorization mapping, oversight policy, audit-log schema, threat model, incident response plan, and accountable-owner record.
+  \item Assign a nominal L0--L5 level from the five-question rule.
+  \item Score the Autonomy Compass and apply deployment gates. In this paper's default policy, \textbf{Trace $< 3$ disqualifies L3+ certification}; governance weakness can likewise trigger failure or conditional pass even when nominal autonomy is higher.
+  \item Issue a decision---pass, conditional pass, fail, or unrated---with conditions, expiry date, and recertification triggers tied to model, tool, authority, or governance changes.
+\end{enumerate}
+
+This design draws directly from the AI-audit literature's move toward explicit criteria, procedural assurance, and third-party oversight \cite{raji2022outsider,lam2024assurance}. It also operationalizes the practical distinction between transparency claims and accountable deployment.
+
+\subsection{Risk-Bounded Governance Gates}
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{risk-bounded-governance.pdf}
-\caption{Risk-bounded governance matrix. As authority and domain risk rise together, acceptable deployment increasingly depends on stronger watch, trace, rollback, and formal governance.}
+\caption{Risk-bounded governance matrix. As authority and domain risk rise together, acceptable deployment depends on stronger watch, trace, rollback, and formal governance. The matrix should be read as a deployment gate, not a descriptive heatmap.}
 \Description{A three-by-three governance matrix with authority on the horizontal axis and domain risk on the vertical axis, showing increasing control requirements from low-risk low-authority cells to high-risk high-authority cells.}
 \label{fig:risk-governance}
 \end{figure}
 
-The central pattern revealed by this matrix is \emph{mismatch risk}: systems that combine high authority with insufficient oversight and traceability face disproportionate exposure to both security vulnerabilities and regulatory non-compliance \cite{owasp2025,injecagent2024,euai2024,nist2023airmf}.
+Figure~\ref{fig:risk-governance} turns the audit into a deployment rule. The key pattern is \emph{mismatch risk}: once authority and domain sensitivity rise together, weak oversight or weak traceability become unacceptable. This is both a security claim and a governance claim. Tool-integrated agents with underdeveloped logs, rollback paths, or ownership records are disproportionately exposed to prompt injection, data exfiltration, and unverifiable incident response \cite{owasp2025,injecagent2024}. They are also increasingly misaligned with emerging record-keeping and risk-management expectations \cite{euai2024,nist2023airmf}.
 
-\subsection{Assessment and Validation Logic}
-Figure~\ref{fig:ladder} summarizes the central logic of the paper. Ladder assignment comes first and is driven by the five-question rule, not by clustering and not by an aggregate diagnostic score. The compass is applied afterward to explain where a deployment is strong or weak, and clustering is used later only to describe recurring ecosystem profiles.
+\subsection{Regulatory and Institutional Alignment}
+The certification workflow is intentionally written to be legible to policymakers, internal governance teams, and third-party auditors. EU AI Act Article 12 elevates automatic logging and record-keeping for high-risk AI systems \cite{euai2024}; in our framework, that maps directly onto traceability as a deployment gate rather than an optional dashboard feature. NIST AI RMF frames governance as a lifecycle function that must persist across design, deployment, monitoring, and incident response \cite{nist2023airmf}; in our framework, that maps onto governance evidence, named accountable ownership, and recertification triggers. W3C PROV-DM and ISO standards provide technical and organizational anchors for how those controls can be implemented in practice \cite{w3cprov2013,iso42001,iso23894}.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{evidence-to-rating-workflow.pdf}
-\caption{Evidence-to-rating workflow. Each system is assessed through public evidence collection, six-facet compass coding, provisional ladder assignment, confidence tagging, expert adjudication, and autonomy review.}
-\Description{A six-step workflow from public evidence collection through compass coding, provisional ladder assignment, confidence tagging, expert adjudication, and autonomy review.}
-\label{fig:validation-flow}
-\end{figure*}
-
-Figure~\ref{fig:validation-flow} shows the intended evidence-to-rating path for the framework. Because the ladder is meant to become a shared deployment language rather than a one-off corpus description, future work must tighten expert adjudication, agreement measurement, threshold stability, and confidence handling. The present paper contributes the conceptual ladder, the diagnostic compass, the released corpus, and the first ecosystem-wide description.
-
-\section{Discussion}
-\subsection{Why the Ladder and the Compass Must Be Separated}
-In agent systems, autonomy level is the degree of responsibility transfer over task execution, context monitoring, fallback, and operating-domain compliance---not a synonym for model capability and not a proxy for governance quality. This separation matters because the same nominal level can contain both well-governed and poorly governed systems. A deployment with broad authority and weak oversight should not be relabeled as lower autonomy; it should be recognized as a high-autonomy deployment with insufficient governance.
-
-The corpus makes this distinction concrete. The open-source profiles show that high-authority regions of the design space split into different governance conditions: P3 is the modal high-risk, low-governance regime, whereas P4 adds stronger provenance and ownership signals without reaching institution-level governance. On the commercial side, familiar products appear under very different public archetypes---from information copilots to workflow products to organizational platforms---because responsibility transfer and operating context differ. The value of the Autonomy Compass is therefore diagnostic: it tells us whether a deployment at a given level is governable and reviewable, not what the level itself is.
-
-\subsection{HCI Design Implications by Level}
-The corpus suggests that the central HCI challenge is not whether an agent is capable, but whether its control surfaces scale with its authority. This finding is consistent with classic results on out-of-the-loop risk, vigilance degradation, and intervention design in human--automation systems \cite{parasuraman2000,endsley2017,amershi2019}. We derive four design implications from the profile-level and product-level results:
-\begin{enumerate}[leftmargin=*,label=\arabic*)]
-  \item \textbf{L2 systems should externalize plan state, tool scope, and pending side effects.} The open-source corpus is dominated by goal-directed execution systems in which users remain in a high-end assistant role and must repeatedly repair or redirect agent behavior. Interfaces at this level should therefore display the current subgoal, active tool permissions, and the next irreversible action before execution. Without these cues, users default to shallow monitoring and post hoc correction.
-  \item \textbf{L3 systems need interrupt, sign-off, and rollback as first-class interaction primitives.} The P3 profile constitutes the modal high-risk region of the corpus: authority and blast radius rise sharply while oversight lags behind. At this level, ``human-in-the-loop'' cannot reduce to a single approval button. It must entail consequence-aware checkpoints, fast pause and veto controls, and a visible rollback path tied to concrete state changes.
-  \item \textbf{L4 systems require dual interfaces for operators and governors.} Unattended business systems are not managed by a single user role. They require an operator-facing execution view for task progress and exception handling, alongside an admin-facing policy and provenance view for boundary setting, audit, and periodic review. The organizational platforms in the corpus move in this direction by combining runtime orchestration with administrative control surfaces.
-  \item \textbf{L5 elevates governance itself to an HCI surface.} If future systems approach full automation, the relevant interface extends beyond task-level interaction to encompass multi-stakeholder governance: role allocation, accountability paths, appeal and override channels, and institutional obligations. This forward-looking requirement is the reason we retain L5---the \emph{Lawful Agent Society}---in the framework even though the present corpus does not instantiate it.
-\end{enumerate}
-
-\subsection{Autonomy Review}
-We define Autonomy Review as a deployment-facing rating workflow that separates \textbf{nominal ladder level} from \textbf{governance sufficiency at that level}. The workflow has five stages:
-\begin{enumerate}[leftmargin=*]
-  \item Scope the target system and its operating envelope.
-  \item Collect the evidence package, including tool inventory, IAM mapping, oversight policy, audit-log schema, threat model, and ownership records.
-  \item Assign an L0--L5 level from the five-question rule.
-  \item Score the Autonomy Compass to evaluate whether the deployment is adequately controlled for operation at that level, and issue a decision: pass, conditional pass, fail, or unrated, together with conditions, expiry, and review triggers.
-  \item Reassess on major model, tool, authority, or governance changes, or on a scheduled recertification cycle.
-\end{enumerate}
-
-This separation is important. A poorly governed high-autonomy system should not be relabeled as a lower-autonomy system; it should be recognized as a high-autonomy deployment that fails, or only conditionally passes, review at that level. The workflow aligns with NIST AI RMF functions and can be operationalized within ISO/IEC AI management controls \cite{nist2023airmf,iso42001,iso23894}.
+The larger implication is that a normative autonomy ladder can serve as shared infrastructure across technical, legal, and organizational audiences. It gives product teams a language for system design, gives auditors a language for evidence collection, and gives regulators a language for distinguishing mere capability claims from accountable deployment claims.
 
 \section{Limitations and Threats to Validity}
 \begin{itemize}[leftmargin=*]
-  \item \textbf{Public-evidence bias:} all ratings rely on externally available documentation, which may under-report internal mitigations, failure modes, or governance mechanisms that vendors implement but do not disclose.
-  \item \textbf{Validation status:} the paper defines the ladder conceptually and provides profile and stability analysis, but the full validation program in Figure~\ref{fig:validation-flow}---anchored exemplars, Delphi calibration, held-out multi-rater agreement, threshold sensitivity, and ordinal boundary modeling---remains future work because the released artifact preserves consensus ratings rather than complete pre-consensus worksheets.
-  \item \textbf{Open-source boundary noise:} the star-and-metadata filter captures adjacent resources---benchmarks, prompt collections, and coordination layers---in addition to deployable agents. We retain this inclusive boundary because public ecosystems blur these categories, but it likely inflates L0--L1 counts.
-  \item \textbf{Product-form anchoring:} the closed-source corpus is strongest as evidence about how the market packages agentic capability for public audiences. It is not a substitute for responsibility-based level assignment.
+  \item \textbf{Public-evidence bias:} all ratings rely on externally available documentation, which may under-report internal mitigations, fallback logic, or governance mechanisms that vendors implement but do not disclose.
+  \item \textbf{Released-artifact limits:} the dataset preserves consensus scores, evidence links, and confidence tags, but not complete pre-consensus worksheets. We therefore cannot report the full inter-rater reliability program that a mature certification standard would require.
+  \item \textbf{Open-source boundary noise:} the star-and-metadata filter captures adjacent artifacts such as skill repositories, prompt collections, tutorials, and coordination layers in addition to deployable agents. This likely inflates lower-band counts, although the accountability-gap findings remain directionally stable in the high-confidence subset.
+  \item \textbf{Closed-source surface inference:} the commercial analysis is strongest as evidence about product packaging and approval surfaces, not as proof of underlying runtime responsibility transfer.
   \item \textbf{Configuration sensitivity:} an L-level is a property of a specific deployed configuration, not of a framework name. The same framework can occupy different levels depending on how it is configured and deployed in practice.
-  \item \textbf{Regional and market coverage:} the closed-source corpus is purposive rather than exhaustive and over-represents US-facing products relative to other regions, which may limit the generalizability of cross-regional comparisons.
+  \item \textbf{Standardization status:} the paper proposes a normative framework and certification blueprint, not an already ratified industry standard. External validation, multi-rater governance, and institutional adoption remain future work.
 \end{itemize}
 
 \section{Conclusion}
-We provide a CHI-ready public language and review blueprint for agent autonomy. In this formulation, the Autonomy Ladder classifies responsibility transfer over execution, running watch, fallback, and operating-envelope compliance, while the Autonomy Compass diagnoses whether a deployment at that level is adequately controlled, visible, and governable. A cross-ecosystem survey of 1,704 open-source projects and 53 closed products shows that current systems cluster heavily in human-led and weakly governed regions of the design space, even when authority and actuation breadth increase. This reinforces the central claim that trustworthy agentic autonomy is not a model-only property; it is a socio-technical outcome produced by responsibility allocation, authority boundaries, human oversight design, and durable governance infrastructure. L5 is therefore retained as the ladder's full-automation endpoint: a \emph{Lawful Agent Society} remains theoretically necessary even when it is not yet an observed product class.
+This paper reframes AI-agent maturity as an accountability problem. To our knowledge, it is the first deployment-facing L0--L5 normative autonomy framework for AI agents organized around responsibility transfer rather than capability alone. The ladder classifies where execution, watch, fallback, and governing boundary reside; the Autonomy Compass audits whether a system at that level is actually visible, interruptible, reconstructable, and institutionally governed; and the certification workflow turns those distinctions into actionable deployment decisions.
+
+The ecosystem audit of 1,757 systems shows why this reframing is necessary. In both open-source and commercial settings, operational power is expanding faster than the accountability infrastructure needed to justify it. Open-source projects routinely expose high authority with weak governance. Closed-source firms publicly package agentic functionality inside approval-gated and platform-mediated shells, suggesting that governance infrastructure, not capability alone, is the current bottleneck. The practical implication is straightforward: the path to higher-autonomy AI agents is not just better models. It is better responsibility allocation, better traceability, and better institutional governance.
 
 \begin{acks}
 This manuscript is prepared as a submission draft. Funding acknowledgments and institutional approval statements will be finalized in the camera-ready stage.
@@ -314,9 +305,10 @@ This manuscript is prepared as a submission draft. Funding acknowledgments and i
 \appendix
 
 \section{Survey Corpora: Named Exemplars and Product Inventory}
-The closed-product corpus is fully enumerated below. Because the open-source corpus contains 1,704 rated projects, the appendix reports representative named exemplars while the full machine-readable inventory is preserved in the survey artifacts. For open-source exemplars, we report the empirical profile ID alongside the original threshold-based raw label retained in the released dataset. These legacy raw labels are included for auditability; they should not be read as proof that the revised framework observes empirical L5 deployments. For closed products, the listed surface tags are audit artifacts about market packaging rather than direct responsibility-based ladder assignments.
+The closed-product corpus is fully enumerated below. Because the open-source corpus contains 1,704 rated projects, the appendix reports representative named exemplars while the full machine-readable inventory is preserved in the survey artifacts. For open-source exemplars, we retain legacy exploratory profile IDs and original raw labels solely as audit trails from earlier versions of the rubric. They are preserved for reproducibility and should not be read as proof that the revised normative ladder empirically observes L3--L5 deployments. For closed products, the listed surface tags describe public packaging rather than direct responsibility-based ladder assignments.
+
 \begin{table*}[t]
-\caption{Representative open-source exemplars from lower and middle empirical profiles. Legacy raw labels are shown as audit trails from the original rubric.}
+\caption{Representative open-source exemplars from legacy lower and middle exploratory profiles. Legacy raw labels are retained as audit trails rather than as evidence that the revised normative ladder is empirically populated.}
 \label{tab:oss-exemplars-1}
 \scriptsize
 \begin{tabularx}{\textwidth}{p{0.07\textwidth}p{0.10\textwidth}p{0.25\textwidth}p{0.09\textwidth}p{0.08\textwidth}X}
@@ -339,7 +331,7 @@ P3 & L2 & Significant-Gravitas/AutoGPT~\cite{repoSignificantGravitasAutoGPT2026}
 \end{table*}
 
 \begin{table*}[t]
-\caption{Representative open-source exemplars from the highest empirical profile. Legacy L5 raw labels do not imply observed empirical L5 deployments in the revised framework.}
+\caption{Representative open-source exemplars from the highest legacy exploratory profile. Legacy L3--L5 raw labels do not imply observed empirical L3--L5 deployments under the revised framework.}
 \label{tab:oss-exemplars-2}
 \scriptsize
 \begin{tabularx}{\textwidth}{p{0.07\textwidth}p{0.10\textwidth}p{0.25\textwidth}p{0.09\textwidth}p{0.08\textwidth}X}
@@ -360,7 +352,7 @@ P4 & L5 & vxcontrol/pentagi~\cite{repoVxcontrolPentagi2026} & application & 9,08
 \end{table*}
 
 \begin{table*}[t]
-\caption{Closed-source product inventory from Canada and the European Union. Surface tags are retained as audit artifacts of public packaging.}
+\caption{Closed-source product inventory from Canada and the European Union. Surface tags are retained as public packaging audit artifacts rather than responsibility-based autonomy levels.}
 \label{tab:closed-inventory-ca-eu}
 \scriptsize
 \begin{tabularx}{\textwidth}{p{0.08\textwidth}p{0.14\textwidth}p{0.32\textwidth}p{0.16\textwidth}p{0.08\textwidth}}
@@ -380,7 +372,7 @@ EU & Mistral & Mistral Agents API~\cite{prodMistralMistralAgentsAPI2026} & agent
 \end{table*}
 
 \begin{table*}[t]
-\caption{Closed-source product inventory from China. Surface tags are retained as audit artifacts of public packaging.}
+\caption{Closed-source product inventory from China. Surface tags are retained as public packaging audit artifacts rather than responsibility-based autonomy levels.}
 \label{tab:closed-inventory-cn}
 \scriptsize
 \begin{tabularx}{\textwidth}{p{0.14\textwidth}p{0.32\textwidth}p{0.16\textwidth}p{0.08\textwidth}X}
@@ -409,7 +401,7 @@ Zhipu AI & GLM API~\cite{prodZhipuAIGLMAPI2026} & model\_api & A2 & API-facing p
 \end{table*}
 
 \begin{table*}[t]
-\caption{Closed-source product inventory from the United States (information copilots and execution surfaces).}
+\caption{Closed-source product inventory from the United States (information copilots and execution surfaces). Surface tags are retained as public packaging audit artifacts rather than responsibility-based autonomy levels.}
 \label{tab:closed-inventory-us-1}
 \scriptsize
 \begin{tabularx}{\textwidth}{p{0.14\textwidth}p{0.32\textwidth}p{0.16\textwidth}p{0.08\textwidth}X}
@@ -435,7 +427,7 @@ xAI & xAI API~\cite{prodXAIXAIAPI2026} & model\_api & A2 & API-facing product su
 \end{table*}
 
 \begin{table*}[t]
-\caption{Closed-source product inventory from the United States (workflow, platform, and boundary-probe surfaces).}
+\caption{Closed-source product inventory from the United States (workflow, platform, and boundary-probe surfaces). Surface tags are retained as public packaging audit artifacts rather than responsibility-based autonomy levels.}
 \label{tab:closed-inventory-us-2}
 \scriptsize
 \begin{tabularx}{\textwidth}{p{0.14\textwidth}p{0.32\textwidth}p{0.16\textwidth}p{0.08\textwidth}X}
@@ -474,17 +466,17 @@ S3 (Governance + auditability):
 (governance OR auditability OR traceability OR provenance OR "audit log*" OR "record-keeping")
 AND (enterprise OR "production" OR deployment OR "workflow automation")
 
-S4 (Enterprise maturity / rating):
-(maturity OR "maturity model" OR rating OR certification OR "automation rating")
-AND (enterprise OR organization OR "business process")
+S4 (Commercial maturity / certification):
+(maturity OR "maturity model" OR certification OR rating OR "autonomy level")
+AND (agent* OR enterprise OR organization OR "business process")
 
 S5 (Agent security / prompt injection):
 ("prompt injection" OR "indirect prompt injection" OR "tool-integrated" OR "excessive agency")
 AND (agent* OR autonomy OR tool*)
 
-S6 (Standards/regulation alignment):
-("AI risk management" OR "AI management system" OR "risk framework")
-AND (NIST OR "AI RMF" OR ISO OR "EU AI Act" OR "record-keeping")
+S6 (Standards / regulation alignment):
+("AI risk management" OR "AI management system" OR "assurance audit" OR "record-keeping")
+AND (NIST OR "AI RMF" OR ISO OR "EU AI Act" OR accountability)
 \end{lstlisting}
 
 \section{Coding Sheet Template}
@@ -550,6 +542,9 @@ Evidence package checklist:
 - Threat model + security testing evidence
 - Incident response + monitoring plan
 - Recertification triggers
+Gating rules:
+- Trace < 3 => not eligible for L3+ certification
+- Governance weakness => conditional pass or fail even if nominal level is higher
 
 Decision:
 - Pass / Conditional pass / Fail / Unrated
