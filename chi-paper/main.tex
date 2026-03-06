@@ -48,9 +48,9 @@
 \begin{document}
 
 \begin{abstract}
-AI systems are evolving from passive question-answering tools into autonomous agents that plan multi-step workflows, invoke external tools, and modify real-world state across personal, organizational, and public-sector settings. Because agent actions can trigger irreversible side effects, autonomy becomes a deployment property that must be characterized along multiple dimensions---capability, authority boundaries, oversight design, traceability, and accountable ownership---rather than by model capability alone. We present A2T, a six-axis Autonomy and Accountability Taxonomy for agent-system deployments, and apply it to a public-evidence corpus of 1,704 open-source projects and 53 closed-source products.
+AI systems are evolving from passive question-answering tools into autonomous agents that plan multi-step workflows, invoke external tools, and modify real-world state across personal, organizational, and public-sector settings. Because agent actions can trigger irreversible side effects, autonomy becomes a deployment property that must be characterized along multiple dimensions---capability, authority boundaries, oversight design, traceability, and accountable ownership---rather than by model capability alone. We present A2T, a six-axis Autonomy and Accountability Taxonomy for agent-system deployments, and analyze a public-evidence corpus of 1,704 open-source projects and 53 closed-source products.
 
-Unsupervised clustering of the 1,704 open-source A2T vectors reveals five recurrent autonomy profiles, ranging from read-mostly reference artifacts to high-authority agent stacks that still lack commensurate institutional governance. These empirical profiles ground the observed portion of a complete L0--L5 autonomy framework and expose a persistent structural gap: authority and risk scale faster than oversight and governance across all profiles. Closed-source products exhibit a complementary product ladder from A0 chat assistants to A4 enterprise platforms. We retain \textbf{L5}---institutionally governed full automation---as the theoretical endpoint of the framework, but no system in our corpus meets the institutional governance conditions required for classification at this level.
+We define the L0--L5 levels analytically, by responsibility transfer over the Business-State Task (BST), Context and Event Detection and Response (CEDR), fallback ownership, and Agent Operational Design Domain (A-ODD). We then use A2T as a six-axis diagnostic vector for governance sufficiency and certifiability within a level, rather than as the level definition itself. Across the corpus, we use this framework to characterize current deployments and identify recurrent design profiles, while closed-source products are read through a complementary product-surface ladder from A0 chat assistants to A4 enterprise platforms. Exploratory clustering is used to describe how contemporary systems populate the A2T design space; it does not generate the L0--L5 taxonomy. The corpus exposes a persistent governance gap: authority and risk rise faster than oversight and governance, while no observed system satisfies the institutional conditions required for an empirical L5 case.
 \end{abstract}
 
 \keywords{agent systems, AI systems, levels of automation, autonomy levels, human-in-the-loop, governance, auditability}
@@ -90,15 +90,17 @@ Unsupervised clustering of the 1,704 open-source A2T vectors reveals five recurr
 \section{Introduction}
 AI systems are shifting from advisory interfaces that only generate text to agent systems that execute tool-mediated actions and modify external state. This transition broadens utility but simultaneously introduces operational risk: an incorrect plan or tool invocation can now trigger irreversible real-world consequences. Autonomy is therefore not merely a model capability; it is a deployment property jointly determined by capability, authority boundaries, oversight design, and accountability mechanisms \cite{parasuraman2000,endsley2017,openai2023governing,cihon2025autonomy}.
 
-We frame operational autonomy levels as a deployment-facing classification that captures three facets: how much of a system's Business-State Task (BST)---the perception, reasoning, tool-use, and write actions required to change real-world or digital state---is automated; under what operating-domain constraints (Agent Operational Design Domain, A-ODD); and under what responsibility-transfer and fallback mechanisms. Rather than deriving these levels from top-down heuristics alone, we investigate what autonomy structures empirically emerge from a large cross-ecosystem corpus.
+We adapt the logic of driving automation levels to agent systems: levels are assigned by responsibility transfer under a bounded operational design domain, not by model capability alone \cite{sae2021j3016}. In agent systems, autonomy level is the degree of responsibility transfer over task execution, context monitoring, fallback, and operating-domain compliance---not a synonym for model capability, and not a proxy for governance quality. The central questions therefore become who performs the Business-State Task (BST), who owns Context and Event Detection and Response (CEDR) during execution, who owns fallback and recovery responsibility when uncertainty or failure occurs, and how wide the Agent Operational Design Domain (A-ODD) is.
+
+A2T plays a different role. It diagnoses whether a deployment at its assigned level is adequately controlled, auditable, and governable. The same nominal level can therefore contain both well-governed and poorly governed systems. Rather than deriving the taxonomy from clustering, we define the levels analytically and use the corpus to stress-test how current systems populate the framework and where governance gaps concentrate.
 
 This paper makes the following contributions:
 \begin{enumerate}[leftmargin=*,label=\arabic*)]
-  \item \textbf{A2T}, a six-axis taxonomy for measuring autonomy and accountability in agent-system deployments.
-  \item A \textbf{machine-readable public-evidence corpus} of 1,704 open-source projects and 53 named closed-source products, with evidence links and autonomy ratings intended as a research baseline for the agent ecosystem.
-  \item A \textbf{data-driven analysis} revealing five recurrent autonomy profiles in the open-source A2T space and a complementary commercial product ladder from A0 chat assistants to A4 enterprise platforms.
-  \item A complete \textbf{L0--L5 framework} in which L0--L4 describe currently observed deployments and \textbf{L5} remains a theoretical full-automation endpoint governed by institutional and normative constraints that extend beyond technical guardrails alone.
-  \item \textbf{HCI design implications} for interruptibility, rollback, provenance visibility, and governance interfaces in high-authority agent systems.
+  \item A deployment-facing \textbf{L0--L5 framework} for agent systems, adapted from the logic of automation levels in safety-critical systems and defined by responsibility transfer over BST, CEDR, fallback ownership, and A-ODD.
+  \item \textbf{A2T}, a six-axis diagnostic taxonomy for evaluating whether a deployment is adequately controlled, auditable, and governable at its assigned autonomy level.
+  \item A \textbf{machine-readable public-evidence corpus} of 1,704 open-source projects and 53 named products, with evidence links, confidence tags, A2T vectors, and released annotation artifacts intended as a research baseline for the agent ecosystem.
+  \item An \textbf{empirical analysis} showing how current systems populate the framework, including recurrent A2T profiles in open-source systems and a persistent governance gap at higher-autonomy deployments.
+  \item A deployment-facing \textbf{certification workflow (ASAC)} that separates nominal autonomy level from governance sufficiency at that level.
 \end{enumerate}
 
 \section{Related Work}
@@ -143,13 +145,15 @@ Because several databases require institutional access, we separate reproducibil
 \subsection{Public-Evidence Survey Corpus}
 In parallel with the literature review, we constructed two public-evidence survey corpora (snapshot date: 2026-03-06) to ground the taxonomy in contemporary systems. The open-source corpus contains 1,704 GitHub projects with at least 500 stars whose repository metadata and public materials identify them as agent-related frameworks or applications. The closed-source corpus contains 53 named products from 22 companies spanning the United States, China, the European Union, and Canada. The unit of analysis for closed-source entries is the product rather than the firm, because a single vendor may simultaneously offer an A0 chat assistant, an A2 API, an A3 workflow product, and an A4 enterprise platform.
 
-Open-source items were rated on the full six-axis A2T vector. Closed-source products were rated on a coarser A0--A5 product ladder derived from public product packaging, authority surface, and documented operating scope; this coarser scale is necessary because external documentation reveals product form more reliably than internal orchestration details. Across both corpora, evidence was restricted to official product pages, documentation, governance and security pages, and repository materials available at snapshot time.
+Open-source items were rated on the full six-axis A2T vector. Closed-source products were rated on a coarser A0--A5 product-surface ladder derived from public product packaging, authority surface, and documented operating scope; this coarser scale is necessary because external documentation reveals product form more reliably than internal responsibility transfer, CEDR ownership, and fallback design. These A-levels are therefore not substitutes for the L-level framework. Across both corpora, evidence was restricted to official product pages, documentation, governance and security pages, and repository materials available at snapshot time.
 
-\subsection{Coding and Synthesis}
-We combine thematic synthesis with structured coding. Each open-source item is coded on capability, authority, oversight, traceability, risk, and governance indicators; each closed-source product receives a coarse product-tier code and an evidence summary. The released survey artifacts preserve one consensus score per item, evidence URLs, and an item-level confidence tag. They do not, however, preserve parallel pre-consensus rating sheets; we therefore do not report inter-rater reliability statistics and avoid overstating reliability claims. Instead, we ensure corpus auditability through explicit evidence links and test whether substantive findings persist under both confidence filtering and unsupervised structure analysis.
+\subsection{Coding, Level Logic, and Synthesis}
+We separate two judgments in the revised framework. First, the L-level is defined analytically by responsibility transfer over BST, CEDR, fallback ownership, and A-ODD breadth. Second, A2T scores diagnose whether a deployment at that level is adequately controlled, auditable, and governable. The same nominal level can therefore contain both well-governed and poorly governed systems.
 
-\subsection{Exploratory Structure Analysis}
-To assess whether contemporary agent systems form recurring autonomy structures beyond what top-down thresholding would impose, we conducted unsupervised analyses on the 1,704 open-source A2T vectors. We applied $k$-means as an exploratory partitioning method on the shared 0--5 ordinal scale, evaluating solutions from $k=2$ to $k=7$ using silhouette score, Calinski--Harabasz index, and Davies--Bouldin index. Because the axes are ordinal, we also ran average-linkage agglomerative clustering with Manhattan distance as a sensitivity check. We report the five-profile solution as the most interpretable fine-grained partition and estimate its stability through repeated 80\% subsampling, measuring agreement with the base partition via the adjusted Rand index (ARI).
+The released survey artifacts preserve one consensus score per item, evidence URLs, an item-level confidence tag, and previously released raw labels or product-surface tiers. They do not preserve parallel pre-consensus rating sheets or intermediate BST/CEDR worksheets. We therefore do not report inter-rater reliability statistics and avoid overstating the present corpus as a fully calibrated benchmark. Instead, we make the corpus auditable through explicit evidence links and use confidence filtering plus unsupervised profile analysis to characterize recurring patterns and robustness.
+
+\subsection{Exploratory A2T Profile Analysis}
+After defining the level logic analytically, we use unsupervised analysis for a different purpose: to characterize recurrent A2T profiles that appear in contemporary agent systems. We conduct this analysis on the 1,704 open-source A2T vectors because the closed-source corpus exposes product-surface tiers rather than full six-axis vectors. We apply $k$-means as an exploratory partitioning method on the shared 0--5 ordinal scale, evaluating solutions from $k=2$ to $k=7$ using silhouette score, Calinski--Harabasz index, and Davies--Bouldin index. Because the axes are ordinal, we also run average-linkage agglomerative clustering with Manhattan distance as a sensitivity check. We report the five-profile solution as the most interpretable fine-grained partition and estimate its stability through repeated 80\% subsampling, measuring agreement with the base partition via the adjusted Rand index (ARI).
 
 \subsection{A2T Definition}
 We define the measurement vector as:
@@ -177,32 +181,38 @@ G & Governance / Org Form & Named ownership, monitoring and incident response, r
 \end{table*}
 
 \subsection{Operational Mapping}
-A2T provides fine-grained measurement; the autonomy levels provide a communicable shorthand for deployment decisions. We define a system's \textbf{Business-State Task (BST)} as the sequence of perception, reasoning, tool-use, and write actions required to change real-world or digital state, and define the \textbf{Agent Operational Design Domain (A-ODD)} as the bounded set of tools, permissions, data domains, policies, and operating constraints under which an agent may execute BSTs.
+A2T provides diagnostic detail, but the autonomy level is assigned from responsibility transfer rather than from an aggregate A2T score. We define a system's \textbf{Business-State Task (BST)} as the end-to-end perception, reasoning, tool use, and state-changing actions required to complete a real-world or digital task. We define \textbf{Context and Event Detection and Response (CEDR)} as the monitoring of task-relevant context, failures, policy violations, tool errors, user interventions, and external events during execution, together with the selection of an appropriate response. We define the \textbf{Agent Operational Design Domain (A-ODD)} as the bounded set of tools, permissions, data domains, policies, environments, and task conditions under which the system is permitted to execute BSTs. Finally, we define a \textbf{Minimal Business-Risk Condition (MBRC)} as a safe degraded state that the system can reach without causing further business, legal, financial, or security harm, for example by pausing execution, freezing credentials, preserving rollback artifacts, reverting drafts, switching to read-only mode, or escalating to a human owner.
 
-We use the open-source profiles and the closed-source product ladder to ground the empirically observed portion of a complete L0--L5 framework. \textbf{L5} is reserved for institutionally governed full automation: a theoretical endpoint at which autonomy is constrained primarily by institutional roles, accountable governance, and normative process rather than by technical guardrails alone \cite{sae2021j3016}. We use the term \emph{Lawful Agent Society} as a shorthand for the socio-technical condition that L5 represents, not as a claim that such systems exist today.
+The L0--L5 levels are assigned by who performs BST, who owns CEDR, who owns fallback, and how bounded the A-ODD is. A2T then characterizes whether a system deployed at that level has sufficient oversight, traceability, and governance to justify certification or conditional deployment. In other words, L-levels classify the degree of responsibility transfer in the deployment, whereas A2T scores characterize whether the deployment is adequately controlled, auditable, and governable at that level. The same nominal level can therefore contain both well-governed and poorly governed systems. We reserve \textbf{L5} for institutionally governed full automation and use \emph{Lawful Agent Society} as shorthand for the socio-technical condition represented by that theoretical endpoint, not as a claim that such systems are already deployed today.
 
 \section{Results}
-\subsection{Operational Levels and Theoretical Endpoint}
+\subsection{Operational Levels as Responsibility Transfer}
 \begin{table*}[t]
-\caption{Complete L0--L5 framework, with L5 retained as a theoretical endpoint.}
+\caption{L0--L5 framework defined by responsibility transfer, with L5 retained as the theoretical endpoint.}
 \label{tab:l-levels}
-\small
-\begin{tabularx}{\textwidth}{p{0.10\textwidth}p{0.20\textwidth}X p{0.22\textwidth}}
+\scriptsize
+\begin{tabularx}{\textwidth}{p{0.07\textwidth}p{0.13\textwidth}p{0.13\textwidth}p{0.12\textwidth}p{0.12\textwidth}p{0.13\textwidth}X}
 \toprule
-Level & Short name & Minimum gating rules (sufficient conditions) & Typical HCI posture \\
+Level & Short name & BST coverage & Who owns CEDR? & Who owns fallback? & A-ODD condition & Canonical interpretation \\
 \midrule
-L0 & Reference / read-mostly interaction & No production write authority; automation remains advisory, documentary, or observational. & Assistant as reference; user remains fully responsible for state change. \\
-L1 & Bounded automation utility & Deterministic or low-authority automation with limited side effects and light logging. & Automation as macro; user supervises exceptions and tool binding. \\
-L2 & Tool-using orchestration & Multi-step tool use within bounded scope; side effects exist but remain locally contained. & Co-pilot mode; user repeatedly steers plans, permissions, and corrections. \\
-L3 & High-authority supervised agent & Broad side effects or production write authority; interruptibility, approval, and rollback become mandatory. & Human sign-off becomes a governance checkpoint rather than an optional UI convenience. \\
-L4 & Governed autonomous subsystem & High capability and high authority inside an explicit A-ODD with structured provenance, monitoring, and accountable ownership. & Unattended execution inside policy fences, with both operator-facing and admin-facing control surfaces. \\
-L5 & Institutionally governed full automation (theoretical endpoint) & Open-ended, cross-domain autonomy whose effective constraints are institutional roles, accountable governance, and normative process beyond technical guardrails. & Multi-stakeholder governance interface; part of the complete theoretical framework, but not observed as an empirical deployment category in this corpus. \\
+L0 & Reference / no automation & No autonomous external state change & Human & Human & Not applicable & Read-only or advisory assistance. \\
+L1 & Assistance automation & Isolated bounded actions or deterministic macros & Human & Human immediately & Narrow tool or action scope & Automation assists but does not manage task execution. \\
+L2 & Partial task automation & Multi-step bounded workflow or partial BST automation & Human continuously & Human immediately & Bounded, sometimes implicit & System acts, but the human remains responsible for monitoring the execution context. \\
+L3 & Conditional agent automation & Entire task instance can be executed within an explicit A-ODD & System within A-ODD & Human on request or takeover ready & Explicit and bounded & System executes and monitors in-domain, but expects a human fallback receiver. \\
+L4 & High automation within A-ODD & Entire task instance can be executed within an explicit A-ODD & System within A-ODD & System reaches MBRC without immediate human intervention & Explicit and bounded & Governed autonomous subsystem. \\
+L5 & Institutionally governed full automation & Cross-domain or open-ended BST automation & System or institution & No session-specific human takeover dependency; accountability shifts to institutional process & No meaningful A-ODD ceiling, or socially and institutionally governed across domains & Theoretical endpoint. \\
 \bottomrule
 \end{tabularx}
 \end{table*}
 
+We adapt the logic of automation levels to agent systems by classifying deployments according to responsibility transfer rather than raw model capability. The key question is not only what the model can do, but who is responsible during operation for executing the BST, monitoring task-relevant context and events (CEDR), and recovering the system when uncertainty, failure, or policy boundary conditions are encountered. This mirrors the role that monitoring responsibility, fallback, and operational design domain play in established automation taxonomies.
+
+In this framework, L0--L2 are human-monitored regimes. The system may assist or partially automate bounded task segments, but the human remains responsible for continuously monitoring the execution context and determining whether the system should continue. L3--L5 are system-monitored regimes. At these levels, the agent is not merely executing actions; it also assumes responsibility for in-domain context monitoring and only escalates or hands over when it reaches its designed operating limits.
+
+The boundary rules are intentionally sharp. L0 versus L1 asks whether the system can autonomously change external state at all. L1 versus L2 distinguishes isolated bounded actions from multi-step partial BST automation. L2 versus L3 distinguishes who owns CEDR during execution: if the human must continuously watch the system and decide whether it remains safe to continue, the deployment remains L2. L3 versus L4 turns on fallback ownership: if the human does not respond, can the system itself reach an MBRC within its A-ODD? L4 versus L5 asks whether autonomy remains bounded by an explicit A-ODD and a deployment-local governance shell, or whether accountability has shifted to institutional process across domains.
+
 \subsection{Corpus Overview}
-The survey corpus is substantially larger than the illustrative inventories typically used in autonomy taxonomies. Table~\ref{tab:survey-corpora} summarizes both corpora. The open-source corpus is dominated by applications (65.3\%) and is heavily concentrated in low-to-mid autonomy territory: 1,646 of 1,704 items (96.6\%) fall within the L0--L2 region of the original rubric. The closed-source corpus is more clearly stratified by product form: chat assistants cluster at A0, APIs and coding tools at A2, workflow products at A3, and enterprise platforms at A4.
+The survey corpus is substantially larger than the illustrative inventories typically used in autonomy taxonomies. Table~\ref{tab:survey-corpora} summarizes both corpora. The revised L0--L5 framework is analytical and deployment-facing, while the released open-source labels and closed-source A-levels remain audit artifacts from the current corpus. The open-source corpus is dominated by applications (65.3\%) and is heavily concentrated in the lower region of the released rubric: 1,646 of 1,704 items (96.6\%) fall within the legacy L0--L2 band. The closed-source corpus is more clearly stratified by product form: chat assistants cluster at A0, APIs and coding tools at A2, workflow products at A3, and enterprise platforms at A4.
 
 \begin{table*}[t]
 \caption{Summary of the two public-evidence survey corpora.}
@@ -213,13 +223,13 @@ The survey corpus is substantially larger than the illustrative inventories typi
 Corpus & Unit of analysis & Coverage & Level distribution & Primary reading \\
 \midrule
 Open-source projects & GitHub project & 1,704 projects; 1,112 applications and 592 frameworks; stars $\geq$ 500 & Legacy raw labels: L0 7.5\%, L1 38.7\%, L2 50.4\%, L3--L5 3.4\% & Public repositories overwhelmingly expose bounded or partially governed autonomy; authority and risk scale faster than oversight and governance. \\
-Closed-source products & Named product surface & 53 products from 22 companies across US/CN/EU/CA & A0 28.3\%, A1 1.9\%, A2 30.2\%, A3 22.6\%, A4 15.1\%, legacy A5 boundary probe 1.9\% & Commercial offerings are packaged as a product ladder from conversational surfaces to managed enterprise platforms. \\
+Closed-source products & Named product surface & 53 products from 22 companies across US/CN/EU/CA & Product-surface A0 28.3\%, A1 1.9\%, A2 30.2\%, A3 22.6\%, A4 15.1\%, legacy A5 boundary probe 1.9\% & Commercial offerings are packaged as a product-surface ladder from conversational surfaces to managed enterprise platforms. \\
 \bottomrule
 \end{tabularx}
 \end{table*}
 
 \subsection{Data-Driven Structure of the A2T Space}
-The unsupervised analysis reveals that the A2T space exhibits both a strong coarse-grained separation and a meaningful finer-grained internal structure. Across $k=2$ to $k=7$, silhouette score peaks at $k=2$ ($0.373$), indicating a primary separation between low-authority, low-governance systems and higher-authority systems. At finer granularity, the five-profile partition ($k=5$) is the most interpretable solution and remains highly stable under repeated 80\% subsampling (mean ARI $=0.978$, SD $=0.011$, min $=0.958$). We therefore adopt these five empirical profiles as an intermediate representation that bridges raw A2T vectors and the complete L0--L5 framework.
+The unsupervised analysis serves a different purpose from the level framework. After specifying the L0--L5 logic analytically, we use clustering to characterize recurrent A2T profiles that appear in contemporary open-source systems. Across $k=2$ to $k=7$, silhouette score peaks at $k=2$ ($0.373$), indicating a primary separation between low-authority, low-governance systems and higher-authority systems. At finer granularity, the five-profile partition ($k=5$) is the most interpretable solution and remains highly stable under repeated 80\% subsampling (mean ARI $=0.978$, SD $=0.011$, min $=0.958$). We therefore use these five empirical profiles to describe within-level and cross-level governance variation, not to claim that clustering discovers the taxonomy.
 
 \begin{table*}[t]
 \caption{Five empirical profiles in the open-source A2T space from exploratory $k$-means clustering. Means are profile centroids on the 0--5 A2T axes.}
@@ -238,13 +248,13 @@ P4 & 10.7\% & (4.57, 4.58, 2.05, 3.71, 4.88, 3.04) & Contains all legacy L3--L5 
 \end{tabularx}
 \end{table*}
 
-These profiles do not mechanically reproduce a scalar level ladder. Instead, they expose the central tension in the ecosystem: capability and authority differentiate across profiles earlier and more sharply than oversight and governance. The modal high-risk profile is P3, not P4---meaning that contemporary agent ecosystems more commonly produce powerful systems without commensurate governance than they produce mature governed autonomy. Even the most autonomous profile, P4, averages only $O=2.05$ and $G=3.04$, well below the threshold required for institution-level governance.
+These profiles do not mechanically reproduce a scalar level ladder, and they are not meant to. Instead, they expose the central tension in the ecosystem: capability and authority differentiate across profiles earlier and more sharply than oversight and governance. The modal high-risk profile is P3, not P4---meaning that contemporary agent ecosystems more commonly produce powerful systems without commensurate governance than they produce mature governed autonomy. Even the most autonomous profile, P4, averages only $O=2.05$ and $G=3.04$, well below the threshold required for institution-level governance. This is precisely why A2T must remain separate from level assignment: high-autonomy systems with weak governance should be recognized as poorly governed high-autonomy deployments, not hidden by relabeling them as lower-autonomy systems.
 
-\subsection{Commercial Product Ladder}
-Closed-source products exhibit a clearer ladder than open-source repositories because product packaging reveals externally visible authority more directly than internal orchestration details do. All 15 chat assistants are rated A0; the sole A1 case is a search product; model APIs and coding tools cluster at A2; workflow automation products and agent builders cluster at A3; and enterprise platforms cluster at A4. Notably, this ladder structure appears within individual vendors, not only across them: OpenAI, for example, spans ChatGPT (A0), Codex and the OpenAI API (A2), Deep Research (A3), and Operator, which probes the upper boundary of the observed ladder \cite{prodOpenAIChatGPT2026,prodOpenAICodex2026,prodOpenAIOpenAIAPI2026,prodOpenAIDeepResearch2026,prodOpenAIOperator2026}. Analogous within-vendor ladders appear for Google, Microsoft, Cohere, Mistral, and Perplexity. Regionally, the US-heavy sample accounts for most A3--A4 offerings, while the Chinese subset is dominated by paired chat-plus-API product configurations. We interpret this as a market-packaging pattern rather than evidence that one region deploys intrinsically higher autonomy.
+\subsection{Commercial Product-Surface Ladder}
+Closed-source products are not interpreted as direct L-level assignments from public packaging alone. Instead, we use a coarser A-level product-surface ladder because public product materials reveal externally visible actuation surfaces more reliably than they reveal responsibility transfer, CEDR ownership, or fallback design. On this product-surface reading, all 15 chat assistants are A0; the sole A1 case is a search product; model APIs and coding tools cluster at A2; workflow automation products and agent builders cluster at A3; and enterprise platforms cluster at A4. This ladder structure appears within individual vendors, not only across them: OpenAI, for example, spans ChatGPT (A0), Codex and the OpenAI API (A2), Deep Research (A3), and Operator, which probes the upper boundary of the observed surface ladder \cite{prodOpenAIChatGPT2026,prodOpenAICodex2026,prodOpenAIOpenAIAPI2026,prodOpenAIDeepResearch2026,prodOpenAIOperator2026}. Analogous within-vendor ladders appear for Google, Microsoft, Cohere, Mistral, and Perplexity. Regionally, the US-heavy sample accounts for most A3--A4 offerings, while the Chinese subset is dominated by paired chat-plus-API product configurations. We interpret this as a market-packaging pattern rather than evidence that one region deploys intrinsically higher autonomy.
 
 \begin{table*}[t]
-\caption{Closed-product ladder observed in the public-evidence survey.}
+\caption{Closed-product surface ladder observed in the public-evidence survey.}
 \label{tab:closed-product-ladder}
 \scriptsize
 \begin{tabularx}{\textwidth}{p{0.17\textwidth}p{0.06\textwidth}p{0.09\textwidth}p{0.30\textwidth}X}
@@ -262,18 +272,18 @@ Legacy-A5 boundary probe & 1 & Beyond observed ladder & Operator~\cite{prodOpenA
 \end{table*}
 
 \subsection{Why L5 Remains a Theoretical Endpoint}
-L5 is retained as part of the complete framework because it marks the logical terminus of the autonomy continuum: a \emph{Lawful Agent Society} in which full automation is constrained by institutional roles, accountable governance, and normative process rather than by technical guardrails alone. However, L5 is presently uninstantiated. No open-source profile combines very high authority with equally strong oversight, traceability, and governance embedding; no closed-source product publicly documents the institution-level role constraints, accountability structures, and normative processes that an empirical L5 classification would require.
+L5 is retained not as a rhetorical flourish but as the logical endpoint of the framework. In the present formulation, L5 is not simply ``more capable L4.'' It denotes a regime in which open-ended or cross-domain BST automation is no longer bounded by a narrow A-ODD and no longer depends on a session-specific human fallback receiver in normal operation. At that point, accountability can no longer be represented only by local tool gating, logs, or UI checkpoints. It must be expressed through institutional role allocation, auditable governance processes, and durable normative constraints.
 
-Two additional observations reinforce this conclusion. First, the open-source items with the most extreme raw scores are frequently meta-artifacts---guides, skill collections, and showcase repositories---rather than deployed socio-technical systems. Second, the sole commercial boundary probe, Operator, signals the direction of travel for broad autonomy, but its public evidence still describes a productized actuation surface rather than institutionally governed automation. This empirical absence is analytically useful: it preserves a complete theoretical framework while clearly demarcating the current ceiling of the ecosystem.
+Our corpus does not provide a public-evidence case that satisfies this standard. Some systems expose unusually broad actuation surfaces, but public documentation still describes productized execution surfaces rather than institutionally governed, open-ended automation. The open-source items with the most extreme raw scores are also frequently meta-artifacts---guides, skill collections, and showcase repositories---rather than deployed socio-technical systems. Retaining L5 is therefore theoretically necessary for framework completeness while remaining empirically conservative about current deployments. In this sense, a \emph{Lawful Agent Society} names the accountability regime required by the endpoint, not an empirical market category that already exists.
 
 \subsection{Risk-Bounded Governance Interpretation}
 \begin{table}[t]
-\caption{Illustrative risk matrix (authority vs. domain risk).}
+\caption{Illustrative risk matrix (Authority axis vs. domain risk).}
 \label{tab:risk-matrix}
 \small
 \begin{tabularx}{\columnwidth}{lXXX}
 \toprule
- & A0--A1 & A2--A3 & A4--A5 \\
+ & Authority 0--1 & Authority 2--3 & Authority 4--5 \\
 \midrule
 R0--R1 & Minimal T & Baseline T + monitoring & O gating for sensitive actions \\
 R2--R3 & T $\geq$ 2 & O $\geq$ 2 and T $\geq$ 3 & O $\geq$ 3, rollback, T $\geq$ 4 \\
@@ -284,34 +294,41 @@ R4--R5 & Rarely justified & Strong O+T and dedicated governance & Certification 
 
 The central pattern revealed by this matrix is \emph{mismatch risk}: systems that combine high authority with insufficient oversight and traceability face disproportionate exposure to both security vulnerabilities and regulatory non-compliance \cite{owasp2025,injecagent2024,euai2024,nist2023airmf}.
 
-\subsection{Process Diagrams (LaTeX-Compilable Replacement)}
+\subsection{Assessment and Validation Logic}
 \begin{figure}[t]
 \centering
 \fbox{\parbox{0.95\columnwidth}{
-\textbf{A2T to Certificate Workflow}\\
-System evidence $\rightarrow$ axis scoring (C,A,O,T,R,G) $\rightarrow$ L0--L5 mapping $\rightarrow$ certification decision and conditions.
+\textbf{Two-stage autonomy assessment pipeline}\\
+Stage 1: Public evidence $\rightarrow$ BST coverage, CEDR ownership, fallback ownership, A-ODD breadth $\rightarrow$ L0--L5 level assignment.\\
+Stage 2: Same evidence $\rightarrow$ A2T (C,A,O,T,R,G) $\rightarrow$ governance sufficiency, certification conditions, within-level variation.
 }}
-\caption{Textual diagram replacement for taxonomy-to-certificate flow (replacing Mermaid source).}
-\Description{A pipeline with four stages: system evidence, axis scoring, L0--L5 mapping, and certificate decision.}
+\caption{Two-stage autonomy assessment pipeline. Public evidence is first coded into four primary responsibility variables---BST coverage, CEDR ownership, fallback ownership, and A-ODD breadth---to assign an L0--L5 autonomy level. The same evidence is then coded into the six A2T axes (capability, authority, oversight, traceability, risk, governance) to evaluate governance sufficiency, certification conditions, and within-level variation.}
+\Description{A two-stage pipeline where public evidence is first mapped to BST coverage, CEDR ownership, fallback ownership, and A-ODD breadth to assign an L0-L5 level, then mapped to A2T to evaluate governance sufficiency and certification conditions.}
 \label{fig:e-a2t-flow}
 \end{figure}
 
+Figure~\ref{fig:e-a2t-flow} summarizes the central logic of the paper. Level assignment is conceptually performed before any clustering and does not depend on aggregate A2T similarity. The clustering analysis is instead used to characterize recurrent deployment profiles after level assignment, showing which combinations of authority, oversight, traceability, and governance are common in the current ecosystem.
+
 \begin{figure}[t]
 \centering
 \fbox{\parbox{0.95\columnwidth}{
-\textbf{Two-path validation}\\
-Path A: Delphi expert calibration of axis boundaries and thresholds.\\
-Path B: Multi-rater public-evidence grading of representative systems.\\
-Both paths feed agreement analysis and rubric revision.
+\textbf{Validation workflow for the autonomy rubric}\\
+Phase 1: Expert-anchored exemplars and Delphi rounds calibrate level boundaries.\\
+Phase 2: Multi-rater public-evidence grading estimates agreement on both level assignment and A2T axes.\\
+Phase 3: Confidence filtering, threshold sensitivity, and resampling-based stability analysis feed rubric revision and corpus release.
 }}
-\caption{Textual diagram replacement for validation workflow (replacing Mermaid source).}
-\Description{Two parallel paths, Delphi calibration and multi-rater grading, that merge into agreement analysis and rubric revision.}
+\caption{Validation workflow for the autonomy rubric. Phase 1 calibrates level boundaries using expert-anchored exemplars and Delphi rounds. Phase 2 applies multi-rater public-evidence grading to representative systems and estimates agreement on both level assignment and A2T axes. Phase 3 evaluates robustness through confidence filtering, threshold sensitivity, and resampling-based stability analyses. The results feed rubric revision and the release of the machine-readable corpus.}
+\Description{A three-phase validation workflow with expert-anchored exemplars and Delphi calibration, multi-rater public-evidence grading, and robustness analysis feeding rubric revision and corpus release.}
 \label{fig:validation-flow}
 \end{figure}
 
+Figure~\ref{fig:validation-flow} shows the intended validation path for the rubric. Because autonomy levels are meant to become a shared deployment language rather than a one-off corpus description, the framework must be calibrated both conceptually, through anchored exemplars and expert threshold review, and empirically, through repeated multi-rater grading, confidence filtering, and robustness analysis. The present paper contributes the analytical framework and corpus baseline, while the full validation path remains an explicit target for subsequent work.
+
 \section{Discussion}
-\subsection{Why a Multi-Axis Model Is Necessary}
-A single autonomy label obscures operationally significant trade-offs. High capability paired with low authority can yield a safe and useful system within constrained deployments, whereas moderate capability paired with excessive authority and weak auditability can produce an operationally fragile one. The corpus makes this distinction concrete. LangChain and Langflow are among the most visible agent projects yet remain at L1 in our public-evidence assessment because capability alone does not imply production authority or mature governance \cite{repoLangchainAiLangchain2026,repoLangflowAiLangflow2026}. Conversely, smaller or more specialized systems can rate higher when they expose stronger authority, policy gating, or audit surfaces. Within a single vendor the pattern is equally stark: ChatGPT, Codex, Deep Research, and Operator occupy different autonomy tiers despite sharing upstream model families \cite{prodOpenAIChatGPT2026,prodOpenAICodex2026,prodOpenAIDeepResearch2026,prodOpenAIOperator2026}. A single label attached to the company or model family would erase these operational differences.
+\subsection{Why Level and Governance Must Be Separated}
+In agent systems, autonomy level is the degree of responsibility transfer over task execution, context monitoring, fallback, and operating-domain compliance---not a synonym for model capability and not a proxy for governance quality. This separation matters because the same nominal level can contain both well-governed and poorly governed systems. A deployment with broad authority and weak oversight should not be relabeled as lower autonomy; it should be recognized as a high-autonomy deployment with insufficient governance.
+
+The corpus makes this distinction concrete. The open-source profiles show that high-authority regions of the design space split into different governance conditions: P3 is the modal high-risk, low-governance regime, whereas P4 adds stronger provenance and ownership signals without reaching institution-level governance. On the commercial side, product surfaces built on similar upstream models occupy very different deployment roles---from chat assistants to workflow products to enterprise platforms---because responsibility transfer and operating context differ. The value of A2T is therefore diagnostic: it tells us whether a deployment at a given level is governable and certifiable, not what the level itself is.
 
 \subsection{HCI Design Implications by Level}
 The corpus suggests that the central HCI challenge is not whether an agent is capable, but whether its control surfaces scale with its authority. This finding is consistent with classic results on out-of-the-loop risk, vigilance degradation, and intervention design in human--automation systems \cite{parasuraman2000,endsley2017,amershi2019}. We derive four design implications from the profile-level and product-level results:
@@ -323,28 +340,29 @@ The corpus suggests that the central HCI challenge is not whether an agent is ca
 \end{enumerate}
 
 \subsection{ASAC: Practical Certification Layer}
-We define the Agent System Autonomy Certificate (ASAC) as a deployment-facing certification process comprising five stages:
+We define the Agent System Autonomy Certificate (ASAC) as a deployment-facing certification workflow that separates \textbf{nominal autonomy level} from \textbf{governance sufficiency at that level}. The workflow has five stages:
 \begin{enumerate}[leftmargin=*]
-  \item Define the scope boundary and operating constraints.
-  \item Collect the evidence package (tool inventory, IAM mapping, oversight policy, log schema, threat model).
-  \item Score the A2T vector and assign the corresponding L-level.
-  \item Render a decision (pass, conditional pass, or fail), specify conditions, and set an expiry date.
-  \item Trigger recertification upon major model, tool, or authority changes, or on a scheduled cycle.
+  \item Scope the target system and its A-ODD.
+  \item Collect the evidence package, including tool inventory, IAM mapping, oversight policy, audit-log schema, threat model, and ownership records.
+  \item Assign an L0--L5 level from BST, CEDR, fallback, and A-ODD.
+  \item Score A2T to evaluate whether the deployment is adequately controlled for operation at that level, and issue a decision: pass, conditional pass, fail, or unrated, together with conditions, expiry, and recertification triggers.
+  \item Reassess on major model, tool, authority, or governance changes, or on a scheduled recertification cycle.
 \end{enumerate}
 
-This process aligns with NIST AI RMF functions and can be operationalized within ISO/IEC AI management controls \cite{nist2023airmf,iso42001,iso23894}.
+This separation is important. A poorly governed high-autonomy system should not be relabeled as a lower-autonomy system; it should be recognized as a high-autonomy deployment that fails, or only conditionally passes, certification at that level. The workflow aligns with NIST AI RMF functions and can be operationalized within ISO/IEC AI management controls \cite{nist2023airmf,iso42001,iso23894}.
 
 \section{Limitations and Threats to Validity}
 \begin{itemize}[leftmargin=*]
   \item \textbf{Public-evidence bias:} all ratings rely on externally available documentation, which may under-report internal mitigations, failure modes, or governance mechanisms that vendors implement but do not disclose.
+  \item \textbf{Validation status:} the paper defines the responsibility-transfer logic analytically and provides profile and stability analysis, but the full validation program in Figure~\ref{fig:validation-flow}---anchored exemplars, Delphi calibration, held-out multi-rater agreement, threshold sensitivity, and ordinal boundary modeling---remains future work because the released artifact preserves consensus ratings rather than complete pre-consensus worksheets.
   \item \textbf{Open-source boundary noise:} the star-and-metadata filter captures adjacent resources---benchmarks, prompt collections, and coordination layers---in addition to deployable agents. We retain this inclusive boundary because public ecosystems blur these categories, but it likely inflates L0--L1 counts.
-  \item \textbf{Product-form anchoring:} the closed-source A-levels intentionally track externally visible packaging (chat, API, workflow, platform). The strong alignment between product type and A-level is therefore evidence about how the market packages autonomy, not a claim that product type is independent of the rubric.
+  \item \textbf{Product-form anchoring:} the closed-source A-levels intentionally track externally visible packaging (chat, API, workflow, platform). They are therefore evidence about how the market packages agentic capability, not direct substitutes for responsibility-based L-level assignment.
   \item \textbf{Configuration sensitivity:} an L-level is a property of a specific deployed configuration, not of a framework name. The same framework can occupy different levels depending on how it is configured and deployed in practice.
   \item \textbf{Regional and market coverage:} the closed-source corpus is purposive rather than exhaustive and over-represents US-facing products relative to other regions, which may limit the generalizability of cross-regional comparisons.
 \end{itemize}
 
 \section{Conclusion}
-We provide a CHI-ready measurement and certification blueprint for autonomy in agent systems. The combination of A2T and L0--L5 enables both operational diagnosis and executive communication across personal, public, and organizational deployments. A cross-ecosystem survey of 1,704 open-source projects and 53 closed products shows that most current systems remain concentrated in bounded autonomy tiers, especially L1--L2 and A0--A3. This reinforces the central claim that trustworthy agentic autonomy is not a model-only property; it is a socio-technical outcome produced by capability, authority boundaries, human oversight design, and auditable governance infrastructure. L5 is therefore retained as the framework's full-automation endpoint: a \emph{Lawful Agent Society} remains theoretically necessary even when it is not yet an observed product class.
+We provide a CHI-ready deployment language and certification blueprint for agent autonomy. In this formulation, L-levels classify responsibility transfer over task execution, context monitoring, fallback, and operating-domain compliance, while A2T diagnoses whether a deployment at that level is adequately controlled, auditable, and governable. A cross-ecosystem survey of 1,704 open-source projects and 53 closed products shows that current systems cluster heavily in human-monitored and weakly governed regions of the design space, even when authority and actuation breadth increase. This reinforces the central claim that trustworthy agentic autonomy is not a model-only property; it is a socio-technical outcome produced by responsibility allocation, authority boundaries, human oversight design, and auditable governance infrastructure. L5 is therefore retained as the framework's full-automation endpoint: a \emph{Lawful Agent Society} remains theoretically necessary even when it is not yet an observed product class.
 
 \begin{acks}
 This manuscript is prepared as a submission draft. Funding acknowledgments and institutional approval statements will be finalized in the camera-ready stage.
@@ -354,7 +372,7 @@ This manuscript is prepared as a submission draft. Funding acknowledgments and i
 \appendix
 
 \section{Survey Corpora: Named Exemplars and Product Inventory}
-The closed-product corpus is fully enumerated below. Because the open-source corpus contains 1,704 rated projects, the appendix reports representative named exemplars while the full machine-readable inventory is preserved in the survey artifacts. For open-source exemplars, we report the empirical profile ID alongside the original threshold-based raw label retained in the released dataset. These legacy raw labels are included for auditability; they should not be read as proof that the revised framework observes empirical L5 deployments.
+The closed-product corpus is fully enumerated below. Because the open-source corpus contains 1,704 rated projects, the appendix reports representative named exemplars while the full machine-readable inventory is preserved in the survey artifacts. For open-source exemplars, we report the empirical profile ID alongside the original threshold-based raw label retained in the released dataset. These legacy raw labels are included for auditability; they should not be read as proof that the revised framework observes empirical L5 deployments. For closed products, the listed A-levels denote product-surface tiers rather than direct responsibility-based L-level assignments.
 \begin{table*}[t]
 \caption{Representative open-source exemplars from lower and middle empirical profiles. Legacy raw labels are shown as audit trails from the original rubric.}
 \label{tab:oss-exemplars-1}
@@ -568,7 +586,12 @@ G: Governance/Org Form
 Certificate ID:
 Applicant organization:
 System name + scope boundary:
-Target certified L-level:
+Scoped A-ODD:
+Nominal L-level assignment:
+- BST coverage:
+- CEDR ownership:
+- Fallback ownership:
+- A-ODD breadth:
 A2T vector:
 Evidence package checklist:
 - Tool inventory + allowlists
@@ -580,7 +603,7 @@ Evidence package checklist:
 - Recertification triggers
 
 Decision:
-- Pass / Conditional pass / Fail
+- Pass / Conditional pass / Fail / Unrated
 Conditions & expiry date:
 Auditor name/team:
 \end{lstlisting}
