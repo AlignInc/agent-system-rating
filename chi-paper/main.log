@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.10.26)  6 MAR 2026 17:23
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.10.26)  6 MAR 2026 18:12
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1166,31 +1166,28 @@ LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
 (Font)              scaled to size 7.0pt on input line 141.
 [2.2{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/libertine/lbtn_oexx6f.e
 nc}]
-<figures/autonomy-compass.pdf, id=211, 1060.92355pt x 562.26057pt>
-File: figures/autonomy-compass.pdf Graphic file (type pdf)
-<use figures/autonomy-compass.pdf>
-Package pdftex.def Info: figures/autonomy-compass.pdf  used on input line 146.
-(pdftex.def)             Requested size: 506.295pt x 268.32056pt.
-<figures/agent-autonomy-ladder.pdf, id=212, 1133.19356pt x 439.40161pt>
+LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
+(Font)              scaled to size 8.0pt on input line 147.
+<figures/agent-autonomy-ladder.pdf, id=211, 1133.19356pt x 381.5856pt>
 File: figures/agent-autonomy-ladder.pdf Graphic file (type pdf)
 <use figures/agent-autonomy-ladder.pdf>
 Package pdftex.def Info: figures/agent-autonomy-ladder.pdf  used on input line 
-170.
-(pdftex.def)             Requested size: 506.295pt x 196.3142pt.
+182.
+(pdftex.def)             Requested size: 506.295pt x 170.48337pt.
 
 
-<figures/corpus-overview-dashboard.pdf, id=215, 1170.42616pt x 450.9648pt>
+<figures/corpus-overview-dashboard.pdf, id=214, 1170.42616pt x 461.84042pt>
 File: figures/corpus-overview-dashboard.pdf Graphic file (type pdf)
 <use figures/corpus-overview-dashboard.pdf>
 Package pdftex.def Info: figures/corpus-overview-dashboard.pdf  used on input l
-ine 187.
-(pdftex.def)             Requested size: 506.295pt x 195.07399pt.
-<figures/oss-empirical-profiles.pdf, id=217, 984.86983pt x 496.96417pt>
+ine 199.
+(pdftex.def)             Requested size: 506.295pt x 199.77847pt.
+<figures/oss-empirical-profiles.pdf, id=216, 1019.13812pt x 406.58951pt>
 File: figures/oss-empirical-profiles.pdf Graphic file (type pdf)
 <use figures/oss-empirical-profiles.pdf>
 Package pdftex.def Info: figures/oss-empirical-profiles.pdf  used on input line
- 198.
-(pdftex.def)             Requested size: 506.295pt x 255.48062pt.
+ 210.
+(pdftex.def)             Requested size: 506.295pt x 201.98518pt.
 
 
 [3.3]
@@ -1203,8 +1200,8 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 
-[4.4 <./figures/autonomy-compass.pdf> <./figures/agent-autonomy-ladder.pdf>]
-Underfull \vbox (badness 10000) has occurred while \output is active []
+[4.4 <./figures/agent-autonomy-ladder.pdf>]
+Underfull \vbox (badness 4726) has occurred while \output is active []
 
 
 
@@ -1215,83 +1212,67 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
 [5.5 <./figures/corpus-overview-dashboard.pdf> <./figures/oss-empirical-profile
 s.pdf>]
-<figures/commercial-archetypes.pdf, id=597, 1060.92355pt x 612.8496pt>
-File: figures/commercial-archetypes.pdf Graphic file (type pdf)
-<use figures/commercial-archetypes.pdf>
-Package pdftex.def Info: figures/commercial-archetypes.pdf  used on input line 
-211.
-(pdftex.def)             Requested size: 506.295pt x 292.46251pt.
-<figures/risk-bounded-governance.pdf, id=598, 784.5034pt x 421.99858pt>
+<figures/risk-bounded-governance.pdf, id=507, 399.88057pt x 381.3112pt>
 File: figures/risk-bounded-governance.pdf Graphic file (type pdf)
 <use figures/risk-bounded-governance.pdf>
 Package pdftex.def Info: figures/risk-bounded-governance.pdf  used on input lin
-e 225.
-(pdftex.def)             Requested size: 241.14749pt x 129.7171pt.
-<figures/evidence-to-rating-workflow.pdf, id=604, 1060.92355pt x 309.3156pt>
+e 248.
+(pdftex.def)             Requested size: 241.14749pt x 229.94632pt.
+
+
+<figures/evidence-to-rating-workflow.pdf, id=513, 1060.92355pt x 182.84311pt>
 File: figures/evidence-to-rating-workflow.pdf Graphic file (type pdf)
 <use figures/evidence-to-rating-workflow.pdf>
 Package pdftex.def Info: figures/evidence-to-rating-workflow.pdf  used on input
- line 238.
-(pdftex.def)             Requested size: 506.295pt x 147.6108pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
+ line 261.
+(pdftex.def)             Requested size: 506.295pt x 87.2559pt.
 
 
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-
-[6.6]
-Underfull \vbox (badness 1297) has occurred while \output is active []
+[6.6 <./figures/risk-bounded-governance.pdf>]
+Underfull \vbox (badness 4353) has occurred while \output is active []
 
 
 
 
-Underfull \hbox (badness 1275) in paragraph at lines 268--269
+Underfull \hbox (badness 1275) in paragraph at lines 291--292
 []\T1/LinuxLibertineT-TLF/m/n/9 (+20) Reassess on ma-jor model, tool, au-thor-i
 ty, or gov-er-nance
  []
 
 
-Underfull \vbox (badness 1924) has occurred while \output is active []
 
-
-
-[7.7 <./figures/commercial-archetypes.pdf> <./figures/risk-bounded-governance.p
-df>]
-Underfull \vbox (badness 5563) has occurred while \output is active []
-
-
-
-Processing 'acks' comment.
+[7.7 <./figures/evidence-to-rating-workflow.pdf>] Processing 'acks' comment.
 \openout3 = `comment.cut'.
 
- Comment 'acks' writing to comment.cut.
-Straight input of comment.cut. (./comment.cut)
 
-[8.8 <./figures/evidence-to-rating-workflow.pdf>]
+Comment 'acks' writing to comment.cut. Straight input of comment.cut.
+(./comment.cut)
+
+
+
+[8.8
+
+]
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 6.0pt on input line 298.
+(Font)              scaled to size 6.0pt on input line 321.
 
-Underfull \hbox (badness 10000) in alignment at lines 356--356
+Underfull \hbox (badness 10000) in alignment at lines 379--379
 [][][][][] 
  []
 
-LaTeX Font Info:    Trying to load font information for T1+zi4 on input line 44
-1.
+LaTeX Font Info:    Trying to load font information for T1+zi4 on input line 46
+4.
 (/usr/local/texlive/2025/texmf-dist/tex/latex/inconsolata/t1zi4.fd
 File: t1zi4.fd 2018/01/14 T1/zi4 (Inconsolata)
 )
 LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
-(Font)              scaled to size 9.0pt on input line 441.
+(Font)              scaled to size 9.0pt on input line 464.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `zi4' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
-(Font)              scaled to size 7.0pt on input line 441.
+(Font)              scaled to size 7.0pt on input line 464.
 
 
 (./main.bbl
@@ -1424,7 +1405,7 @@ Package balance Warning: You have called \balance in second column
 (balance)                Columns might not be balanced.
 
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 8.8pt on input line 540.
+(Font)              scaled to size 8.8pt on input line 563.
 
 Overfull \hbox (8.9816pt too wide) has occurred while \output is active
  [][][][][][][] 
@@ -1450,11 +1431,11 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: F170D2FE80AB7959408A2531711647BC;7317.
  ) 
 Here is how much of TeX's memory you used:
- 24069 strings out of 473190
- 393137 string characters out of 5715799
- 1340921 words of memory out of 5000000
- 46001 multiletter control sequences out of 15000+600000
- 728757 words of font info for 465 fonts, out of 8000000 for 9000
+ 24149 strings out of 473190
+ 394696 string characters out of 5715799
+ 1340951 words of memory out of 5000000
+ 46027 multiletter control sequences out of 15000+600000
+ 752779 words of font info for 516 fonts, out of 8000000 for 9000
  1302 hyphenation exceptions out of 8191
  90i,12n,131p,1073b,1565s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/inconsolata/Inconsolat
@@ -1467,10 +1448,10 @@ libertine/LinLibertineTB.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/pu
 blic/libertine/LinLibertineTI.pfb></usr/local/texlive/2025/texmf-dist/fonts/typ
 e1/public/newtx/txmiaX.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/publ
 ic/newtx/txsys.pfb>
-Output written on main.pdf (12 pages, 657950 bytes).
+Output written on main.pdf (12 pages, 602475 bytes).
 PDF statistics:
- 1497 PDF objects out of 1728 (max. 8388607)
- 780 compressed objects within 8 object streams
+ 1271 PDF objects out of 1440 (max. 8388607)
+ 758 compressed objects within 8 object streams
  260 named destinations out of 1000 (max. 500000)
- 87372 words of extra memory for PDF output out of 89155 (max. 10000000)
+ 99650 words of extra memory for PDF output out of 106986 (max. 10000000)
 

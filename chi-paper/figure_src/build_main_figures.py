@@ -95,63 +95,51 @@ def build_ladder():
     ]
     rows = [
         [
-            "Do the work and review every output.",
-            "Set the route, watch exceptions, and intervene when the script breaks.",
-            "Watch continuously and redirect the agent when its judgment drifts.",
+            "Drive, decide, and review every output.",
+            "Set the route, watch exceptions, and step in when the script breaks.",
+            "Watch continuously and redirect when judgment drifts.",
             "Approve critical moments and take over on request.",
-            "Set policy, monitor exceptions, and review boundary violations.",
+            "Set policy and handle exceptions or boundary violations.",
             "Design institutions, allocate accountability, and govern the regime.",
         ],
         [
             "No autonomous external state change.",
-            "Scripted actions on preset routes.",
-            "Dynamic, bounded multi-step execution toward a goal.",
-            "Runs a full task instance in production.",
-            "Runs end-to-end inside an explicit operating envelope.",
-            "Runs cross-domain work under institution-level governance.",
+            "Preset-route actions on scripted paths.",
+            "Goal-directed, bounded multi-step execution.",
+            "Carries a full task instance in production.",
+            "Runs end to end inside an explicit operating envelope.",
+            "Carries cross-domain work under institution-level governance.",
         ],
         [
             "Answers, drafts, and suggests, but does not touch the business.",
             "Automates routine flows, but stops on edge cases.",
             "Finds tools and steps, but still needs live watch.",
             "Usually runs itself, but people still sign off.",
-            "Mostly unattended inside clear operational boundaries.",
-            "Theoretical full-automation endpoint rather than an observed product class.",
+            "Usually unattended inside clear operating boundaries.",
+            "Theoretical full-automation endpoint, not an observed product class.",
         ],
     ]
 
-    fig = plt.figure(figsize=(15.6, 6.0))
+    fig = plt.figure(figsize=(15.6, 5.2))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
     ax.axis("off")
 
-    left, right, bottom, top = 0.04, 0.98, 0.07, 0.95
+    left, right, bottom, top = 0.03, 0.985, 0.06, 0.96
     label_col_w = 0.135
     grid_left = left + label_col_w
     grid_w = right - grid_left
     col_w = grid_w / 6.0
-    y_title, y_subtitle = 0.925, 0.885
-    header_top, header_h = 0.83, 0.11
-    group_h, row_gap, row_h = 0.045, 0.012, 0.155
-
-    ax.text(left, y_title, "The L0-L5 Autonomy Ladder for Working Agents", fontsize=22, fontweight="bold", ha="left", va="center", color=INK)
-    ax.text(
-        left,
-        y_subtitle,
-        "A conceptual public ladder modeled on responsibility transfer, supervisory watch, fallback ownership, and operating envelope.",
-        fontsize=10.5,
-        ha="left",
-        va="center",
-        color=INK_SOFT,
-    )
+    header_top, header_h = 0.92, 0.12
+    group_h, row_gap, row_h = 0.05, 0.014, 0.18
     ax.add_patch(Rectangle((left - 0.012, bottom - 0.02), right - left + 0.02, top - bottom + 0.01, fill=False, linewidth=1.2, edgecolor="#B9C8D6"))
 
     for i, (lvl, name, dark, light, band) in enumerate(levels):
         x = grid_left + i * col_w
         ax.add_patch(Rectangle((x, header_top - header_h), col_w - 0.004, header_h, facecolor=dark, edgecolor="white", linewidth=1.2))
-        ax.text(x + (col_w - 0.004) / 2, header_top - header_h / 2 + 0.016, lvl, ha="center", va="center", fontsize=19, fontweight="bold", color="white")
-        ax.text(x + (col_w - 0.004) / 2, header_top - header_h / 2 - 0.024, name, ha="center", va="center", fontsize=10.5, color="white", linespacing=1.05)
+        ax.text(x + (col_w - 0.004) / 2, header_top - header_h / 2 + 0.016, lvl, ha="center", va="center", fontsize=19.5, fontweight="bold", color="white")
+        ax.text(x + (col_w - 0.004) / 2, header_top - header_h / 2 - 0.024, name, ha="center", va="center", fontsize=10.8, color="white", linespacing=1.04)
 
     group_y = header_top - header_h - 0.015 - group_h
     ax.add_patch(Rectangle((grid_left, group_y), 3 * col_w - 0.004, group_h, facecolor="#BFD4E6", edgecolor="white", linewidth=1.0))
@@ -164,7 +152,7 @@ def build_ladder():
         y1 = row_top - r * (row_h + row_gap)
         y0 = y1 - row_h
         ax.add_patch(Rectangle((left, y0), label_col_w - 0.012, row_h, facecolor=PAPER, edgecolor=GRID, linewidth=1.0))
-        ax.text(left + (label_col_w - 0.012) / 2, y0 + row_h / 2, "\n".join(textwrap.wrap(label, width=18)), ha="center", va="center", fontsize=11.5, fontweight="bold", color="#24425C")
+        ax.text(left + (label_col_w - 0.012) / 2, y0 + row_h / 2, "\n".join(textwrap.wrap(label, width=18)), ha="center", va="center", fontsize=11.7, fontweight="bold", color="#24425C")
 
         for i, (_, _, _, light, band) in enumerate(levels):
             x = grid_left + i * col_w
@@ -179,13 +167,11 @@ def build_ladder():
                 "\n".join(textwrap.wrap(rows[r][i], width=width)),
                 ha="center",
                 va="center",
-                fontsize=10.2,
+                fontsize=10.6,
                 color=INK,
                 linespacing=1.15,
             )
 
-    foot = "Decision logic: external state change, fixed-route versus goal-directed execution, supervisory watch, fallback ownership, and the shift from operating-envelope constraints to institution-level governance."
-    ax.text(left, bottom - 0.002, foot, ha="left", va="bottom", fontsize=9.3, color=INK_SOFT)
     save(fig, "agent-autonomy-ladder")
 
 
@@ -199,14 +185,11 @@ def build_compass():
         ("Governance", "How deeply the system is embedded in accountable organizational practice.", "Ownership records, incident response plans, review cycles, management controls.", "Governance determines whether autonomy is durable, reviewable, and institutionally bounded."),
     ]
 
-    fig = plt.figure(figsize=(14.6, 7.7))
+    fig = plt.figure(figsize=(14.6, 6.4))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
     ax.axis("off")
-
-    ax.text(0.04, 0.95, "The Autonomy Compass", ha="left", va="top", fontsize=22, fontweight="bold", color=INK)
-    ax.text(0.04, 0.91, "Six diagnostic facets for explaining why a deployment deserves a level and where it may still fail review.", ha="left", va="top", fontsize=11, color=INK_SOFT)
 
     coords = [
         (0.04, 0.53), (0.355, 0.53), (0.67, 0.53),
@@ -216,14 +199,12 @@ def build_compass():
     title_colors = [BLUE_DARK, BLUE_DARK, BLUE_DARK, GREEN_DARK, GREEN_DARK, GREEN_DARK]
     for (title, measure, evidence, why), (x, y), fc, tc in zip(facets, coords, colors_row, title_colors):
         ax.add_patch(
-            FancyBboxPatch((x, y), 0.275, 0.30, boxstyle="round,pad=0.012,rounding_size=0.02", linewidth=1.2, edgecolor=GRID, facecolor=fc)
+            FancyBboxPatch((x, y), 0.275, 0.31, boxstyle="round,pad=0.012,rounding_size=0.02", linewidth=1.2, edgecolor=GRID, facecolor=fc)
         )
-        ax.text(x + 0.018, y + 0.265, title, ha="left", va="top", fontsize=13.5, fontweight="bold", color=tc)
-        ax.text(x + 0.018, y + 0.22, "\n".join(textwrap.wrap("Measures: " + measure, width=40)), ha="left", va="top", fontsize=9.8, color=INK, linespacing=1.2)
-        ax.text(x + 0.018, y + 0.125, "\n".join(textwrap.wrap("Evidence: " + evidence, width=40)), ha="left", va="top", fontsize=9.6, color=INK_SOFT, linespacing=1.2)
-        ax.text(x + 0.018, y + 0.055, "\n".join(textwrap.wrap("Why it matters: " + why, width=40)), ha="left", va="top", fontsize=9.4, color=ACCENT, linespacing=1.2)
-
-    ax.text(0.04, 0.04, "The compass is diagnostic rather than definitional: level assignment comes first, then the compass tests whether the deployment is visible, governable, and reviewable at that level.", ha="left", va="bottom", fontsize=10, color=INK_SOFT)
+        ax.text(x + 0.018, y + 0.275, title, ha="left", va="top", fontsize=14.5, fontweight="bold", color=tc)
+        ax.text(x + 0.018, y + 0.228, "\n".join(textwrap.wrap("Measures: " + measure, width=39)), ha="left", va="top", fontsize=10.2, color=INK, linespacing=1.18)
+        ax.text(x + 0.018, y + 0.13, "\n".join(textwrap.wrap("Evidence: " + evidence, width=39)), ha="left", va="top", fontsize=9.8, color=INK_SOFT, linespacing=1.18)
+        ax.text(x + 0.018, y + 0.06, "\n".join(textwrap.wrap("Why it matters: " + why, width=39)), ha="left", va="top", fontsize=9.6, color=ACCENT, linespacing=1.18)
     save(fig, "autonomy-compass")
 
 
@@ -238,8 +219,8 @@ def build_corpus_dashboard():
         wspace=0.28,
         left=0.06,
         right=0.98,
-        top=0.86,
-        bottom=0.09,
+        top=0.95,
+        bottom=0.08,
     )
 
     ax0 = fig.add_subplot(gs[0, 0])
@@ -250,17 +231,6 @@ def build_corpus_dashboard():
     for ax in [ax0, ax1, ax2, ax3]:
         ax.set_facecolor("white")
 
-    fig.text(0.06, 0.97, "Corpus Overview", ha="left", va="top", fontsize=22, fontweight="bold", color=INK)
-    fig.text(
-        0.06,
-        0.932,
-        "The corpus is large enough to ground a public ladder, while still requiring caution about evidence quality and market packaging.",
-        ha="left",
-        va="top",
-        fontsize=11,
-        color=INK_SOFT,
-    )
-
     ax0.axis("off")
     for i, (title, value, note, color1, color2) in enumerate([
         ("Open-source corpus", "1,704", "GitHub projects with stars ≥ 500", BLUE_DARK, BLUE_LIGHT),
@@ -268,9 +238,9 @@ def build_corpus_dashboard():
     ]):
         y = 0.54 - i * 0.40
         ax0.add_patch(FancyBboxPatch((0.02, y), 0.92, 0.30, boxstyle="round,pad=0.015,rounding_size=0.02", facecolor=color2, edgecolor=GRID, linewidth=1.2))
-        ax0.text(0.08, y + 0.23, title, ha="left", va="center", fontsize=12.5, fontweight="bold", color=color1)
-        ax0.text(0.08, y + 0.12, value, ha="left", va="center", fontsize=29, fontweight="bold", color=color1)
-        ax0.text(0.08, y + 0.04, note, ha="left", va="center", fontsize=10, color=INK_SOFT)
+        ax0.text(0.08, y + 0.23, title, ha="left", va="center", fontsize=13, fontweight="bold", color=color1)
+        ax0.text(0.08, y + 0.12, value, ha="left", va="center", fontsize=30, fontweight="bold", color=color1)
+        ax0.text(0.08, y + 0.04, note, ha="left", va="center", fontsize=10.2, color=INK_SOFT)
     ax0.text(
         0.02,
         0.02,
@@ -336,27 +306,16 @@ def build_oss_profiles():
     shares = np.array([23.2, 20.9, 20.1, 25.1, 10.7])
     profiles = ["P0", "P1", "P2", "P3", "P4"]
     facets = ["Capability", "Authority", "Watch", "Trace", "Spillover", "Governance"]
-    fig = plt.figure(figsize=(14.8, 7.3))
-    gs = fig.add_gridspec(1, 2, width_ratios=[4.6, 1.4], wspace=0.15, left=0.08, right=0.97, top=0.87, bottom=0.10)
+    fig = plt.figure(figsize=(14.8, 6.1))
+    gs = fig.add_gridspec(1, 2, width_ratios=[4.8, 1.45], wspace=0.18, left=0.055, right=0.98, top=0.95, bottom=0.15)
     ax = fig.add_subplot(gs[0, 0])
     ax_bar = fig.add_subplot(gs[0, 1])
-
-    fig.text(0.06, 0.97, "Empirical Profiles in the Open-Source Ecosystem", ha="left", va="top", fontsize=22, fontweight="bold", color=INK)
-    fig.text(
-        0.06,
-        0.932,
-        "Clustering describes recurring ecological shapes rather than defining the ladder. Higher authority and spillover appear earlier than mature watch or governance.",
-        ha="left",
-        va="top",
-        fontsize=11,
-        color=INK_SOFT,
-    )
 
     cmap = colors.LinearSegmentedColormap.from_list("agentheat", ["#F3F7FB", "#9AC2DE", BLUE_DARK, GREEN_DARK])
     im = ax.imshow(data, aspect="auto", cmap=cmap, vmin=0, vmax=5)
     ax.set_xticks(np.arange(len(facets)), facets)
     ax.set_yticks(np.arange(len(profiles)), profiles)
-    ax.set_title("Mean six-facet profile", loc="left", fontsize=13, fontweight="bold", color=INK)
+    ax.set_title("Mean six-facet profile", loc="left", fontsize=12.5, fontweight="bold", color=INK)
     ax.tick_params(axis="x", rotation=18)
     for i in range(data.shape[0]):
         for j in range(data.shape[1]):
@@ -393,18 +352,15 @@ def build_commercial_archetypes():
     colors_cards = [BLUE_LIGHT, "#DCEAF4", "#D7EBDD", "#E7F1EC", "#F4EFE6"]
     accents = [BLUE_DARK, BLUE, GREEN_DARK, GREEN, ACCENT]
 
-    fig = plt.figure(figsize=(14.6, 8.4))
+    fig = plt.figure(figsize=(14.6, 7.2))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
     ax.axis("off")
 
-    ax.text(0.04, 0.965, "Commercial Archetypes and Public Examples", ha="left", va="top", fontsize=22, fontweight="bold", color=INK)
-    ax.text(0.04, 0.925, "Closed products are shown as recognizable public surfaces rather than as a second ladder.", ha="left", va="top", fontsize=11, color=INK_SOFT)
-
-    card_h = 0.145
-    gap = 0.017
-    y = 0.75
+    card_h = 0.158
+    gap = 0.018
+    y = 0.80
     for i, ((title, count, reps, reading), fc, ac) in enumerate(zip(archetypes, colors_cards, accents)):
         ax.add_patch(FancyBboxPatch((0.04, y), 0.92, card_h, boxstyle="round,pad=0.012,rounding_size=0.02", facecolor=fc, edgecolor=GRID, linewidth=1.1))
         ax.add_patch(FancyBboxPatch((0.055, y + 0.025), 0.12, card_h - 0.05, boxstyle="round,pad=0.012,rounding_size=0.02", facecolor=ac, edgecolor="none"))
@@ -427,20 +383,17 @@ def build_workflow():
         ("Expert\nadjudication", GREEN_LIGHT, GREEN_DARK),
         ("Autonomy\nReview", GREEN_MID, GREEN_DARK),
     ]
-    fig = plt.figure(figsize=(14.6, 4.2))
+    fig = plt.figure(figsize=(14.6, 2.45))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
     ax.axis("off")
 
-    ax.text(0.04, 0.93, "Evidence-to-Rating Workflow", ha="left", va="top", fontsize=22, fontweight="bold", color=INK)
-    ax.text(0.04, 0.86, "Level assignment is conceptual, the compass is diagnostic, and confidence records evidence quality before organizational review.", ha="left", va="top", fontsize=11, color=INK_SOFT)
-
     left = 0.05
     gap = 0.018
     w = 0.135
-    h = 0.33
-    y = 0.34
+    h = 0.50
+    y = 0.24
     for i, (label, fc, tc) in enumerate(steps):
         x = left + i * (w + gap)
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.012,rounding_size=0.03", facecolor=fc, edgecolor=GRID, linewidth=1.1))
@@ -451,10 +404,10 @@ def build_workflow():
     ax.text(
         0.05,
         0.18,
-        "The workflow separates three questions: what public evidence exists, what level of responsibility transfer is claimed, and whether governance is sufficient for deployment at that level.",
+        "Public evidence, level assignment, and governance sufficiency remain separate judgments throughout the review path.",
         ha="left",
         va="center",
-        fontsize=10,
+        fontsize=9.5,
         color=INK_SOFT,
     )
 
@@ -467,29 +420,27 @@ def build_risk_matrix():
     cells = [
         ["Minimal\ntrace", "Baseline trace\n+ monitoring", "Oversight gating for\nsensitive actions"],
         ["Trace ≥ 2", "Watch ≥ 2\nTrace ≥ 3", "Watch ≥ 3\nRollback\nTrace ≥ 4"],
-        ["Rarely justified", "Strong watch + trace\nDedicated governance", "Certification +\ncontinuous monitoring"],
+        ["Rarely justified", "Strong watch + trace\nDedicated\ngovernance", "Certification +\ncontinuous\nmonitoring"],
     ]
     severity = np.array([[1, 2, 3], [2, 3, 4], [4, 4, 5]])
     cmap = colors.LinearSegmentedColormap.from_list("risk", ["#EEF6F1", "#CFE7D8", "#F4E2B8", "#E9B06E", "#C86432"])
 
-    fig = plt.figure(figsize=(8.0, 6.6))
-    ax = fig.add_axes([0.1, 0.13, 0.82, 0.72])
+    fig = plt.figure(figsize=(7.0, 5.7))
+    ax = fig.add_axes([0.12, 0.09, 0.80, 0.84])
     ax.imshow(severity, cmap=cmap, vmin=1, vmax=5)
     ax.set_xticks(np.arange(3), labels_x)
     ax.set_yticks(np.arange(3), labels_y)
-    ax.set_title("Risk-Bounded Governance Matrix", loc="left", fontsize=18, fontweight="bold", color=INK, pad=14)
     ax.set_xlabel("Authority")
     ax.set_ylabel("Domain risk")
     for i in range(3):
         for j in range(3):
-            ax.text(j, i, cells[i][j], ha="center", va="center", fontsize=10, color=INK)
+            ax.text(j, i, cells[i][j], ha="center", va="center", fontsize=10.0, color=INK)
     ax.set_xticks(np.arange(-0.5, 3, 1), minor=True)
     ax.set_yticks(np.arange(-0.5, 3, 1), minor=True)
     ax.grid(which="minor", color="white", linewidth=2)
     ax.tick_params(which="minor", bottom=False, left=False)
     for spine in ax.spines.values():
         spine.set_visible(False)
-    fig.text(0.10, 0.04, "Mismatch risk increases when authority rises faster than watch and trace. Upper-right cells demand stronger rollback, monitoring, and formal governance.", ha="left", fontsize=10, color=INK_SOFT)
     save(fig, "risk-bounded-governance")
 
 

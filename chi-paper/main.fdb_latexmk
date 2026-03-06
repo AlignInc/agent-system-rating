@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex main"] 1772788989.87021 "main.aux" "main.bbl" "main" 1772788990.96021 0
+["bibtex main"] 1772791958.64432 "main.aux" "main.bbl" "main" 1772791959.96548 0
   "./references.bib" 1772736903.51689 24272 5d53e7a38293df221bb7f41a6a89ca57 ""
   "/usr/local/texlive/2025/texmf-dist/bibtex/bst/acmart/ACM-Reference-Format.bst" 1735764768 90749 48abc1cbed6fafc6fc31528e3aa606ca ""
-  "main.aux" 1772788990.72246 21526 36df5b3facf558e968199f4da1706c88 "pdflatex"
+  "main.aux" 1772791959.6618 21520 92515639180cc922143a5c052c1151cd "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1772788989.96081 "main.tex" "main.pdf" "main" 1772788990.96035 0
+["pdflatex"] 1772791958.74911 "main.tex" "main.pdf" "main" 1772791959.96569 0
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/inconsolata/i4-t1-4.enc" 1558214095 7693 0f2dce6d313c82989ec3a67fc24df2a0 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/libertine/lbtn_25tcsq.enc" 1490131464 2921 8ca0eb0831f9bc5da080d3697cfe67bf ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/libertine/lbtn_76gpa5.enc" 1490131464 2933 9ad527ce78d7c5fa0a642dead095f172 ""
@@ -203,18 +203,16 @@
   "/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1761473137 5467155 19efa205003f9ecad95fbbaa6ff24da1 ""
   "/usr/local/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt" 1761473080 3345738 640e20fef3693d69011d21ffe1b0b11e ""
   "/usr/local/texlive/2025/texmf.cnf" 1741450484 577 418a7058ec8e006d8704f60ecd22c938 ""
-  "comment.cut" 1772788990.58064 158 a27a4576114c74e8f206871fc050a560 "pdflatex"
-  "figures/agent-autonomy-ladder.pdf" 1772788945.38217 30449 6147f62e1684d16dd8dcb23a5787dc9b ""
-  "figures/autonomy-compass.pdf" 1772788945.54107 25230 6fe171bb415cdc3a42fb735911280f1f ""
-  "figures/commercial-archetypes.pdf" 1772788946.13001 29914 53b1a6dd15168b20a3c83f590ee3f04b ""
-  "figures/corpus-overview-dashboard.pdf" 1772788945.72456 34521 c6786979e2632530b049d25abf436434 ""
-  "figures/evidence-to-rating-workflow.pdf" 1772788946.28092 23164 c19a1a2d33909aa1f345869c6dc07b9a ""
-  "figures/oss-empirical-profiles.pdf" 1772788945.934 34810 299c91005c9ba433b6965f60d319c6e1 ""
-  "figures/risk-bounded-governance.pdf" 1772788946.37552 25573 f8e23fd88db734355b72510a489fa3f1 ""
-  "main.aux" 1772788990.72246 21526 36df5b3facf558e968199f4da1706c88 "pdflatex"
-  "main.bbl" 1772788989.95857 38005 2d36002a309337de804b3e5ebb5cdbaf "bibtex main"
-  "main.out" 1772788990.72358 7317 f170d2fe80ab7959408a2531711647bc "pdflatex"
-  "main.tex" 1772788545.26554 52348 7cb6b9bc92a6e4ae9b044f4ff9dadae9 ""
+  "comment.cut" 1772791959.49542 158 a27a4576114c74e8f206871fc050a560 "pdflatex"
+  "figures/agent-autonomy-ladder.pdf" 1772791868.52782 28946 b02818dd91a8b94e93d41cf642e4e192 ""
+  "figures/corpus-overview-dashboard.pdf" 1772791868.84509 33308 52f8dfef848d03518502df5fc5405b9a ""
+  "figures/evidence-to-rating-workflow.pdf" 1772791869.3677 21617 33175973b3d6f6cbae75b677337d633e ""
+  "figures/oss-empirical-profiles.pdf" 1772791869.05623 30401 b1dc162b9cbd54878f1eaf35f8edab89 ""
+  "figures/risk-bounded-governance.pdf" 1772791869.45178 16994 b35196ed1095082bde28e66314d05624 ""
+  "main.aux" 1772791959.6618 21520 92515639180cc922143a5c052c1151cd "pdflatex"
+  "main.bbl" 1772791958.748 38005 2d36002a309337de804b3e5ebb5cdbaf "bibtex main"
+  "main.out" 1772791959.6631 7317 f170d2fe80ab7959408a2531711647bc "pdflatex"
+  "main.tex" 1772791834.99374 54750 2d8dab58dadb31988bc6edd96616edab ""
   (generated)
   "comment.cut"
   "main.aux"

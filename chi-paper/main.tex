@@ -141,13 +141,25 @@ After defining the ladder conceptually, we use unsupervised analysis for a narro
 \subsection{The Autonomy Compass}
 The Autonomy Compass is a six-facet diagnostic for locating a deployment after its ladder level has been assigned. The six facets are \textbf{capability}, \textbf{authority}, \textbf{watch}, \textbf{trace}, \textbf{spillover}, and \textbf{governance}. Each facet is scored on an ordinal 0--5 scale. The compass does not define the ladder level. It shows where a deployment is strong, where it is fragile, and what would have to change before a deployment could credibly pass review at that level.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{autonomy-compass.pdf}
+\begin{table*}[t]
 \caption{The Autonomy Compass. The six facets are review-oriented diagnostics rather than a second ladder: capability and authority describe what the system can do, watch and trace describe whether operation stays interruptible and reconstructable, and spillover and governance describe consequence size and institutional embedding.}
-\Description{A six-panel autonomy compass figure showing Capability, Authority, Watch, Trace, Spillover, and Governance, each with a short definition, evidence channels, and why the facet matters for review.}
-\label{fig:autonomy-compass}
-\end{figure*}
+\label{tab:autonomy-compass}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash\bfseries}p{0.13\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+Facet & What it measures & Typical evidence & Why it matters \\
+\midrule
+Capability & How much planning and execution competence the system shows. & Runtime traces, orchestration code, product behavior documentation. & High capability without adequate control surfaces amplifies downstream mismatch risk. \\
+Authority & How much external power the system holds over tools, data, and state. & IAM mappings, action specifications, tool permissions, allowlists. & Authority determines whether mistakes stay local or become real-world side effects. \\
+Watch & How much supervisory watch is built into operation. & Approval steps, interrupt logic, rollback paths, escalation hooks. & Watch distinguishes bounded assistance from production autonomy. \\
+Trace & How visible and reconstructable actions remain after execution. & Audit logs, request identifiers, provenance links, retention controls. & Trace turns failures into accountable, reviewable events. \\
+Spillover & How large the likely external consequences are when things go wrong. & Threat models, benchmark results, exposure analysis, misuse scenarios. & Spillover is the practical reason stronger autonomy demands stronger safeguards. \\
+Governance & How deeply the system is embedded in accountable organizational practice. & Ownership records, incident response plans, review cycles, management controls. & Governance determines whether autonomy is durable, reviewable, and institutionally bounded. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
 
 \subsection{The Five-Question Leveling Rule}
 The ladder level is assigned from responsibility transfer rather than from an aggregate compass score. We use four simple organizing ideas. The end-to-end task is the \textbf{work loop}: receiving work, interpreting it, calling tools, changing external state, and returning a result. The bounded setting in which a system is allowed to operate is its \textbf{operating envelope}: tools, permissions, data domains, policies, and conditions. The act of noticing abnormal conditions during execution is \textbf{running watch}. The safe degraded state a system can enter without causing further harm is a \textbf{safe-hold state}, for example by pausing execution, freezing credentials, preserving rollback artifacts, reverting drafts, switching to read-only mode, or escalating to a human owner.
@@ -204,15 +216,26 @@ The unsupervised analysis serves a different purpose from the ladder itself. Aft
 These profiles do not mechanically reproduce a scalar ladder, and they are not meant to. Instead, they expose the central tension in the ecosystem: capability and authority differentiate across profiles earlier and more sharply than watch and governance. The modal high-risk profile is P3, not P4---meaning that contemporary agent ecosystems more commonly produce powerful systems without commensurate governance than they produce mature governed autonomy. Even the most autonomous profile, P4, averages only $2.05$ on watch and $3.04$ on governance, well below what institution-level governance would require. This is precisely why the compass must remain separate from level assignment: high-autonomy systems with weak governance should be recognized as poorly governed high-autonomy deployments, not hidden by relabeling them as lower-autonomy systems.
 
 \subsection{Commercial Archetypes and Public Examples}
-Closed-source products are not treated as a second public ladder. Public product materials reveal visible surfaces more reliably than they reveal who really keeps watch, who really owns fallback, or where the operating envelope is enforced. We therefore use the closed-source corpus mainly as a set of public examples that ordinary readers already recognize: information copilots such as ChatGPT, Claude, and Gemini; execution surfaces such as model APIs and coding tools; delegated workflow products such as Deep Research and Amazon Q; and organizational platforms such as Bedrock and Azure OpenAI Service \cite{prodOpenAIChatGPT2026,prodAnthropicClaude2026,prodGoogleGemini2026,prodOpenAIOpenAIAPI2026,prodOpenAICodex2026,prodOpenAIDeepResearch2026,prodAmazonAmazonQ2026,prodAmazonAmazonBedrock2026,prodMicrosoftAzureOpenAIService2026}. Figure~\ref{fig:commercial-archetypes} turns these public surfaces into a readable map for ordinary readers, but the figure still does not replace responsibility-based level assignment.
+Closed-source products are not treated as a second public ladder. Public product materials reveal visible surfaces more reliably than they reveal who really keeps watch, who really owns fallback, or where the operating envelope is enforced. We therefore use the closed-source corpus mainly as a set of public examples that ordinary readers already recognize: information copilots such as ChatGPT, Claude, and Gemini; execution surfaces such as model APIs and coding tools; delegated workflow products such as Deep Research and Amazon Q; and organizational platforms such as Bedrock and Azure OpenAI Service \cite{prodOpenAIChatGPT2026,prodAnthropicClaude2026,prodGoogleGemini2026,prodOpenAIOpenAIAPI2026,prodOpenAICodex2026,prodOpenAIDeepResearch2026,prodAmazonAmazonQ2026,prodAmazonAmazonBedrock2026,prodMicrosoftAzureOpenAIService2026}. Table~\ref{tab:commercial-archetypes} keeps these public surfaces legible for ordinary readers, but it does not replace responsibility-based level assignment.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{commercial-archetypes.pdf}
+\begin{table*}[t]
 \caption{Commercial archetypes and public examples. Closed-source products are shown as recognizable market surfaces, not as a second autonomy ladder.}
-\Description{A card-based commercial archetype figure showing counts, representative products, and a short plain-language reading for information copilots, execution surfaces, delegated workflow products, organizational platforms, and a boundary probe.}
-\label{fig:commercial-archetypes}
-\end{figure*}
+\label{tab:commercial-archetypes}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash\bfseries}p{0.18\textwidth} >{\centering\arraybackslash}p{0.07\textwidth} >{\raggedright\arraybackslash}p{0.34\textwidth} >{\raggedright\arraybackslash}X}
+\toprule
+Archetype & Count & Representative products & Public reading \\
+\midrule
+Information copilots & 16 & ChatGPT, Claude, Gemini, Kimi & Smart assistants that answer, search, summarize, and draft without clearly exposed production-grade fallback or governance layers. \\
+Execution surfaces & 16 & OpenAI API, Gemini API, Codex & Tooling and model surfaces for building execution, rather than finished autonomous business systems. \\
+Delegated workflow products & 12 & Deep Research, Amazon Q, Copilot Studio, AutoRAG & Task-taking products that expose visible delegation or managed execution inside bounded product workflows. \\
+Organizational platforms & 8 & Bedrock, Azure OpenAI Service, Qdrant, NVIDIA NIM & Deployment shells that package runtime, policy, and administrative control layers for organizations. \\
+Boundary probe & 1 & Operator & Broad actuation surface that is rhetorically close to autonomy, but still lacks documented institution-level governance. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
 
 \subsection{Why L5 Remains a Theoretical Endpoint}
 L5 is retained not as a rhetorical flourish but as the logical endpoint of the ladder. In the present formulation, L5 is not simply ``more capable L4.'' It denotes a regime in which open-ended or cross-domain work loops are no longer bounded by a narrow operating envelope and no longer depend on a task-level human fallback receiver in normal operation. At that point, accountability can no longer be represented only by local tool gating, logs, or UI checkpoints. It must be expressed through institutional role allocation, auditable governance processes, and durable normative constraints.
