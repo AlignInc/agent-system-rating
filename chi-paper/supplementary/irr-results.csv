@@ -1,0 +1,12 @@
+variable,scale,primary_metric,percent_agreement,gwet_coeff,gwet_ci_low,gwet_ci_high,alpha
+deployment_proximity,ordinal,Gwet AC2 (quadratic),0.9167,0.7952,0.735,0.856,0.2604
+evidence_sufficiency,ordinal,Gwet AC2 (quadratic),0.94,0.9241,0.898,0.95,-0.0595
+capability,ordinal,Gwet AC2 (quadratic),0.9116,0.7937,0.734,0.854,0.117
+authority,ordinal,Gwet AC2 (quadratic),0.855,0.6164,0.536,0.697,0.1486
+watch,ordinal,Gwet AC2 (quadratic),0.9338,0.9081,0.881,0.935,0.2271
+trace,ordinal,Gwet AC2 (quadratic),0.9706,0.964,0.943,0.985,0.3042
+spillover,ordinal,Gwet AC2 (quadratic),0.9578,0.9072,0.878,0.936,0.332
+governance,ordinal,Gwet AC2 (quadratic),0.9475,0.9349,0.913,0.956,4e-4
+nominal_level,ordinal,Gwet AC2 (quadratic),NA,NA,NA,NA,NA
+artifact_class,nominal,Gwet AC1,0.495,0.447,0.37,0.524,0.3545
+cert_status,nominal,Gwet AC1,0.95,0.9488,0.917,0.981,-0.0207

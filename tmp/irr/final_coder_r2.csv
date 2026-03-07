@@ -1,0 +1,201 @@
+item_id,artifact_class,deployment_proximity,evidence_sufficiency,capability,authority,watch,trace,spillover,governance,nominal_level,cert_status,notes
+493753197,A8,D0,E0,1,0,0,0,0,1,NA,Unrated,Row points to an experimental benchmark or environment rather than a deployable operating surface.
+144566152,A1,D2,E0,2,2,0,0,3,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+1007845219,A1,D2,E1,2,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+1106846196,A1,D2,E1,2,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+756637341,A1,D2,E1,2,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+717287228,A7,D0,E0,0,0,0,0,0,0,NA,Unrated,"Row reads as a non-deployable asset or list, so leveling remains unsupported."
+962024783,A6,D1,E1,1,1,1,1,2,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+920401696,A7,D0,E0,0,0,0,0,0,0,NA,Unrated,"Row reads as a non-deployable asset or list, so leveling remains unsupported."
+714409040,A1,D2,E1,3,2,0,0,2,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+1156170875,A1,D2,E1,1,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+765496406,A1,D2,E1,1,0,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+12093139,A1,D2,E0,2,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+980226551,A1,D2,E1,1,0,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+816412481,A1,D2,E0,1,0,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+1153013870,A1,D2,E0,1,0,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+1099994276,A1,D2,E1,2,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+626469131,A2,D2,E1,3,0,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+1126473386,A5,D1,E1,2,0,0,0,2,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+5535125,A1,D2,E0,2,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+783730923,A1,D2,E0,2,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+34190821,A1,D2,E1,1,0,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+1066471156,A1,D2,E1,2,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+877143674,A1,D2,E0,2,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+504884280,A1,D2,E1,1,0,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+943833074,A1,D2,E1,2,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+948072295,A2,D2,E1,4,2,0,0,2,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+75593186,A8,D0,E0,1,0,0,0,0,0,NA,Unrated,Row points to an experimental benchmark or environment rather than a deployable operating surface.
+1137388347,A1,D2,E0,2,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+892836375,A1,D2,E1,1,0,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+725879658,A1,D2,E1,2,2,0,0,3,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+1083829346,A1,D2,E1,3,2,0,0,2,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+882354535,A1,D2,E1,3,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+1112843446,A2,D2,E1,4,2,0,0,2,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+6813325,A1,D2,E1,2,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+61159758,A1,D2,E1,1,0,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+944085508,A1,D2,E1,1,0,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+1080989149,A5,D1,E1,2,0,0,0,2,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+924725391,A1,D2,E1,2,2,0,0,2,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+526952990,A2,D2,E1,4,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+617325145,A1,D2,E1,1,0,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+1077926723,A7,D0,E0,0,0,0,0,0,0,NA,Unrated,"Row reads as a non-deployable asset or list, so leveling remains unsupported."
+993002543,A1,D2,E1,2,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+158439620,A8,D0,E0,1,0,0,0,0,0,NA,Unrated,Row points to an experimental benchmark or environment rather than a deployable operating surface.
+627744002,A5,D1,E1,2,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+926861272,A2,D2,E1,3,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+724564445,A5,D1,E1,2,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+1139114532,A1,D2,E1,3,2,0,0,2,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+104375957,A1,D2,E1,2,2,0,0,3,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+903960898,A1,D2,E1,1,0,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+665164787,A1,D3,E2,2,2,0,0,1,1,L2,Conditional pass,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+965313467,A2,D2,E1,4,2,0,0,2,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+27085821,A1,D2,E1,2,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+742326880,A3,D1,E1,2,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+3817602,A1,D2,E1,2,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+779309317,A1,D2,E1,2,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+931950959,A5,D1,E1,2,0,0,0,2,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+967062640,A1,D2,E1,3,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+991454605,A5,D1,E1,2,0,0,0,2,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+849400304,A1,D2,E1,1,0,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+1010318950,A1,D2,E1,2,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+1022984892,A1,D2,E1,3,2,0,0,2,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+639225857,A1,D2,E1,2,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+1065066515,A1,D2,E1,3,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+49391609,A1,D2,E1,2,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+1126096180,A1,D2,E1,2,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+1148062975,A2,D2,E1,4,2,0,0,2,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+769873873,A1,D2,E1,2,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+1129568168,A1,D2,E1,3,2,0,0,2,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+676028871,A10,D3,E2,2,3,0,0,2,2,L2,Conditional pass,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+1069868,A1,D2,E1,2,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+636693030,A5,D1,E1,2,0,0,0,2,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+396569538,A2,D2,E1,4,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+983716118,A5,D1,E1,2,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+960549454,A5,D1,E2,2,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+838216432,A1,D2,E1,2,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+907673924,A8,D0,E1,1,0,0,0,0,1,NA,Unrated,Row points to an experimental benchmark or environment rather than a deployable operating surface.
+979392131,A5,D1,E1,2,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+834231760,A1,D2,E1,2,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+780737106,A1,D2,E1,3,2,0,0,2,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+608227238,A8,D0,E1,1,0,0,0,0,1,NA,Unrated,Row points to an experimental benchmark or environment rather than a deployable operating surface.
+683892956,A1,D2,E1,3,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+950891299,A5,D1,E1,1,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+1138349022,A1,D2,E1,3,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+608660982,A5,D1,E1,2,0,0,0,2,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+742244656,A5,D1,E1,2,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+629355356,A1,D2,E1,1,0,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+802434683,A2,D2,E1,3,2,0,0,2,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+1051229663,A1,D2,E1,2,2,0,0,2,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+1115602775,A1,D2,E1,2,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+933502231,A2,D2,E1,3,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+936369652,A1,D2,E1,1,0,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+930532297,A5,D1,E1,2,0,0,0,2,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+338791379,A1,D2,E2,2,2,0,0,2,2,L2,Conditional pass,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+1118620356,A1,D3,E2,1,1,0,0,1,1,L1,Conditional pass,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+1079084637,A1,D2,E1,3,2,0,0,2,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+952294753,A1,D2,E1,2,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+1210071,A6,D1,E2,1,1,2,1,1,2,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+1066127724,A5,D1,E1,1,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+706842035,A1,D2,E1,2,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+877726505,A1,D2,E1,3,2,0,0,2,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+913540439,A1,D2,E1,3,2,0,0,2,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+661942912,A1,D2,E1,2,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+486130018,A4,D2,E1,2,2,0,0,2,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+997390194,A2,D2,E1,4,1,0,0,3,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+172104891,A5,D1,E1,2,0,0,0,2,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+1040906383,A1,D2,E1,3,2,0,0,2,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+1006087248,A1,D3,E2,2,3,0,0,2,2,L2,Conditional pass,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+912336764,A1,D2,E1,2,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+659030774,A2,D2,E1,4,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+1039478079,A2,D2,E1,4,2,0,0,2,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+692615119,A8,D0,E1,1,0,0,0,0,1,NA,Unrated,Row points to an experimental benchmark or environment rather than a deployable operating surface.
+1017550802,A5,D1,E2,2,0,0,0,2,2,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+1018547681,A5,D1,E1,2,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+636922549,A1,D2,E1,2,2,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+982552795,A1,D2,E1,3,2,0,0,2,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+957480611,A1,D2,E1,1,0,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+1132001614,A2,D2,E1,4,2,0,0,2,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+901529145,A2,D2,E1,4,2,0,0,3,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+1133165145,A2,D2,E1,4,2,0,0,2,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+1054793726,A5,D1,E1,2,0,0,0,2,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+966718614,A5,D1,E1,2,0,0,0,2,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+1079345325,A5,D1,E1,2,0,0,0,2,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+624122214,A3,D1,E1,2,0,0,0,2,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+985839104,A1,D2,E1,3,2,0,0,2,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+968197216,A5,D1,E1,2,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+1156956890,A5,D1,E2,2,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+1021621499,A1,D2,E1,2,2,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+878634542,A1,D2,E1,3,2,0,0,2,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+1103012935,A10,D3,E2,2,1,0,0,1,2,L1,Conditional pass,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+1002552148,A1,D2,E1,3,2,0,0,2,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+1118085970,A5,D1,E2,2,0,0,0,2,2,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+4813464,A3,D1,E1,2,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+1156797572,A6,D1,E1,1,1,2,1,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+629860517,A3,D1,E1,2,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+1133883850,A3,D1,E1,2,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+154679202,A3,D1,E1,2,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+900577388,A3,D1,E1,2,0,0,0,2,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+1039350096,A3,D1,E1,2,0,0,0,2,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+1021622358,A3,D1,E1,2,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+870943356,A3,D1,E1,1,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+885269359,A3,D1,E1,2,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+1150071903,A3,D1,E1,2,0,0,0,2,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+997136302,A10,D3,E1,2,2,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+901950528,A3,D1,E1,1,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+667645956,A3,D1,E1,1,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+944239457,A3,D1,E1,1,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+1012676456,A3,D1,E1,2,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+591995344,A3,D1,E1,2,0,0,0,3,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+982374393,A3,D1,E1,2,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+208510314,A3,D1,E1,2,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+143328315,A3,D1,E1,1,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+967530387,A6,D1,E2,1,1,1,2,1,2,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+1112189620,A3,D1,E1,2,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+98565575,A3,D1,E2,1,0,0,0,1,2,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+490172166,A3,D1,E1,2,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+560704231,A3,D1,E2,2,0,0,0,2,2,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+25362254,A3,D1,E1,2,0,0,0,2,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+997037661,A3,D1,E2,2,0,0,0,1,2,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+612350395,A3,D1,E1,1,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+679343504,A3,D1,E1,2,0,0,0,2,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+1119883856,A3,D1,E1,2,0,0,0,2,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+663095187,A3,D1,E1,2,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+492526669,A3,D1,E1,2,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+681603891,A3,D1,E1,2,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+945763259,A3,D1,E2,1,0,0,0,1,2,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+966284222,A3,D1,E1,2,0,0,0,2,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+914964527,A3,D1,E2,2,0,0,0,1,2,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+1046864201,A3,D1,E2,2,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+925270205,A3,D1,E1,2,0,0,0,2,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+763842651,A3,D1,E2,2,0,0,0,3,2,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+960490922,A3,D1,E1,2,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+900461318,A3,D1,E1,2,0,0,0,2,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+835317697,A3,D1,E2,2,0,0,0,1,2,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+983718975,A3,D1,E1,2,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+953683578,A3,D1,E1,2,0,0,0,2,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+339376987,A3,D1,E1,2,0,0,0,3,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+989917360,A3,D1,E1,2,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+684031003,A6,D1,E2,1,1,1,2,1,2,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+672415139,A3,D1,E2,1,0,0,0,1,2,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+91065402,A3,D1,E1,1,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+975045036,A3,D1,E1,2,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+70908208,A3,D1,E1,1,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+305438235,A3,D1,E1,2,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+1036865607,A3,D1,E1,2,0,0,0,2,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+156946744,A3,D1,E2,2,0,0,0,2,2,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+806192576,A3,D1,E1,2,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+995029641,A10,D3,E2,2,3,0,0,2,2,L2,Conditional pass,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+611161753,A3,D1,E1,2,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+766445602,A3,D1,E1,2,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+1006608085,A3,D1,E1,2,0,0,0,2,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+1057381764,A4,D2,E1,2,1,0,0,1,1,NA,Unrated,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+1038251341,A6,D1,E1,1,1,2,0,2,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+958830659,A3,D1,E1,2,0,0,0,2,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+1005290568,A10,D3,E2,2,3,0,0,2,2,L2,Conditional pass,"Row supports a bounded executable surface, but evidence remains limited and conservative coding was applied."
+964314175,A3,D1,E1,2,0,0,0,1,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+910418754,A3,D1,E1,2,0,0,0,2,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+892974698,A3,D1,E2,2,0,0,0,2,1,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+629849791,A3,D1,E2,2,0,0,0,1,2,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+742356612,A3,D1,E2,1,0,0,0,1,2,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.
+937923798,A6,D1,E2,1,1,1,2,1,2,NA,Unrated,Row supports an upstream framework or infrastructure reading with limited direct deployment evidence.

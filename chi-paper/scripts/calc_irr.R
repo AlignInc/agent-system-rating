@@ -29,6 +29,17 @@ ord_vars <- c(
 
 nom_vars <- c("artifact_class", "cert_status")
 
+extract_ci_bounds <- function(est_df) {
+  ci <- est_df$conf.int[1]
+
+  if (is.character(ci)) {
+    parts <- strsplit(gsub("[()]", "", ci), ",")[[1]]
+    return(as.numeric(trimws(parts)))
+  }
+
+  as.numeric(ci)[1:2]
+}
+
 score_var <- function(df, var, weighted = TRUE) {
   x <- as.matrix(df[, c(paste0(var, "_r1"), paste0(var, "_r2"))])
   weights <- if (weighted) "quadratic" else "unweighted"
@@ -36,16 +47,17 @@ score_var <- function(df, var, weighted = TRUE) {
   gwet <- gwet.ac1.raw(x, weights = weights)$est
   alpha <- krippen.alpha.raw(x, weights = weights)$est
   pa <- pa.coeff.raw(x, weights = weights)$est
+  ci_bounds <- extract_ci_bounds(gwet)
 
   tibble(
     variable = var,
     scale = if (weighted) "ordinal" else "nominal",
     primary_metric = if (weighted) "Gwet AC2 (quadratic)" else "Gwet AC1",
-    percent_agreement = round(pa$coeff.val, 4),
-    gwet_coeff = round(gwet$coeff.val, 4),
-    gwet_ci_low = round(gwet$conf.int[1], 4),
-    gwet_ci_high = round(gwet$conf.int[2], 4),
-    alpha = round(alpha$coeff.val, 4)
+    percent_agreement = round(as.numeric(pa$coeff.val[1]), 4),
+    gwet_coeff = round(as.numeric(gwet$coeff.val[1]), 4),
+    gwet_ci_low = round(ci_bounds[1], 4),
+    gwet_ci_high = round(ci_bounds[2], 4),
+    alpha = round(as.numeric(alpha$coeff.val[1]), 4)
   )
 }
 
@@ -61,9 +73,13 @@ confusions <- map_dfr(
   c(ord_vars, nom_vars),
   function(var) {
     irr_df %>%
+      transmute(
+        r1 = as.character(.data[[paste0(var, "_r1")]]),
+        r2 = as.character(.data[[paste0(var, "_r2")]])
+      ) %>%
       count(
-        r1 = .data[[paste0(var, "_r1")]],
-        r2 = .data[[paste0(var, "_r2")]],
+        r1,
+        r2,
         name = "n"
       ) %>%
       mutate(variable = var, .before = 1)
