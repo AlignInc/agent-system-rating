@@ -3,44 +3,44 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: engineering_view.aux
 The style file: elsarticle-num.bst
 Database file #1: engineering_view.bib
-You've used 16 entries,
+You've used 14 entries,
             2952 wiz_defined-function locations,
-            760 strings with 7816 characters,
-and the built_in function-call counts, 4374 in all, are:
-= -- 437
-> -- 118
+            752 strings with 7615 characters,
+and the built_in function-call counts, 3910 in all, are:
+= -- 388
+> -- 110
 < -- 1
-+ -- 50
-- -- 34
-* -- 281
-:= -- 612
-add.period$ -- 20
-call.type$ -- 16
-change.case$ -- 20
++ -- 46
+- -- 32
+* -- 257
+:= -- 550
+add.period$ -- 18
+call.type$ -- 14
+change.case$ -- 17
 chr.to.int$ -- 0
-cite$ -- 16
-duplicate$ -- 144
-empty$ -- 537
-format.name$ -- 38
-if$ -- 1176
+cite$ -- 14
+duplicate$ -- 127
+empty$ -- 474
+format.name$ -- 36
+if$ -- 1044
 int.to.chr$ -- 0
-int.to.str$ -- 16
+int.to.str$ -- 14
 missing$ -- 4
-newline$ -- 73
-num.names$ -- 16
-pop$ -- 130
+newline$ -- 65
+num.names$ -- 14
+pop$ -- 112
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 0
-skip$ -- 288
+skip$ -- 255
 stack$ -- 0
-substring$ -- 98
-swap$ -- 43
+substring$ -- 96
+swap$ -- 39
 text.length$ -- 1
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 0
 warning$ -- 0
-while$ -- 25
-width$ -- 18
-write$ -- 161
+while$ -- 23
+width$ -- 16
+write$ -- 142

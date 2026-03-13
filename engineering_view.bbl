@@ -34,6 +34,22 @@ I.~D. Raji, A.~Smart, R.~N. White, M.~Mitchell, T.~Gebru, B.~Hutchinson,
 \newblock \href {https://doi.org/10.1145/3351095.3372873}
   {\path{doi:10.1145/3351095.3372873}}.
 
+\bibitem{openai2025cua}
+{OpenAI}, \href{https://openai.com/index/computer-using-agent/}{Computer-using
+  agent}, OpenAI technical announcement (Jan. 2025).
+\newline\urlprefix\url{https://openai.com/index/computer-using-agent/}
+
+\bibitem{anthropic2026opus46card}
+{Anthropic},
+  \href{https://www-cdn.anthropic.com/2ecf31ec84b1525ec3a91bf64ad1af97135fdd83.pdf}{Claude
+  opus 4.6 system card}, System card PDF (Feb. 2026).
+\newline\urlprefix\url{https://www-cdn.anthropic.com/2ecf31ec84b1525ec3a91bf64ad1af97135fdd83.pdf}
+
+\bibitem{openai2026gpt54}
+{OpenAI}, \href{https://openai.com/index/introducing-gpt-5-4/}{Introducing
+  gpt-5.4}, OpenAI announcement (Mar. 2026).
+\newline\urlprefix\url{https://openai.com/index/introducing-gpt-5-4/}
+
 \bibitem{anthropic2026claudecode_security}
 {Anthropic},
   \href{https://docs.anthropic.com/en/docs/claude-code/security}{Security},
@@ -64,32 +80,6 @@ K.~J.~K. Feng, D.~W. McDonald, A.~X. Zhang,
 {OpenClaw}, \href{https://github.com/openclaw/openclaw}{Openclaw}, GitHub
   repository (2026).
 \newline\urlprefix\url{https://github.com/openclaw/openclaw}
-
-\bibitem{openclaw2026security}
-{OpenClaw}, \href{https://docs.openclaw.ai/gateway/security}{Gateway security},
-  OpenClaw documentation, accessed March 14, 2026 (2026).
-\newline\urlprefix\url{https://docs.openclaw.ai/gateway/security}
-
-\bibitem{openai2025cua}
-{OpenAI}, \href{https://openai.com/index/computer-using-agent/}{Computer-using
-  agent}, OpenAI technical announcement (Jan. 2025).
-\newline\urlprefix\url{https://openai.com/index/computer-using-agent/}
-
-\bibitem{anthropic2026opus46}
-{Anthropic}, \href{https://www.anthropic.com/news/claude-opus-4-6}{Claude opus
-  4.6}, Anthropic announcement (Feb. 2026).
-\newline\urlprefix\url{https://www.anthropic.com/news/claude-opus-4-6}
-
-\bibitem{anthropic2026opus46card}
-{Anthropic},
-  \href{https://www-cdn.anthropic.com/2ecf31ec84b1525ec3a91bf64ad1af97135fdd83.pdf}{Claude
-  opus 4.6 system card}, System card PDF (Feb. 2026).
-\newline\urlprefix\url{https://www-cdn.anthropic.com/2ecf31ec84b1525ec3a91bf64ad1af97135fdd83.pdf}
-
-\bibitem{openai2026gpt54}
-{OpenAI}, \href{https://openai.com/index/introducing-gpt-5-4/}{Introducing
-  gpt-5.4}, OpenAI announcement (Mar. 2026).
-\newline\urlprefix\url{https://openai.com/index/introducing-gpt-5-4/}
 
 \bibitem{nist2023airmf}
 {National Institute of Standards and Technology},

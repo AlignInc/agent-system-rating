@@ -1,17 +1,16 @@
 # Fdb version 4
-["bibtex engineering_view"] 1773426511.96963 "engineering_view.aux" "engineering_view.bbl" "engineering_view" 1773426512.70056 0
-  "./engineering_view.bib" 1773425735.55818 6241 6d2e6d92854b45a2897023b5f411341e ""
+["bibtex engineering_view"] 1773428291.16503 "engineering_view.aux" "engineering_view.bbl" "engineering_view" 1773428291.85767 0
+  "./engineering_view.bib" 1773428115.54889 5692 bd47c2a5e11655d33656d20e0ef86f1f ""
   "/usr/local/texlive/2025/texmf-dist/bibtex/bst/elsarticle/elsarticle-num.bst" 1736456871 29462 3b2a1af2ce1e224a3b46ee048ffd4b98 ""
-  "engineering_view.aux" 1773426512.4649 2576 a82345964d00733baaec4ae2675a323e "pdflatex"
+  "engineering_view.aux" 1773428291.63724 2391 95fa42a3c57e209079386c7a7ef0e43f "pdflatex"
   (generated)
   "engineering_view.bbl"
   "engineering_view.blg"
   (rewritten before read)
-["pdflatex"] 1773426512.06823 "engineering_view.tex" "engineering_view.pdf" "engineering_view" 1773426512.70076 0
+["pdflatex"] 1773428291.25002 "engineering_view.tex" "engineering_view.pdf" "engineering_view" 1773428291.85781 0
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1136849721 2971 def0b6c1f0b107b3b936def894055589 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/jknappen/ec/ecbx0800.tfm" 1136768653 3584 269b66e921ba58750c12f7f1c8ea3ebd ""
-  "/usr/local/texlive/2025/texmf-dist/fonts/tfm/jknappen/ec/ecbx1000.tfm" 1136768653 3584 2d666ecf6d466d8b007246bc2f94d9da ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/jknappen/ec/ecbx1200.tfm" 1136768653 3584 402da0b29eafbad07963b1224b222f18 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/jknappen/ec/ecrm0800.tfm" 1136768653 3584 49064b465390a8e316a3c8417a050403 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/jknappen/ec/ecrm1000.tfm" 1136768653 3584 adb004a0c8e7c46ee66cad73671f37b4 ""
@@ -29,7 +28,6 @@
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmsy6.tfm" 1136768653 1116 933a60c408fc0a863a92debe84b2d294 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmsy8.tfm" 1136768653 1120 8b7d695260f3cff42e636090a8002094 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfbx0800.pfb" 1215737283 164252 e0fa571e05777bac365ddd5bdf6e8800 ""
-  "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfbx1000.pfb" 1215737283 145408 43d44302ca7d82d487f511f83e309505 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfbx1200.pfb" 1215737283 140176 d4962f948b4cc0adf4d3dde77a128c95 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfrm0800.pfb" 1215737283 164227 3df942b4ff2124425d8fb1b6d3e01c7a ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb" 1215737283 138258 6525c253f16cededa14c7fd0da7f67b2 ""
@@ -62,6 +60,7 @@
   "/usr/local/texlive/2025/texmf-dist/tex/latex/elsarticle/elsarticle.cls" 1736628589 45216 8d57180189bc20f55de1fd7b66d8c091 ""
   "/usr/local/texlive/2025/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty" 1579991033 13886 d1306dcf79a944f6988e688c1785f9ce ""
   "/usr/local/texlive/2025/texmf-dist/tex/latex/etoolbox/etoolbox.sty" 1739306980 46850 d87daedc2abdc653769a6f1067849fe0 ""
+  "/usr/local/texlive/2025/texmf-dist/tex/latex/float/float.sty" 1137110151 6749 16d2656a1984957e674b149555f1ea1d ""
   "/usr/local/texlive/2025/texmf-dist/tex/latex/geometry/geometry.sty" 1578002852 41601 9cf6c5257b1bc7af01a58859749dd37a ""
   "/usr/local/texlive/2025/texmf-dist/tex/latex/graphics-cfg/graphics.cfg" 1465944070 1224 978390e9c2234eab29404bc21b268d1e ""
   "/usr/local/texlive/2025/texmf-dist/tex/latex/graphics-def/pdftex.def" 1713382759 19440 9da9dcbb27470349a580fca7372d454b ""
@@ -93,11 +92,11 @@
   "/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1761473137 5467155 19efa205003f9ecad95fbbaa6ff24da1 ""
   "/usr/local/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt" 1761473080 3345738 640e20fef3693d69011d21ffe1b0b11e ""
   "/usr/local/texlive/2025/texmf.cnf" 1741450484 577 418a7058ec8e006d8704f60ecd22c938 ""
-  "engineering_view.aux" 1773426512.4649 2576 a82345964d00733baaec4ae2675a323e "pdflatex"
-  "engineering_view.bbl" 1773426512.0673 4799 d4eb071de404d6d2bd358dd4cfa419ba "bibtex engineering_view"
-  "engineering_view.out" 1773426512.32963 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "engineering_view.spl" 1773426512.46597 51 1c31cf29b3c9b96f0cefc8a173109f69 "pdflatex"
-  "engineering_view.tex" 1773426163.35562 14571 1a7124d0c3c135518cf5899df1b92568 ""
+  "engineering_view.aux" 1773428291.63724 2391 95fa42a3c57e209079386c7a7ef0e43f "pdflatex"
+  "engineering_view.bbl" 1773428291.24827 4338 667c567402f5856c4645f3f20e54905e "bibtex engineering_view"
+  "engineering_view.out" 1773428291.51059 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "engineering_view.spl" 1773428291.63785 51 1c31cf29b3c9b96f0cefc8a173109f69 "pdflatex"
+  "engineering_view.tex" 1773428278.17037 11663 1ca88ab2564cf46303f5affa1d8f685f ""
   "figures/capability-threshold-mpl.pdf" 1773426412.00723 23870 6b4750ce0f452aded497fd43c4ab0d13 ""
   (generated)
   "engineering_view.aux"
