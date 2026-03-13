@@ -248,34 +248,36 @@ Open-source items were scored on the full Autonomy Compass with one released con
 Closed-source items were retained because they expose the market's public packaging of autonomy more reliably than the underlying allocation of running watch, fallback ownership, or operating-envelope enforcement. We therefore do not assign closed products a second formal public L0--L5 ladder in the main text. Instead, we analyze them as public-facing surfaces that reveal how firms package, gate, and constrain agentic functionality. Closed-source results should therefore be read as \textbf{interpretive public-surface analysis}, not as direct proof of hidden runtime responsibility allocation.
 
 \subsection{Reliability Calibration on a Double-Coded Subsample}
-Because the Autonomy Compass and nominal ladder level are ordinal variables, the reliability design uses \textbf{Gwet's AC2 with quadratic weights} as the primary statistic, \textbf{weighted Krippendorff's alpha} as a robustness check, and \textbf{weighted percent agreement} for interpretability. Artifact class and certification status are nominal variables and are evaluated with unweighted Gwet's AC1. The blinded design uses a \textbf{30-item three-coder calibration pilot} to freeze the codebook followed by a \textbf{200-item double-coded sample} with \textbf{two independent coders and one adjudicator}. Agreement is computed on pre-adjudication ratings only; the adjudicator is used solely to produce the released consensus corpus.
+Because the Autonomy Compass and nominal ladder level are ordinal variables, the reliability design uses \textbf{Gwet's AC2 with quadratic weights} as the primary statistic, \textbf{weighted Krippendorff's alpha} as a robustness check, and \textbf{weighted percent agreement} for interpretability. Artifact class and certification status are nominal variables and are evaluated with unweighted Gwet's AC1. The blinded design used a \textbf{30-item three-coder calibration pilot} to freeze the codebook followed by a \textbf{200-item double-coded sample} with \textbf{two independent coders and one adjudicator}. Agreement was computed on pre-adjudication ratings only; the adjudicator was used solely to produce the released consensus corpus.
 
-The reliability design matters substantively as well as statistically. If agreement falls materially below acceptable thresholds on deployment proximity, evidence sufficiency, watch, trace, governance, or nominal level, the framework's definitions must be tightened before stronger claims about deployment-level autonomy are justified. For that reason, this paper treats the blinded IRR exercise as a required audit layer rather than as a cosmetic appendix.
+Agreement is strong on most operational variables. Deployment proximity reaches AC2 $=0.795$ (91.7\% agreement), evidence sufficiency AC2 $=0.924$ (94.0\%), capability AC2 $=0.794$ (91.2\%), watch AC2 $=0.908$ (93.4\%), trace AC2 $=0.964$ (97.1\%), spillover AC2 $=0.907$ (95.8\%), governance AC2 $=0.935$ (94.8\%), and certification status AC1 $=0.949$ (95.0\%). Authority is lower but still usable at AC2 $=0.616$ (85.5\%), which is consistent with the fact that thinly documented public artifacts often blur the difference between read-heavy assistance, bounded execution, and genuinely consequential write power. The weakest result is fine-grained artifact class at AC1 $=0.447$ (49.5\%), which is why the main text keeps the coarser released split (\texttt{application} vs.\ \texttt{framework}) as its primary descriptive object view rather than foregrounding the full A1--A10 taxonomy as a mature market classification.
+
+The confusion matrix is as informative as the coefficients. Disagreements concentrate at deployment-proximity boundaries (especially D0/D1/D2), at the E1/E2 evidence-sufficiency boundary, and at the low-authority boundary between authority scores 0, 1, and 2. By contrast, trace and governance are comparatively stable once public evidence is explicit. Nominal-level agreement could not be estimated from pairwise ratings because 190 of the 200 paired cases were jointly coded as not levelable, and the remaining disagreements were almost entirely about admissibility (NA versus L1/L2) rather than about finer distinctions between levelable cases. The substantive lesson is that the hardest public-evidence question is not ``is this L1 or L2?'' but ``is this artifact levelable at all?''
 
 \begin{table*}[t]
-\caption{Reliability protocol for the blinded re-coding exercise. The table specifies the variables, scales, and agreement statistics that the finalized audit must report.}
+\caption{Reliability results for the blinded re-coding exercise. Gwet's AC2 is the primary statistic for ordinal variables, AC1 for nominal variables, and weighted Krippendorff's alpha is reported as a conservative robustness check under heavy class imbalance.}
 \label{tab:irr-protocol}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.12}
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash\bfseries}p{0.19\textwidth} >{\raggedright\arraybackslash}p{0.09\textwidth} >{\raggedright\arraybackslash}p{0.15\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} X}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash\bfseries}p{0.17\textwidth} >{\raggedright\arraybackslash}p{0.08\textwidth} >{\raggedright\arraybackslash}p{0.29\textwidth} X}
 \toprule
-Variable or design item & Scale & Primary metric & Robustness & Report item \\
+Variable & Scale & Primary reliability result & Robustness / note \\
 \midrule
-Calibration pilot & Design & --- & --- & 30 items; 3 coders; codebook freeze before final IRR run \\
-Final blinded sample & Design & --- & --- & 200 items; 2 independent coders + 1 adjudicator \\
-Sampling strata & Design & --- & --- & Artifact group $\times$ authority band $\times$ evidence tier \\
-Artifact class & Nominal & Gwet's AC1 & Nominal alpha & Coefficient, 95\% CI, percent agreement \\
-Deployment proximity & Ordinal & Gwet's AC2 & Weighted alpha & Coefficient, 95\% CI, percent agreement \\
-Evidence sufficiency & Ordinal & Gwet's AC2 & Weighted alpha & Coefficient, 95\% CI, percent agreement \\
-Capability & Ordinal & Gwet's AC2 & Weighted alpha & Coefficient, 95\% CI, percent agreement \\
-Authority & Ordinal & Gwet's AC2 & Weighted alpha & Coefficient, 95\% CI, percent agreement \\
-Watch & Ordinal & Gwet's AC2 & Weighted alpha & Coefficient, 95\% CI, percent agreement \\
-Trace & Ordinal & Gwet's AC2 & Weighted alpha & Coefficient, 95\% CI, percent agreement \\
-Spillover & Ordinal & Gwet's AC2 & Weighted alpha & Coefficient, 95\% CI, percent agreement \\
-Governance & Ordinal & Gwet's AC2 & Weighted alpha & Coefficient, 95\% CI, percent agreement \\
-Nominal level & Ordinal & Gwet's AC2 & Weighted alpha & Coefficient, 95\% CI, percent agreement on levelable items \\
-Certification status & Nominal & Gwet's AC1 & Nominal alpha & Coefficient, 95\% CI, percent agreement \\
+Calibration pilot & Design & 30 items; 3 coders; codebook frozen before final IRR run & --- \\
+Final blinded sample & Design & 200 items; 2 independent coders + 1 adjudicator & Agreement computed on pre-adjudication ratings only \\
+Sampling strata & Design & Artifact group $\times$ authority band $\times$ evidence tier & Designed to cover upstream, bounded-executable, and thinner-evidence cases \\
+Artifact class & Nominal & AC1 $=0.447$ [0.370, 0.524]; 49.5\% agreement & Alpha $=0.355$; weakest result, concentrated in adjacent repository-type boundaries \\
+Deployment proximity & Ordinal & AC2 $=0.795$ [0.735, 0.856]; 91.7\% agreement & Alpha $=0.260$; main confusions at D0/D1/D2 admissibility boundaries \\
+Evidence sufficiency & Ordinal & AC2 $=0.924$ [0.898, 0.950]; 94.0\% agreement & Alpha $=-0.060$; prevalence-skewed robustness bound, with disagreement concentrated at E1/E2 \\
+Capability & Ordinal & AC2 $=0.794$ [0.734, 0.854]; 91.2\% agreement & Alpha $=0.117$; disagreements are mostly adjacent-level rather than cross-scale \\
+Authority & Ordinal & AC2 $=0.616$ [0.536, 0.697]; 85.5\% agreement & Alpha $=0.149$; primary hotspot is the low-authority 0/1/2 boundary \\
+Watch & Ordinal & AC2 $=0.908$ [0.881, 0.935]; 93.4\% agreement & Alpha $=0.227$; disagreements mostly separate no watch from light approval-gated watch \\
+Trace & Ordinal & AC2 $=0.964$ [0.943, 0.985]; 97.1\% agreement & Alpha $=0.304$; strongest operational variable in the audit \\
+Spillover & Ordinal & AC2 $=0.907$ [0.878, 0.936]; 95.8\% agreement & Alpha $=0.332$; disagreements are mostly adjacent low-to-moderate consequence bins \\
+Governance & Ordinal & AC2 $=0.935$ [0.913, 0.956]; 94.8\% agreement & Alpha $=0.000$; prevalence-skewed robustness bound, with sparse disagreement around 0/1/2 governance anchors \\
+Nominal level & Ordinal & Not estimable on pairwise ratings & 190/200 pairs were jointly NA; remaining disagreements were NA versus L1/L2 admissibility \\
+Certification status & Nominal & AC1 $=0.949$ [0.917, 0.981]; 95.0\% agreement & Alpha $=-0.021$; prevalence-skewed robustness bound with overwhelming agreement on Unrated \\
 \bottomrule
 \end{tabularx}
 \end{table*}
@@ -467,7 +469,7 @@ These consequences matter for FAccT because they are not only technical design c
 \section{Limitations and Threats to Validity}
 \begin{itemize}[leftmargin=*]
   \item \textbf{Public-evidence bias:} all ratings rely on externally available documentation, which may under-report internal mitigations, fallback logic, or governance mechanisms that vendors implement but do not disclose.
-  \item \textbf{Reliability completion:} the blinded IRR design is specified, but finalized coefficients are not yet incorporated here. Stronger reproducibility claims therefore still depend on the completed double-coded sample.
+  \item \textbf{Reliability scope:} the blinded re-coding exercise shows strong agreement on most operational variables, but fine-grained artifact class remains only moderate and nominal-level agreement is not estimable on the current sample because most paired cases are jointly not levelable. Future IRR rounds should therefore oversample D2/D3 + E2/E3 items if level-specific agreement is the target statistic.
   \item \textbf{Popularity bias:} the open-source corpus is visibility-weighted through a star threshold. Stars improve inspectability and public salience, but they do not directly measure deployment relevance or real-world adoption.
   \item \textbf{Documentation-language and access bias:} information-disclosure density varies across firms, regions, and languages, which can systematically affect public-evidence coding even when underlying systems are more similar than their documentation suggests.
   \item \textbf{Open-source boundary noise:} the star-and-metadata filter captures adjacent artifacts such as skill repositories, prompt collections, tutorials, and coordination layers in addition to more deployment-relevant systems. This motivates the paper's coarse separation between an NL bucket and provisionally levelable application surfaces.
@@ -493,7 +495,7 @@ Generative-AI tools were used only for non-substantive support tasks such as fig
 This paper proposes a public accountability framework, which creates two corresponding risks. First, public classification can impose reputational costs on open-source maintainers or vendors whose artifacts are read through incomplete public evidence. For that reason, the framework distinguishes nominal level from certification status and marks upstream or insufficiently evidenced cases as NL or unrated rather than forcing unsupported claims. Second, the framework itself is normative and could be misused as a procurement shortcut or marketing badge. It should therefore be used with evidence packages, accountable signatories, and recertification triggers rather than as a standalone label. The paper's intent is to make responsibility allocation more legible, not to legitimize deployment through simplistic badges.
 
 \section*{Supplementary Materials}
-The machine-readable companion reproducibility release is the paper's record for corpus coverage and evidence tracking. It includes the full inventory in \texttt{supplementary/full-project-inventory.csv}, an item-level evidence manifest in \texttt{supplementary/evidence-manifest.csv}, query templates, a literature-mapping coding sheet, the certificate template, and an Autonomy Compass codebook with the artifact/surface/deployment/evidence taxonomy, 0--5 anchors, domain-risk anchors, and worked examples.
+The machine-readable companion reproducibility release is the paper's record for corpus coverage and evidence tracking. It includes the full inventory in \texttt{supplementary/full-project-inventory.csv}, an item-level evidence manifest in \texttt{supplementary/evidence-manifest.csv}, and the blinded IRR double-code matrix plus its summary outputs. It also includes query templates, a literature-mapping coding sheet, the certificate template, and an Autonomy Compass codebook with the artifact/surface/deployment/evidence taxonomy, 0--5 anchors, domain-risk anchors, and worked examples.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}

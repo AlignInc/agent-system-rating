@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.10.26)  7 MAR 2026 14:21
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.10.26)  8 MAR 2026 01:17
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1369,62 +1369,80 @@ Underfull \vbox (badness 2073) has occurred while \output is active []
 }]
 
 [10.10]
+Underfull \hbox (badness 1033) in paragraph at lines 282--282
+[]|\T1/LinuxLibertineT-TLF/m/n/6 (+20) Designed to cover up-stream, bounded-exe
+cutable, and thinner-
+ []
 
-[11.11]
-<figures/corpus-overview-dashboard.pdf, id=394, 999.9205pt x 461.84042pt>
+
+Underfull \vbox (badness 2073) has occurred while \output is active []
+
+
+
+[11.11{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/libertine/lbtn_oexx6f
+.enc}]
+<figures/corpus-overview-dashboard.pdf, id=397, 999.9205pt x 461.84042pt>
 File: figures/corpus-overview-dashboard.pdf Graphic file (type pdf)
 <use figures/corpus-overview-dashboard.pdf>
 Package pdftex.def Info: figures/corpus-overview-dashboard.pdf  used on input l
-ine 292.
+ine 294.
 (pdftex.def)             Requested size: 430.00462pt x 198.60864pt.
 
 
-[12.12 <./figures/corpus-overview-dashboard.pdf>]
-<figures/authority-governance-density.pdf, id=508, 526.54413pt x 416.26797pt>
+[12.12]
+<figures/authority-governance-density.pdf, id=407, 526.54413pt x 416.26797pt>
 File: figures/authority-governance-density.pdf Graphic file (type pdf)
 <use figures/authority-governance-density.pdf>
 Package pdftex.def Info: figures/authority-governance-density.pdf  used on inpu
-t line 302.
+t line 304.
 (pdftex.def)             Requested size: 430.00462pt x 339.95091pt.
 
-
-[13.13 <./figures/authority-governance-density.pdf>]
-Underfull \hbox (badness 4492) in paragraph at lines 326--326
+Underfull \hbox (badness 4492) in paragraph at lines 328--328
 []|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Not nom-i-nally lev-eled in the
  []
 
 
 
-[14.14]
-Underfull \hbox (badness 10000) in paragraph at lines 376--376
-[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Deployment-specific gov-ern-ing
- []
+[13.13 <./figures/corpus-overview-dashboard.pdf>]
 
-<figures/evidence-to-rating-workflow.pdf, id=595, 1060.92355pt x 182.84311pt>
-File: figures/evidence-to-rating-workflow.pdf Graphic file (type pdf)
-<use figures/evidence-to-rating-workflow.pdf>
-Package pdftex.def Info: figures/evidence-to-rating-workflow.pdf  used on input
- line 383.
-(pdftex.def)             Requested size: 430.00462pt x 74.10684pt.
+[14.14 <./figures/authority-governance-density.pdf>]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
 
 
 [15.15]
+Underfull \hbox (badness 10000) in paragraph at lines 378--378
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Deployment-specific gov-ern-ing
+ []
 
-[16.16{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/libertine/lbtn_oexx6f
-.enc} <./figures/evidence-to-rating-workflow.pdf>]
-<figures/risk-bounded-governance.pdf, id=681, 399.88057pt x 381.3112pt>
+<figures/evidence-to-rating-workflow.pdf, id=603, 1060.92355pt x 182.84311pt>
+File: figures/evidence-to-rating-workflow.pdf Graphic file (type pdf)
+<use figures/evidence-to-rating-workflow.pdf>
+Package pdftex.def Info: figures/evidence-to-rating-workflow.pdf  used on input
+ line 385.
+(pdftex.def)             Requested size: 430.00462pt x 74.10684pt.
+
+
+[16.16 <./figures/evidence-to-rating-workflow.pdf>]
+<figures/risk-bounded-governance.pdf, id=679, 399.88057pt x 381.3112pt>
 File: figures/risk-bounded-governance.pdf Graphic file (type pdf)
 <use figures/risk-bounded-governance.pdf>
 Package pdftex.def Info: figures/risk-bounded-governance.pdf  used on input lin
-e 429.
+e 431.
 (pdftex.def)             Requested size: 430.00462pt x 410.03535pt.
 
 
 [17.17]
 
 [18.18 <./figures/risk-bounded-governance.pdf>]
+Underfull \vbox (badness 4699) has occurred while \output is active []
+
+
 
 [19.19]
+Underfull \vbox (badness 4048) has occurred while \output is active []
+
+
 
 [20.20] (./main.bbl
 LaTeX Info: Redefining \tempurl on input line 64.
@@ -1434,6 +1452,9 @@ LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/it' will be
 LaTeX Info: Redefining \tempurl on input line 123.
 LaTeX Info: Redefining \tempurl on input line 137.
 LaTeX Info: Redefining \tempurl on input line 153.
+
+
+[21.21]
 LaTeX Info: Redefining \tempurl on input line 167.
 LaTeX Info: Redefining \tempurl on input line 184.
 LaTeX Info: Redefining \tempurl on input line 198.
@@ -1441,9 +1462,6 @@ LaTeX Info: Redefining \tempurl on input line 216.
 LaTeX Info: Redefining \tempurl on input line 273.
 LaTeX Info: Redefining \tempurl on input line 285.
 LaTeX Info: Redefining \tempurl on input line 298.
-
-
-[21.21]
 LaTeX Info: Redefining \tempurl on input line 402.
 LaTeX Info: Redefining \tempurl on input line 416.
 LaTeX Info: Redefining \tempurl on input line 460.
@@ -1465,26 +1483,29 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 5F2A16E72FF965CA2C63358614CFCBAA;8533.
  ) 
 Here is how much of TeX's memory you used:
- 23583 strings out of 473190
- 383694 string characters out of 5715799
- 856599 words of memory out of 5000000
+ 23621 strings out of 473190
+ 384543 string characters out of 5715799
+ 863466 words of memory out of 5000000
  45520 multiletter control sequences out of 15000+600000
- 747513 words of font info for 549 fonts, out of 8000000 for 9000
+ 753083 words of font info for 578 fonts, out of 8000000 for 9000
  1302 hyphenation exceptions out of 8191
- 90i,16n,131p,1802b,741s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,17n,131p,1802b,713s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/inconsolata/Inconsolat
-a-zi4r.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/libertine/Lin
-BiolinumT.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/libertine/
-LinBiolinumTB.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/libert
-ine/LinLibertineT.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/li
-bertine/LinLibertineTB.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/publ
-ic/libertine/LinLibertineTI.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1
-/public/newtx/NewTXMI.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/publi
-c/newtx/txsys.pfb>
-Output written on main.pdf (22 pages, 601723 bytes).
+a-zi4r.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/newtx/Liberti
+neMathMI.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/newtx/Liber
+tineMathMI7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/libertin
+e/LinBiolinumT.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/liber
+tine/LinBiolinumTB.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/l
+ibertine/LinLibertineT.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/publ
+ic/libertine/LinLibertineTB.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1
+/public/libertine/LinLibertineTI.pfb></usr/local/texlive/2025/texmf-dist/fonts/
+type1/public/newtx/NewTXMI.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/
+public/newtx/txmiaX.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/
+newtx/txsys.pfb>
+Output written on main.pdf (22 pages, 630048 bytes).
 PDF statistics:
- 906 PDF objects out of 1000 (max. 8388607)
- 494 compressed objects within 5 object streams
+ 922 PDF objects out of 1000 (max. 8388607)
+ 503 compressed objects within 6 object streams
  118 named destinations out of 1000 (max. 500000)
- 86826 words of extra memory for PDF output out of 89155 (max. 10000000)
+ 88874 words of extra memory for PDF output out of 89155 (max. 10000000)
 

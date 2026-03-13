@@ -1,0 +1,78 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{parasuraman2000}
+R.~Parasuraman, T.~B. Sheridan, C.~D. Wickens, A model for types and levels of
+  human interaction with automation, IEEE Transactions on Systems, Man, and
+  Cybernetics - Part A: Systems and Humans 30~(3) (2000) 286--297.
+\newblock \href {https://doi.org/10.1109/3468.844354}
+  {\path{doi:10.1109/3468.844354}}.
+
+\bibitem{endsley2017}
+M.~R. Endsley, From here to autonomy: Lessons learned from human-automation
+  research, Human Factors 59~(1) (2017) 5--27.
+\newblock \href {https://doi.org/10.1177/0018720816681350}
+  {\path{doi:10.1177/0018720816681350}}.
+
+\bibitem{lee2004trust}
+J.~D. Lee, K.~A. See, Trust in automation: Designing for appropriate reliance,
+  Human Factors 46~(1) (2004) 50--80.
+\newblock \href {https://doi.org/10.1518/hfes.46.1.50_30392}
+  {\path{doi:10.1518/hfes.46.1.50_30392}}.
+
+\bibitem{amershi2019}
+S.~Amershi, D.~Weld, M.~Vorvoreanu, et~al., Guidelines for human-ai
+  interaction, in: Proceedings of the 2019 CHI Conference on Human Factors in
+  Computing Systems, 2019, pp. 1--13.
+\newblock \href {https://doi.org/10.1145/3290605.3300233}
+  {\path{doi:10.1145/3290605.3300233}}.
+
+\bibitem{chan2023harms}
+A.~Chan, R.~Salganik, A.~Markelius, et~al.,
+  \href{https://arxiv.org/abs/2302.10329}{Harms from increasingly agentic
+  algorithmic systems}, arXiv preprint, arXiv:2302.10329 (2023).
+\newline\urlprefix\url{https://arxiv.org/abs/2302.10329}
+
+\bibitem{kroll2017accountable}
+J.~A. Kroll, J.~Huey, S.~Barocas, E.~W. Felten, J.~R. Reidenberg, D.~G.
+  Robinson, H.~Yu,
+  \href{https://scholarship.law.upenn.edu/penn_law_review/vol165/iss3/3/}{Accountable
+  algorithms}, University of Pennsylvania Law Review 165~(3) (2017) 633--705.
+\newline\urlprefix\url{https://scholarship.law.upenn.edu/penn_law_review/vol165/iss3/3/}
+
+\bibitem{raji2020gap}
+I.~D. Raji, A.~Smart, R.~N. White, M.~Mitchell, T.~Gebru, B.~Hutchinson,
+  J.~Smith-Loud, D.~Theron, P.~Barnes, Closing the {AI} accountability gap:
+  Defining an end-to-end framework for internal algorithmic auditing, in:
+  Proceedings of the 2020 Conference on Fairness, Accountability, and
+  Transparency, 2020, pp. 33--44.
+\newblock \href {https://doi.org/10.1145/3351095.3372873}
+  {\path{doi:10.1145/3351095.3372873}}.
+
+\bibitem{openai2023governing}
+{OpenAI},
+  \href{https://cdn.openai.com/papers/practices-for-governing-agentic-ai-systems.pdf}{Practices
+  for governing agentic {AI} systems}, Technical report (2023).
+\newline\urlprefix\url{https://cdn.openai.com/papers/practices-for-governing-agentic-ai-systems.pdf}
+
+\bibitem{w3cprov2013}
+{W3C}, \href{https://www.w3.org/TR/prov-dm/}{{PROV-DM}: The {PROV} data model},
+  W3C Recommendation (2013).
+\newline\urlprefix\url{https://www.w3.org/TR/prov-dm/}
+
+\bibitem{nist2023airmf}
+{National Institute of Standards and Technology},
+  \href{https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf}{Artificial
+  intelligence risk management framework (ai rmf 1.0)}, NIST AI 100-1 (2023).
+\newline\urlprefix\url{https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf}
+
+\bibitem{euai2024}
+{European Union}, \href{https://data.europa.eu/eli/reg/2024/1689/oj}{Regulation
+  (eu) 2024/1689 ({AI} act)}, Official legal publication (2024).
+\newline\urlprefix\url{https://data.europa.eu/eli/reg/2024/1689/oj}
+
+\end{thebibliography}
