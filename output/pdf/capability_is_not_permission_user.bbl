@@ -1,0 +1,105 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{parasuraman2000}
+R.~Parasuraman, T.~B. Sheridan, C.~D. Wickens, A model for types and levels of
+  human interaction with automation, IEEE Transactions on Systems, Man, and
+  Cybernetics - Part A: Systems and Humans 30~(3) (2000) 286--297.
+\newblock \href {https://doi.org/10.1109/3468.844354}
+  {\path{doi:10.1109/3468.844354}}.
+
+\bibitem{endsley2017}
+M.~R. Endsley, From here to autonomy: Lessons learned from human-automation
+  research, Human Factors 59~(1) (2017) 5--27.
+\newblock \href {https://doi.org/10.1177/0018720816681350}
+  {\path{doi:10.1177/0018720816681350}}.
+
+\bibitem{kroll2017accountable}
+J.~A. Kroll, J.~Huey, S.~Barocas, E.~W. Felten, J.~R. Reidenberg, D.~G.
+  Robinson, H.~Yu,
+  \href{https://scholarship.law.upenn.edu/penn_law_review/vol165/iss3/3/}{Accountable
+  algorithms}, University of Pennsylvania Law Review 165~(3) (2017) 633--705.
+\newline\urlprefix\url{https://scholarship.law.upenn.edu/penn_law_review/vol165/iss3/3/}
+
+\bibitem{chan2023harms}
+A.~Chan, R.~Salganik, A.~Markelius, et~al.,
+  \href{https://arxiv.org/abs/2302.10329}{Harms from increasingly agentic
+  algorithmic systems}, arXiv preprint, arXiv:2302.10329 (2023).
+\newline\urlprefix\url{https://arxiv.org/abs/2302.10329}
+
+\bibitem{openai2025cua}
+{OpenAI}, \href{https://openai.com/index/computer-using-agent/}{Computer-using
+  agent}, OpenAI technical announcement (Jan. 2025).
+\newline\urlprefix\url{https://openai.com/index/computer-using-agent/}
+
+\bibitem{anthropic2026opus46card}
+{Anthropic},
+  \href{https://www-cdn.anthropic.com/2ecf31ec84b1525ec3a91bf64ad1af97135fdd83.pdf}{Claude
+  opus 4.6 system card}, System card PDF (Feb. 2026).
+\newline\urlprefix\url{https://www-cdn.anthropic.com/2ecf31ec84b1525ec3a91bf64ad1af97135fdd83.pdf}
+
+\bibitem{openai2026gpt54}
+{OpenAI}, \href{https://openai.com/index/introducing-gpt-5-4/}{Introducing
+  gpt-5.4}, OpenAI announcement (Mar. 2026).
+\newline\urlprefix\url{https://openai.com/index/introducing-gpt-5-4/}
+
+\bibitem{sae2021j3016}
+{SAE International}, \href{https://doi.org/10.4271/J3016_202104}{Taxonomy and
+  definitions for terms related to driving automation systems for on-road motor
+  vehicles}, SAE Recommended Practice J3016\_202104 (2021).
+\newblock \href {https://doi.org/10.4271/J3016_202104}
+  {\path{doi:10.4271/J3016_202104}}.
+\newline\urlprefix\url{https://doi.org/10.4271/J3016_202104}
+
+\bibitem{nhtsa_ads}
+{National Highway Traffic Safety Administration},
+  \href{https://www.nhtsa.gov/technology-innovation/automated-vehicles-safety}{Automated
+  driving systems}, U.S. Department of Transportation website, accessed March
+  14, 2026 (2025).
+\newline\urlprefix\url{https://www.nhtsa.gov/technology-innovation/automated-vehicles-safety}
+
+\bibitem{feng2025levels}
+K.~J.~K. Feng, D.~W. McDonald, A.~X. Zhang,
+  \href{https://arxiv.org/abs/2506.12469}{Levels of autonomy for ai agents},
+  arXiv preprint, arXiv:2506.12469 (2025).
+\newline\urlprefix\url{https://arxiv.org/abs/2506.12469}
+
+\bibitem{aiagentindex2026}
+L.~Staufer, K.~Feng, K.~Wei, L.~Bailey, Y.~Duan, M.~Yang, A.~P. Ozisik,
+  S.~Casper, N.~Kolt, \href{https://arxiv.org/abs/2602.17753}{The 2025 ai agent
+  index: Documenting technical and safety features of deployed agentic ai
+  systems}, arXiv preprint and companion website, arXiv:2602.17753 (2026).
+\newblock \href {https://doi.org/10.48550/arXiv.2602.17753}
+  {\path{doi:10.48550/arXiv.2602.17753}}.
+\newline\urlprefix\url{https://arxiv.org/abs/2602.17753}
+
+\bibitem{openclaw2026repo}
+{OpenClaw}, \href{https://github.com/openclaw/openclaw}{Openclaw}, GitHub
+  repository (2026).
+\newline\urlprefix\url{https://github.com/openclaw/openclaw}
+
+\bibitem{raji2020gap}
+I.~D. Raji, A.~Smart, R.~N. White, M.~Mitchell, T.~Gebru, B.~Hutchinson,
+  J.~Smith-Loud, D.~Theron, P.~Barnes, Closing the {AI} accountability gap:
+  Defining an end-to-end framework for internal algorithmic auditing, in:
+  Proceedings of the 2020 Conference on Fairness, Accountability, and
+  Transparency, 2020, pp. 33--44.
+\newblock \href {https://doi.org/10.1145/3351095.3372873}
+  {\path{doi:10.1145/3351095.3372873}}.
+
+\bibitem{nist2023airmf}
+{National Institute of Standards and Technology},
+  \href{https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf}{Artificial
+  intelligence risk management framework (ai rmf 1.0)}, NIST AI 100-1 (2023).
+\newline\urlprefix\url{https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf}
+
+\bibitem{euai2024}
+{European Union}, \href{https://data.europa.eu/eli/reg/2024/1689/oj}{Artificial
+  intelligence act}, Regulation (EU) 2024/1689 (2024).
+\newline\urlprefix\url{https://data.europa.eu/eli/reg/2024/1689/oj}
+
+\end{thebibliography}

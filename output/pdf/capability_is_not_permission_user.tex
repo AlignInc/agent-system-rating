@@ -1,0 +1,153 @@
+\documentclass[a4paper,preprint,12pt]{elsarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{etoolbox}
+
+\geometry{margin=1in}
+\setstretch{1.08}
+\Urlmuskip=0mu plus 1mu\relax
+\biboptions{numbers,sort&compress}
+
+\journal{Engineering}
+
+\makeatletter
+\patchcmd{\pprintMaketitle}{\hrule\vskip12pt}{}{}{}
+\patchcmd{\pprintMaketitle}{\hrule\vskip12pt}{}{}{}
+\patchcmd{\MaketitleBox}{\hrule\vskip12pt}{}{}{}
+\patchcmd{\MaketitleBox}{\hrule\vskip12pt}{}{}{}
+\makeatother
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Capability Is Not Permission: A Responsibility Ladder for Human--AI Symbiosis}
+
+\author{Yike Guo}
+
+\end{frontmatter}
+
+The next bottleneck in AI is not intelligence. It is permission.
+
+Models can now reason, plan, search, code, call tools, and coordinate multi-step tasks. In demos, they already look highly autonomous. But the moment an AI system stops merely advising and starts acting inside real workflows, sending messages, updating records, approving requests, or moving across business systems, the central question changes. The issue is no longer only what the model can do. It is who remains responsible when it does it.
+
+This is why many organizations still hesitate to let AI touch core operations. Governments, hospitals, banks, and large enterprises are not blind to AI's value. They can clearly see the productivity gains. What they still lack is a reliable way to authorize action. Leaders do not refuse AI because it is useless. They refuse it because they still do not have a robust way to sign for its behavior.
+
+\section*{Autonomy Should Mean Responsibility Transfer}
+
+A major mistake in today's AI discussion is to treat autonomy as another word for capability. These are not the same thing \cite{parasuraman2000,endsley2017}. Capability describes what a system appears able to do: answer questions, plan steps, use tools, or complete tasks. Autonomy should mean something stricter: how much responsibility has actually moved away from the human operator and into the socio-technical system \cite{kroll2017accountable,chan2023harms}.
+
+That difference matters. A system that drafts a report is not the same as a system that can submit it. A system that suggests a workflow is not the same as a system that can run it across real software environments. A system that can act under supervision is not the same as a system that can safely continue when conditions drift, or stop itself without immediate human intervention.
+
+In other words, the real question is not just, ``How smart is the agent?'' It is, ``How much responsibility has been transferred to it?''
+
+Recent public benchmarks suggest that this distinction can no longer remain theoretical. Figure~\ref{fig:capability-threshold} shows how quickly frontier computer-use capability has moved in roughly one year \cite{openai2025cua,anthropic2026opus46card,openai2026gpt54}. The important fact is not the exact spread between models. It is that real computer-use performance is now advancing fast enough that autonomy is becoming technically plausible in practice.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../../figures/capability-threshold-mpl.pdf}
+\caption{OSWorld-Verified performance over time for representative frontier computer-use systems. The dashed line marks a proposed 70\% autonomy floor for serious end-to-end computer use \cite{openai2025cua,anthropic2026opus46card,openai2026gpt54}.}
+\label{fig:capability-threshold}
+\end{figure}
+
+Figure~\ref{fig:capability-threshold} helps explain why this distinction now matters in practice. Capability is rising fast enough that meaningful autonomous action is becoming technically plausible, but the figure should be read only as a capability signal. It does not by itself grant deployment permission.
+
+This is especially important for human--AI collaborative systems. The future is not simply about removing humans from the loop. It is about redesigning the loop. Humans will increasingly move from doing every step to setting boundaries, approving transfers of authority, handling exceptions, and governing the system as a whole. Machines will increasingly move from generating suggestions to carrying bounded parts of the work.
+
+\section*{Borrow the ladder, not the car}
+
+The most useful move now is to do for agentic AI what automotive engineering did for automated driving: give the field a shared public taxonomy. SAE J3016 provided six levels of driving automation, from Level 0 to Level 5, and helped turn a confused debate into a more disciplined engineering conversation about what the human driver must still do, when takeover is required, and under what conditions deployment is acceptable \cite{sae2021j3016,nhtsa_ads}. NHTSA has used that taxonomy for consistency in U.S. guidance and oversight \cite{nhtsa_ads}.
+
+Agentic AI should borrow that discipline. It should not copy automotive language mechanically. Agents are not vehicles, and a browser agent is not a highway chauffeur. But the engineering logic transfers remarkably well. A good autonomy taxonomy should not reward headline capability. It should state, in plain terms, where responsibility sits: who executes, who keeps watch, who catches failure, what the operating envelope is, and whether there is a credible path to a safe state when the system drifts or breaks.
+
+That is why I propose an L0--L5 scale for agentic systems defined by responsibility transfer, not by model cleverness. The ladder below is a proposed conceptual framework, not a ratified industry standard \cite{feng2025levels,aiagentindex2026}.
+
+\begin{table}[H]
+\caption{An SAE-inspired L0--L5 ladder for agentic systems, redefined around responsibility transfer.}
+\label{tab:responsibility-ladder}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash\bfseries}p{0.07\textwidth} >{\raggedright\arraybackslash}p{0.17\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.21\textwidth} >{\raggedright\arraybackslash}p{0.15\textwidth}}
+\toprule
+Level & Simple reading & What the system can do & Where responsibility sits & Representative application \\
+\midrule
+\textbf{L0} & Foundational chat and retrieval & Answers, drafts, retrieves, or recommends; no autonomous external-state change. & Human decides and acts. & ChatGPT (2022) \\
+\textbf{L1} & Static workflow orchestration & Executes scripted, bounded actions on preset routes. & Human sets the route and catches exceptions. & LangChain (2023) \\
+\textbf{L2} & Dynamic tooling and local autonomy & Performs goal-directed, bounded multi-step execution with dynamic tool use inside a local task frame. & Human watches continuously and remains fallback. & Claude Code (2025) \\
+\textbf{L3} & Supervised production agent & Carries an end-to-end production task across integrated real systems inside an explicit operating envelope. & System executes; human supervises and can take over. & Openclaw (2026) \\
+\textbf{L4} & Highly autonomous agentic system & Runs end to end and handles many in-domain anomalies under system guardrails. & System owns in-domain watch and fallback. & --- \\
+\textbf{L5} & Fully autonomous agentic organization & Supports cross-domain or organization-scale delegation across a multi-agent operating fabric. & Governance process, not session-level rescue, sustains accountability. & --- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section*{Why L3 Is the Real Threshold}
+
+The most important break in the ladder is not L4 or L5. It is L2 to L3 \cite{feng2025levels}. At L2, a system may already look impressive. It can use tools, execute multiple steps, and complete bounded tasks. But a human still has to watch continuously and remain practically responsible for keeping the system on track. It is powerful, but still locally contained.
+
+L3 is different. L3 begins only when a system is integrated strongly enough into real operating systems to carry a full workflow across them inside a defined operating envelope. At that point, the human role changes. The human is no longer steering every step. The human becomes the sign-off authority, exception receiver, or takeover owner.
+
+That is the real governance threshold. Once this shift happens, the discussion can no longer be framed as simple assistance. Responsibility has begun to move.
+
+OpenClaw is useful here precisely because it shows how capability can run ahead of governed permission. It often appears to be pushing toward production-style agency, yet it also often goes wrong at the permission boundary: access rights are brittle, the surrounding authority model is unclear, and failures can emerge not because the agent has no initiative, but because it does not have a stable, well-governed way to act across systems. That is exactly the kind of failure pattern one should expect near the L2--L3 boundary. OpenClaw therefore reads best as an early L3 signal that the next frontier is governed responsibility transfer rather than raw capability alone \cite{openclaw2026repo}.
+
+L4 then adds another major condition: fallback no longer depends on immediate human response. If something goes wrong, the system must be able to reach a minimal-risk or safe-hold state on its own. L5 goes further still and should be treated very cautiously. It refers not to a flashy demo, but to a regime in which practical accountability is maintained through durable organizational process rather than a named session-level human fallback. In practice, this is better understood as an institutional endpoint than as a widely observed product category.
+
+\section*{Human--AI Symbiosis Needs a Responsibility Contract}
+
+This ladder also helps clarify what human--AI symbiosis should mean.
+
+A mature collaborative system is not one where humans disappear. It is one where the handoff between human and machine is explicit, stable, and legitimate. Machines are increasingly strong at speed, repetition, memory, and narrow execution. Humans remain essential for value judgments, boundary setting, exception handling, and accountable sign-off.
+
+That means the core design task is not simply to maximize automation. It is to build a responsibility contract between human and machine. A workable system should answer at least four questions.
+
+First, what is the system allowed to do on its own?
+
+Second, what must still be supervised by a human?
+
+Third, what happens when the system encounters uncertainty, anomaly, or conflict?
+
+Fourth, how can responsibility be reconstructed after failure?
+
+These questions matter most in medicine, finance, public administration, education, and industrial systems. In such domains, an AI error is rarely only a technical issue. It may also be a legal, social, or organizational failure. That is why deployment is not only a model problem. It is an accountability problem \cite{raji2020gap,nist2023airmf,euai2024}.
+
+\section*{Nominal Autonomy Is Not Deployment Permission}
+
+A system may deserve a high autonomy reading in terms of what it can do, yet still be unqualified for unattended real-world use. That is the central distinction between nominal autonomy and deployment permission.
+
+Nominal autonomy asks: how much responsibility appears to have moved in the design of the system?
+
+Deployment permission asks: should this system actually be authorized to operate in this setting?
+
+These are different judgments. A high-authority system with weak logs, unclear ownership, poor interruptibility, or vague fallback design should not be mislabeled as ``lower autonomy.'' It should be recognized at its real level and then denied, limited, or conditionally approved for deployment.
+
+This distinction matters because it prevents two common mistakes. The first is hype: treating impressive capability as proof of readiness. The second is concealment: using softer language to hide the fact that significant operational responsibility has already been transferred.
+
+The better approach is governance by design. Before a high-impact system is deployed, organizations should examine its operating envelope, permissions, audit trail, interruption paths, fallback design, accountable owner, and recertification triggers. In other words, the path to trustworthy autonomy is not a bigger benchmark alone. It is a stronger responsibility infrastructure.
+
+\section*{The Next Infrastructure Race}
+
+The next major contest in AI will therefore not be only over models. It will be over responsibility infrastructure.
+
+The leading systems of the next decade may not be the ones with the most dramatic demos. They may be the ones that make powerful AI inspectable, interruptible, reconstructable, and governable. That is what makes action at scale possible.
+
+This has a direct implication for research and industry. We should stop treating autonomy as a marketing label and start treating it as a governance condition. We should stop asking only how far machines can reason and start asking under what conditions institutions should allow them to act.
+
+That is the harder question. It is also the more important one.
+
+The future of human--AI collaboration will not be decided by intelligence alone. It will be decided by whether responsibility moves as carefully as capability does. In the end, the systems that matter most will not be the ones that look the smartest. They will be the ones that society can actually authorize.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{capability_is_not_permission_user}
+
+\end{document}
