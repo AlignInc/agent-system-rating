@@ -18,25 +18,6 @@ M.~R. Endsley, From here to autonomy: Lessons learned from human-automation
 \newblock \href {https://doi.org/10.1177/0018720816681350}
   {\path{doi:10.1177/0018720816681350}}.
 
-\bibitem{lee2004trust}
-J.~D. Lee, K.~A. See, Trust in automation: Designing for appropriate reliance,
-  Human Factors 46~(1) (2004) 50--80.
-\newblock \href {https://doi.org/10.1518/hfes.46.1.50_30392}
-  {\path{doi:10.1518/hfes.46.1.50_30392}}.
-
-\bibitem{amershi2019}
-S.~Amershi, D.~Weld, M.~Vorvoreanu, et~al., Guidelines for human-ai
-  interaction, in: Proceedings of the 2019 CHI Conference on Human Factors in
-  Computing Systems, 2019, pp. 1--13.
-\newblock \href {https://doi.org/10.1145/3290605.3300233}
-  {\path{doi:10.1145/3290605.3300233}}.
-
-\bibitem{chan2023harms}
-A.~Chan, R.~Salganik, A.~Markelius, et~al.,
-  \href{https://arxiv.org/abs/2302.10329}{Harms from increasingly agentic
-  algorithmic systems}, arXiv preprint, arXiv:2302.10329 (2023).
-\newline\urlprefix\url{https://arxiv.org/abs/2302.10329}
-
 \bibitem{kroll2017accountable}
 J.~A. Kroll, J.~Huey, S.~Barocas, E.~W. Felten, J.~R. Reidenberg, D.~G.
   Robinson, H.~Yu,
@@ -53,16 +34,62 @@ I.~D. Raji, A.~Smart, R.~N. White, M.~Mitchell, T.~Gebru, B.~Hutchinson,
 \newblock \href {https://doi.org/10.1145/3351095.3372873}
   {\path{doi:10.1145/3351095.3372873}}.
 
-\bibitem{openai2023governing}
-{OpenAI},
-  \href{https://cdn.openai.com/papers/practices-for-governing-agentic-ai-systems.pdf}{Practices
-  for governing agentic {AI} systems}, Technical report (2023).
-\newline\urlprefix\url{https://cdn.openai.com/papers/practices-for-governing-agentic-ai-systems.pdf}
+\bibitem{anthropic2026claudecode_security}
+{Anthropic},
+  \href{https://docs.anthropic.com/en/docs/claude-code/security}{Security},
+  Claude Code documentation, accessed March 14, 2026 (2026).
+\newline\urlprefix\url{https://docs.anthropic.com/en/docs/claude-code/security}
 
-\bibitem{w3cprov2013}
-{W3C}, \href{https://www.w3.org/TR/prov-dm/}{{PROV-DM}: The {PROV} data model},
-  W3C Recommendation (2013).
-\newline\urlprefix\url{https://www.w3.org/TR/prov-dm/}
+\bibitem{anthropic2026claudecode_mcp}
+{Anthropic}, \href{https://docs.anthropic.com/en/docs/claude-code/mcp}{Model
+  context protocol ({MCP})}, Claude Code documentation, accessed March 14, 2026
+  (2026).
+\newline\urlprefix\url{https://docs.anthropic.com/en/docs/claude-code/mcp}
+
+\bibitem{feng2025levels}
+K.~J.~K. Feng, D.~W. McDonald, A.~X. Zhang,
+  \href{https://arxiv.org/abs/2506.12469}{Levels of autonomy for ai agents},
+  arXiv preprint, arXiv:2506.12469 (2025).
+\newline\urlprefix\url{https://arxiv.org/abs/2506.12469}
+
+\bibitem{sae2021j3016}
+{SAE International}, \href{https://doi.org/10.4271/J3016_202104}{Taxonomy and
+  definitions for terms related to driving automation systems for on-road motor
+  vehicles}, SAE Recommended Practice J3016\_202104 (2021).
+\newblock \href {https://doi.org/10.4271/J3016_202104}
+  {\path{doi:10.4271/J3016_202104}}.
+\newline\urlprefix\url{https://doi.org/10.4271/J3016_202104}
+
+\bibitem{openclaw2026repo}
+{OpenClaw}, \href{https://github.com/openclaw/openclaw}{Openclaw}, GitHub
+  repository (2026).
+\newline\urlprefix\url{https://github.com/openclaw/openclaw}
+
+\bibitem{openclaw2026security}
+{OpenClaw}, \href{https://docs.openclaw.ai/gateway/security}{Gateway security},
+  OpenClaw documentation, accessed March 14, 2026 (2026).
+\newline\urlprefix\url{https://docs.openclaw.ai/gateway/security}
+
+\bibitem{openai2025cua}
+{OpenAI}, \href{https://openai.com/index/computer-using-agent/}{Computer-using
+  agent}, OpenAI technical announcement (Jan. 2025).
+\newline\urlprefix\url{https://openai.com/index/computer-using-agent/}
+
+\bibitem{anthropic2026opus46}
+{Anthropic}, \href{https://www.anthropic.com/news/claude-opus-4-6}{Claude opus
+  4.6}, Anthropic announcement (Feb. 2026).
+\newline\urlprefix\url{https://www.anthropic.com/news/claude-opus-4-6}
+
+\bibitem{anthropic2026opus46card}
+{Anthropic},
+  \href{https://www-cdn.anthropic.com/2ecf31ec84b1525ec3a91bf64ad1af97135fdd83.pdf}{Claude
+  opus 4.6 system card}, System card PDF (Feb. 2026).
+\newline\urlprefix\url{https://www-cdn.anthropic.com/2ecf31ec84b1525ec3a91bf64ad1af97135fdd83.pdf}
+
+\bibitem{openai2026gpt54}
+{OpenAI}, \href{https://openai.com/index/introducing-gpt-5-4/}{Introducing
+  gpt-5.4}, OpenAI announcement (Mar. 2026).
+\newline\urlprefix\url{https://openai.com/index/introducing-gpt-5-4/}
 
 \bibitem{nist2023airmf}
 {National Institute of Standards and Technology},
@@ -71,8 +98,8 @@ I.~D. Raji, A.~Smart, R.~N. White, M.~Mitchell, T.~Gebru, B.~Hutchinson,
 \newline\urlprefix\url{https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf}
 
 \bibitem{euai2024}
-{European Union}, \href{https://data.europa.eu/eli/reg/2024/1689/oj}{Regulation
-  (eu) 2024/1689 ({AI} act)}, Official legal publication (2024).
+{European Union}, \href{https://data.europa.eu/eli/reg/2024/1689/oj}{Artificial
+  intelligence act}, Regulation (EU) 2024/1689 (2024).
 \newline\urlprefix\url{https://data.europa.eu/eli/reg/2024/1689/oj}
 
 \end{thebibliography}
