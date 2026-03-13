@@ -1,0 +1,177 @@
+\documentclass[a4paper,preprint,12pt]{elsarticle}
+
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{etoolbox}
+
+\setmainfont{Times New Roman}
+\IfFontExistsTF{Songti SC}{
+  \setCJKmainfont{Songti SC}
+  \setCJKsansfont{Songti SC}
+  \setCJKmonofont{Songti SC}
+}{
+  \setCJKmainfont{STSong}
+  \setCJKsansfont{STSong}
+  \setCJKmonofont{STSong}
+}
+\IfFontExistsTF{PingFang SC}{
+  \setCJKsansfont{PingFang SC}
+  \setCJKfamilyfont{titlehei}{PingFang SC}
+}{
+  \setCJKsansfont[BoldFont={Hiragino Sans GB W6}]{Hiragino Sans GB}
+  \setCJKfamilyfont{titlehei}[BoldFont={Hiragino Sans GB W6}]{Hiragino Sans GB}
+}
+\newcommand{\titleheiti}{\CJKfamily{titlehei}}
+
+\geometry{margin=1in}
+\setstretch{1.08}
+\Urlmuskip=0mu plus 1mu\relax
+\biboptions{numbers,sort&compress}
+
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\bibname}{参考文献}
+
+\journal{Engineering}
+
+\makeatletter
+\patchcmd{\pprintMaketitle}{\hrule\vskip12pt}{}{}{}
+\patchcmd{\pprintMaketitle}{\hrule\vskip12pt}{}{}{}
+\patchcmd{\MaketitleBox}{\hrule\vskip12pt}{}{}{}
+\patchcmd{\MaketitleBox}{\hrule\vskip12pt}{}{}{}
+\makeatother
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{{\titleheiti\bfseries 能力不等于许可：人机共生系统的责任阶梯}}
+
+\author{Yike Guo}
+
+\end{frontmatter}
+
+AI 面前的下一个瓶颈，不再只是智能，而是许可。
+
+今天的模型已经会推理、会规划、会搜索、会写代码，也能调用工具，把多步骤任务串起来。在演示环境里，它们看上去已经很像“能自己干活的系统”。可一旦 AI 不再只是出主意，而是开始在真实流程里发消息、改记录、批请求，或者跨系统执行操作，问题的重心就变了。此时最关键的，不再只是模型会不会做，而是系统一旦动手，责任谁来承担、出了问题谁来兜底、事后又该如何追责。
+
+本文想强调的是，许多机构迟迟不愿把 AI 放进核心流程，不是看不到它的价值，而是因为能力本身并不能自动变成可问责的授权。政府、医院、银行和大型企业，其实都清楚 AI 能带来效率提升。它们真正缺的，是一整套能支撑“放手让它干”的基础：边界要清楚，兜底要可信，责任人要明确。
+
+\section*{所谓自主，关键在于责任是否转移}
+
+现在谈 AI，“自主性”和“能力”常常被混在一起，这是一个很大的误区。这两者并不是一回事 \cite{parasuraman2000,endsley2017}。能力，说的是系统看起来会做什么，比如回答问题、规划步骤、调用工具、完成任务。所谓“名义上的自主性”，说的是它在产品叙事、公开演示或 benchmark 里显得有多自主。可“操作层面的责任转移”问的是另一件更硬的事：系统一旦真的被用起来，谁负责盯着，谁负责兜底，问责链条又落在谁身上。本文在更严格的意义上使用“自主性”这个词，指的正是责任从人类操作者转移到整个社会技术系统的程度 \cite{kroll2017accountable,chan2023harms}。
+
+这个区别非常要紧。一个只会起草报告的系统，和一个能把报告直接提交出去的系统，不是一回事。一个只会建议工作流怎么走的系统，和一个能在真实软件环境里把流程跑完的系统，也不是一回事。一个只能在严密监督下行动的系统，和一个在环境发生偏移时还能安全继续、甚至在没有人立刻介入时也能自己停下来的系统，更不是一回事。
+
+说到底，真正该问的不是“这个智能体有多聪明”，而是“到底有多少责任已经转移给它了”。
+
+最近公开出来的基准结果表明，这个区别已经不能只停留在概念上。大约一年时间里，前沿计算机使用能力提升得非常快，图~\ref{fig:capability-threshold} 就把这个趋势直接摆了出来 \cite{openai2025cua,anthropic2026opus46card,openai2026gpt54}。真正值得关注的，并不是几个模型之间具体差了多少分，而是现实中的 computer use 能力已经涨得足够快，以至于“有意义的自主行动”开始在技术上变得可行。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../../figures/capability-threshold-mpl.pdf}
+\caption{若干代表性前沿计算机使用系统在 OSWorld-Verified 上的表现变化。虚线表示一个建议性的 70\% 门槛，可把它看作严肃端到端计算机操作所需的能力下限 \cite{openai2025cua,anthropic2026opus46card,openai2026gpt54}。}
+\label{fig:capability-threshold}
+\end{figure}
+
+这也正是为什么这个区别现在已经变得很现实。这张图说明，系统真正动手做事的技术基础正在迅速增强；但它终究只是能力信号，不是部署裁决，更不能据此直接得出“已经可以放行”的结论。
+
+这对人机协作系统尤其重要。未来并不是把人简单地拿出环路，而是要把整个环路重新设计一遍。人会越来越少地亲自完成每一步，转而负责设定边界、批准权限转移、处理例外，并从整体上治理系统；机器则会越来越多地从“给建议”，走向“在受限边界内真正承担一部分工作”。
+
+\section*{借的是分级框架，不是汽车本身}
+
+眼下最需要做的一步，是像自动驾驶领域那样，先给 agentic AI 建一套公开、共享、说得清楚的分级语言。SAE J3016 把驾驶自动化分成 Level 0 到 Level 5，它最大的价值并不只是多了几个标签，而是把原本混乱的讨论拉回到工程问题本身：人还要做什么，什么时候必须接管，什么条件下才适合部署 \cite{sae2021j3016}。美国围绕自动驾驶系统的公共讨论，也采用了这套分级框架 \cite{nhtsa_ads}。
+
+agentic AI 也应该借鉴这种思路，但不能生搬硬套汽车术语。这里真正值得借用的，是那套分级逻辑，而不是字面上的比附。一个有用的自主性分级体系，不该只盯着“表面能力有多亮眼”，而应该把几件事说明白：谁负责执行，谁负责监看，谁负责兜底，边界画在哪里，系统偏航时能不能被安全地收住。
+
+这也是我为什么提出一个以责任转移为核心、而不是以模型“聪明程度”为核心的 L0--L5 阶梯。下面这张表只是一个概念框架，不是已经定案的行业标准；表中列出的应用，也只是帮助理解的示例，而不是正式裁定 \cite{feng2025levels,aiagentindex2026}。
+
+\begin{table}[H]
+\caption{借鉴 SAE 思路、并围绕责任转移重写的 L0--L5 智能体系统阶梯。}
+\label{tab:responsibility-ladder}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash\bfseries}p{0.07\textwidth} >{\raggedright\arraybackslash}p{0.17\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.21\textwidth} >{\raggedright\arraybackslash}p{0.15\textwidth}}
+\toprule
+级别 & 直观理解 & 系统能做什么 & 责任主要落在哪里 & 示例应用 \\
+\midrule
+\textbf{L0} & 对话与检索助手 & 回答问题、起草文本、检索信息、提出建议，但不会自主改动外部状态。 & 由人判断，最终也由人执行。 & ChatGPT (2022) \\
+\textbf{L1} & 固定流程编排 & 按预设路径执行脚本化、范围受限的动作。 & 由人设定流程，并在出错时接手。 & LangChain (2023) \\
+\textbf{L2} & 动态工具调用与局部自主 & 围绕一个局部任务目标，借助工具进行受边界约束的多步执行。 & 人需要持续盯住过程，并承担兜底责任。 & Claude Code (2025) \\
+\textbf{L3} & 受监督的生产代理 & 在明确边界内，跨真实业务系统完成一整条端到端任务。 & 系统负责执行；人负责监督、签署并在必要时接管。 & --- \\
+\textbf{L4} & 高度自主的智能体系统 & 端到端运行，并能在系统护栏内处理大量域内异常。 & 系统承担域内监看和兜底。 & --- \\
+\textbf{L5} & 完全自主的智能体组织 & 在多智能体运行结构中，支持跨领域或组织级别的任务委派。 & 由制度化治理流程维持问责，而不是靠会话级人工救援。 & --- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section*{真正的分水岭，其实在 L3}
+
+这条阶梯里最关键的断点，不在 L4，也不在 L5，而在 L2 到 L3 \cite{feng2025levels}。到了 L2，一个系统看起来可能已经很能干了。它会调工具、会走多步、能把局部任务做完。但人还是得一直盯着它，出了偏差也还是得由人把它拉回来。说到底，它再强，也还是一个被局部框住的系统。
+
+L3 就不同了。只有当系统已经深入接入真实业务系统，能够在明确边界内，把一整条流程跨系统跑完，它才算真正进入 L3。到了这一步，人不再是每一步的直接操作者，而变成最终签署者、异常接收者，或者接管责任人。
+
+这才是治理意义上的门槛。过了这道门槛，它就不能再被简单地叫作“辅助工具”了，因为责任已经开始从人手里转出去。
+
+OpenClaw 正好把这个问题照得更清楚。它让人看到，系统表面上的行动能力，完全可能跑在治理能力前面。它的代码仓库和文档里已经出现了网关控制平面、广泛的工具接口、浏览器控制，以及更大范围的远程操作能力 \cite{openclaw2026repo}。这些特征说明，它正在逼近生产式代理的形态；但光有这些，还不能说明它已经具备稳定的权限体系、清楚的问责边界和可靠的接管机制。所以，更准确的说法是：OpenClaw 更像一个逼近 L3 的边界样本。它提示我们，下一阶段真正要补的，不只是能力，而是受治理的责任转移。
+
+到了 L4，又多了一个硬条件：一旦出事，系统不能等人立刻来救场，而要能自己收敛到最小风险状态，或者进入安全保持状态。L5 还要更进一步，因此必须极其谨慎。它不是某个炫目的 demo，而是一个靠持续的组织流程来维持问责的制度状态，不再依赖某个具体的人在会话层面临时兜底。从现实看，与其把它当成今天已经成熟的产品类别，不如把它看成一种制度上的终点。
+
+\section*{人机共生，需要一份责任契约}
+
+这条阶梯也能把“人机共生”这件事说得更清楚。
+
+成熟的协作系统，不是把人拿掉，而是把人与机器之间的交接关系说清楚、设计稳定。机器擅长速度、重复、记忆和窄域执行；人仍然负责价值判断、边界设定、例外处理，以及最终的责任确认。
+
+所以，设计重点不是把自动化越堆越满，而是在人和机器之间写清一份责任契约。一个真正能用的系统，至少要答清四个问题。
+
+第一，系统可以自己做哪些事？
+
+第二，哪些事仍然必须由人监督？
+
+第三，系统遇到不确定性、异常或冲突时，会怎么处理？
+
+第四，一旦出错，责任如何追溯、如何重建？
+
+这些问题在医疗、金融、公共管理、教育和工业系统里尤其关键。在这些领域，AI 的一次失误往往不只是技术故障，还可能同时构成法律、组织或社会层面的失败。所以，部署 AI 从来不只是模型问题，更是问责问题 \cite{raji2020gap,nist2023airmf,euai2024}。
+
+\section*{许可必须靠治理来赢得}
+
+一个系统即便在“能做什么”这个层面上看起来很自主，也不意味着它就适合在现实世界里无人值守运行。这正是“名义上的自主性”和“部署许可”之间的关键区别。
+
+前者问的是：从设计和表现上看，责任好像已经转出了多少？
+
+后者问的是：在这个具体场景里，它到底应不应该被授权真正上岗？
+
+这是两套不同的判断。一个权限很高的系统，如果日志不全、责任不清、中断能力差、兜底设计含糊，不应该被说成“其实它的自主性没那么高”。更准确的说法是：它的自主等级可能并不低，但仍然不该被放行，或者只能在附加条件下放行。
+
+也就是说，部署判断取决于两件事：能力到没到位，治理基础设施跟没跟上。这一区分至少能防止两种错误。第一种，是把亮眼的能力表现误当成“已经可以落地”的证明；第二种，是用模糊措辞掩盖一个事实，那就是相当一部分操作责任其实已经被转出去了。
+
+更稳妥的做法，是把治理前置到系统设计里。在高影响系统真正部署之前，组织应该逐项检查它的运行边界、权限设置、审计轨迹、中断路径、兜底设计、明确责任人，以及重新认证的触发条件。换句话说，通往可信自主性的路，不只是更大的 benchmark，更是更强的责任基础设施。
+
+\section*{下一场真正的竞赛，是责任基础设施}
+
+因此，AI 的下一轮竞争，争的不只是模型本身，还包括责任基础设施。
+
+未来十年里真正重要的系统，未必是 demo 最吸睛的系统，更可能是那些能把强大 AI 变得可检查、可中断、可追溯、可治理的系统。只有这样，大规模行动才真正站得住。
+
+这对研究界和产业界都有直接含义。我们该停止把“自主性”当成营销标签，而应把它当成治理条件。我们也不该只问机器能推理到多远，而应该进一步问：在什么条件下，机构才应该允许它真正行动。
+
+这才是更难、也更重要的问题。
+
+人机协作的未来，不会只由智能水平决定，还取决于责任能否像能力一样，被谨慎而稳妥地转移。归根到底，真正重要的系统，不是那些看上去最强的系统，而是那些社会愿意授权它上岗的系统。
+
+\bibliographystyle{elsarticle-num}
+\bibliography{capability_is_not_permission_user}
+
+\end{document}
